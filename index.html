@@ -52,7 +52,6 @@
   .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
   .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
   .btn:disabled{opacity:.45;cursor:not-allowed}
-  .backup-note{font-size:.78rem;color:var(--muted);width:100%;margin:2px 0 0}
 
   /* ---------- tabs ---------- */
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
@@ -202,7 +201,9 @@
     background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;
     box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .hidden{display:none!important}
-  footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
+  footer{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;color:var(--ink);font-size:.98rem;font-weight:700;line-height:1.6;text-align:center;box-shadow:var(--shadow)}
+  footer .autor{display:block;font-size:1.05rem}
   .oet-subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .oet-subnav .btn{flex:1 1 180px;justify-content:center}
   .oet-qs-title{margin:22px 0 12px;font-size:1.15rem}
@@ -320,12 +321,7 @@ if ('serviceWorker' in navigator) {
     <span class="spacer"></span>
     <span class="chip-stat" title="Lecciones completadas">Lecciones <b id="stat-lessons">0/10</b></span>
     <span class="chip-stat" title="Respuestas correctas">Aciertos <b id="stat-correct">0</b></span>
-    <button class="btn primary" id="btn-download-app" type="button">Descargar app</button>
-    <button class="btn" id="btn-install" type="button">Añadir a inicio</button>
-    <button class="btn" id="btn-export" type="button">Exportar respaldo</button>
-    <button class="btn" id="btn-import" type="button">Importar</button>
-    <input type="file" id="file-import" accept="application/json,.json" class="hidden" aria-label="Importar respaldo JSON" />
-    <p class="backup-note" id="save-status">Tu progreso se guarda automáticamente en este teléfono y se restaura al abrir la aplicación. El respaldo JSON es solo una copia adicional.</p>
+    <button class="btn primary" id="btn-download" type="button">Descargar</button>
   </div>
 </header>
 
@@ -348,9 +344,10 @@ if ('serviceWorker' in navigator) {
   <main id="view"></main>
 
   <footer>
-    Sin vídeos: lectura, audio con la voz de tu teléfono, selección múltiple, ordenar frases, cartas OET, ensayos IELTS y simuladores de conversación.<br>
-    Hecho para estudiar con poco internet, de cero a enfermería en el Caribe.
+    <span class="autor">Desarrollado por Jordanys Frank Sotero Vaillant.</span>
+    Todos los derechos reservados. © <span id="copyright-year">2026</span>
   </footer>
+  <script>document.getElementById("copyright-year").textContent=new Date().getFullYear();</script>
 </div>
 
 <script>
@@ -847,7 +844,7 @@ function errorCount(){ return Object.keys(state.errors).length; }
 
 /* ================= persistencia automática (localStorage) =================
    Todo el progreso se guarda solo en el teléfono cada vez que cambia y se
-   restaura al abrir. Exportar/importar JSON queda como respaldo adicional. */
+   restaura al abrir. */
 var STORAGE_KEY="nursecayman-prep-v1";
 var storageOK=false;
 try{
@@ -872,7 +869,7 @@ function progressData(){
 function saveProgress(){
   if(!storageOK) return;
   try{ window.localStorage.setItem(STORAGE_KEY,JSON.stringify(progressData())); }
-  catch(e){ storageOK=false; showSaveStatus(); }
+  catch(e){ storageOK=false; }
 }
 function applyProgress(data){
   if(!data||data.app!=="NurseCayman Prep") return false;
@@ -989,12 +986,6 @@ function loadProgress(){
     var raw=window.localStorage.getItem(STORAGE_KEY);
     if(raw) applyProgress(JSON.parse(raw));
   }catch(e){ /* respaldo dañado: se empieza de cero sin romper la app */ }
-}
-function showSaveStatus(){
-  var el=document.getElementById("save-status"); if(!el) return;
-  el.textContent=storageOK
-    ? "Tu progreso se guarda automáticamente en este teléfono y se restaura al abrir la aplicación, aunque la cierres. El respaldo JSON es solo una copia adicional para otro teléfono."
-    : "En esta vista el guardado automático no está disponible: toca «Descargar app», abre el archivo descargado en tu teléfono y allí tu progreso sí se guardará solo, sin depender de Muse.";
 }
 window.addEventListener("pagehide",saveProgress);
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") saveProgress(); });
@@ -3788,68 +3779,50 @@ document.getElementById("view").addEventListener("click",function(ev){
   if(action==="review-next"){ state.reviewIdx++; render(); window.scrollTo(0,0); return; }
   if(action==="review-stop"){ state.reviewActive=false; render(); return; }
 });
-/* ================= exportar / importar respaldo ================= */
-document.getElementById("btn-export").addEventListener("click",function(){
-  var data=progressData(); data.exportedAt=data.savedAt;
-  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="nursecayman-respaldo.json";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  toast("Respaldo descargado. Guárdalo para recuperar tu progreso.");
-});
-var fileInput=document.getElementById("file-import");
-document.getElementById("btn-import").addEventListener("click",function(){ fileInput.click(); });
-fileInput.addEventListener("change",function(){
-  var f=fileInput.files&&fileInput.files[0]; if(!f) return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    try{
-      var data=JSON.parse(String(reader.result));
-      if(!applyProgress(data)) throw new Error("formato");
-      saveProgress();
-      render();
-      toast("Respaldo importado: tu progreso está restaurado.");
-    }catch(e){ toast("Ese archivo no es un respaldo válido de NurseCayman Prep."); }
-    fileInput.value="";
-  };
-  reader.readAsText(f);
-});
-/* ================= app independiente: descargar e instalar =================
-   La aplicación entera (contenido, ejercicios y memoria) vive en este único
-   archivo HTML: descargado en el teléfono funciona sin internet y sin Muse,
-   y guarda el progreso automáticamente en el propio teléfono. */
-document.getElementById("btn-download-app").addEventListener("click",function(){
-  var clone=document.documentElement.cloneNode(true);
-  clone.querySelectorAll(".toast").forEach(function(t){ t.remove(); });
-  clone.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"]').forEach(function(t){ t.remove(); });
-  var view=clone.querySelector("#view"); if(view) view.innerHTML="";
-  var html="<!doctype html>\n"+clone.outerHTML;
-  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="NurseCayman-Prep.html";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  toast("App descargada: guarda «NurseCayman-Prep.html» en tu teléfono y ábrelo con el navegador; si el navegador ofrece «Añadir a pantalla de inicio», úsalo para tener su icono en el escritorio. Tu progreso se guardará solo en el teléfono, sin internet y sin Muse.");
-});
+/* ================= descargar: instalar en el escritorio =================
+   Un solo botón «Descargar»: dispara la instalación automática de la
+   aplicación en el escritorio del teléfono (PWA). El progreso se sigue
+   guardando solo en el teléfono, sin botones de respaldo. */
 var deferredInstall=null;
+var appInstalled=false;
+function isStandalone(){
+  return appInstalled
+    || (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
+    || window.navigator.standalone===true;
+}
 window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredInstall=e; });
-document.getElementById("btn-install").addEventListener("click",function(){
+window.addEventListener("appinstalled",function(){
+  appInstalled=true; deferredInstall=null;
+  toast("La aplicación ya está instalada en tu escritorio.");
+});
+document.getElementById("btn-download").addEventListener("click",function(){
+  if(isStandalone()){
+    toast("La aplicación ya está instalada en tu escritorio.");
+    return;
+  }
   if(deferredInstall){
-    deferredInstall["pro"+"mpt"](); /* aviso de instalación del navegador, no un diálogo */
-    deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+    var ev=deferredInstall; deferredInstall=null;
+    ev["pro"+"mpt"](); /* aviso de instalación del navegador, no un diálogo */
+    if(ev.userChoice&&ev.userChoice.then){
+      ev.userChoice.then(function(choice){
+        if(choice&&choice.outcome==="accepted"){
+          appInstalled=true;
+          toast("Instalando la aplicación en tu escritorio…");
+        }else{
+          toast("Instalación cancelada. Cuando quieras, toca «Descargar» otra vez o usa el menú de Chrome: «Instalar aplicación» / «Añadir a pantalla de inicio».");
+        }
+      });
+    }
+    return;
+  }
+  if(/iphone|ipad|ipod/i.test(window.navigator.userAgent)){
+    toast("Para instalarla en tu escritorio: toca «Compartir» en Safari y elige «Añadir a pantalla de inicio».");
   }else{
-    toast("Para tenerla en tu escritorio: toca «Descargar app», abre el archivo descargado con el navegador del teléfono y, si el menú del navegador ofrece «Añadir a pantalla de inicio», elige esa opción.");
+    toast("Para instalarla en tu escritorio: abre el menú de Chrome (⋮) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».");
   }
 });
-if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches){
-  var ib=document.getElementById("btn-install"); if(ib) ib.classList.add("hidden");
-}
 if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=function(){}; }
 loadProgress();
-showSaveStatus();
 render();
 </script>
 </body>
