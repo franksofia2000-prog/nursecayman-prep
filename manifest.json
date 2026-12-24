@@ -1,0 +1,15 @@
+{
+  "name": "NurseCayman Prep",
+  "short_name": "NurseCayman",
+  "description": "Inglés A1 a C1, OET Nursing e IELTS Academic sin vídeos",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1626",
+  "theme_color": "#0e1626",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
