@@ -198,7 +198,7 @@
   .oet-detail ul{margin:10px 0;padding-left:20px;line-height:1.7}
   .oet-detail p{line-height:1.6;color:var(--muted)}
   .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;
+    background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:22px;font-weight:700;z-index:60;line-height:1.45;
     box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .hidden{display:none!important}
   footer{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
@@ -295,19 +295,55 @@
     .tab{flex:1 1 44%;font-size:.9rem;padding:11px 12px}
     .chip-stat{display:none}
   }
+
+  /* ---------- progreso / simulacros / speaking eval / offline ---------- */
+  .net-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);
+    border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:800}
+  .net-chip .dotnet{width:10px;height:10px;border-radius:50%;background:var(--good);flex:none}
+  .net-chip.off .dotnet{background:var(--amber)}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .stat-card h3{margin:0 0 10px;font-size:1.08rem}
+  .stat-card p{color:var(--muted);line-height:1.55;margin:8px 0 0}
+  .skill-row{margin:10px 0}
+  .skill-row .lab{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem;margin-bottom:5px;flex-wrap:wrap}
+  .skill-row .lab span:last-child{color:var(--muted);font-weight:600}
+  .crit-row{margin:12px 0}
+  .crit-row .lab{display:flex;justify-content:space-between;gap:10px;font-weight:800;flex-wrap:wrap}
+  .crit-row .lab span:last-child{color:var(--teal2)}
+  .crit-row p{margin:5px 0 0;color:var(--muted);line-height:1.5;font-size:.92rem}
+  .due-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;background:var(--surface2);color:var(--muted)}
+  .due-pill.due{background:var(--bad-bg);color:var(--bad)}
+  .due-pill.soon{background:#fdf0d5;color:#8a5a00}
+  .weak-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+  .weak-item h4{margin:0 0 6px;font-size:1.02rem}
+  .weak-item p{margin:6px 0;color:var(--muted);line-height:1.55}
+  .mock-head{background:var(--surface);border:2px solid var(--coral);border-radius:20px;padding:18px 20px;margin-top:16px;box-shadow:var(--shadow)}
+  .mock-clock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:2.4rem;font-weight:800;color:var(--teal);line-height:1}
+  .mock-clock.low{color:var(--bad)}
+  .mock-nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+  .mock-dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;padding:0}
+  .mock-dot.answered{background:var(--surface2);border-color:var(--teal2)}
+  .mock-dot.current{outline:3px solid var(--amber);outline-offset:1px}
+  .opt.selected{border-color:var(--teal);background:var(--surface2)}
+  .opt.selected .letter{background:var(--teal);color:#fff}
+  details.stimulus{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}
+  details.stimulus summary{font-weight:800;cursor:pointer;color:var(--teal2)}
+  details.stimulus p{line-height:1.65;margin:10px 0 0}
+  .speak-text{width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;padding:13px 15px;
+    font:inherit;line-height:1.55;background:var(--surface);color:var(--ink);resize:vertical}
+  .speak-text:focus{outline:3px solid var(--amber);outline-offset:2px;border-color:var(--teal2)}
+  input[type="range"]{width:100%;accent-color:var(--teal2);min-height:2.25rem}
+  .chart-wrap{overflow-x:auto}
+  .chart-wrap svg{max-width:100%;height:auto;display:block}
+  .offline-list{margin:10px 0;padding-left:20px;line-height:1.7;color:var(--muted)}
+  .offline-list b{color:var(--ink)}
+  .grade-big{font-size:2.6rem;font-weight:800;line-height:1;color:var(--teal2)}
+  .rec-audio{width:100%;margin-top:10px}
+  @media (max-width:820px){ .mock-clock{font-size:2rem} .grade-big{font-size:2.1rem} }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e1626">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e1626"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
 
 <header class="toolbar">
@@ -321,6 +357,7 @@ if ('serviceWorker' in navigator) {
     <span class="spacer"></span>
     <span class="chip-stat" title="Lecciones completadas">Lecciones <b id="stat-lessons">0/10</b></span>
     <span class="chip-stat" title="Respuestas correctas">Aciertos <b id="stat-correct">0</b></span>
+    <span class="net-chip" id="net-chip" title="Estado de conexión"><span class="dotnet" aria-hidden="true"></span><span id="net-chip-text">En línea</span></span>
     <button class="btn primary" id="btn-download" type="button">Descargar</button>
   </div>
 </header>
@@ -331,13 +368,19 @@ if ('serviceWorker' in navigator) {
       1. Academia Inglés (A1–C1)<small>Gramática, vocabulario con audio y práctica guiada</small>
     </button>
     <button class="tab" role="tab" id="tab-errores" aria-selected="false" data-tab="errores" type="button">
-      2. Repaso de Errores<span class="badge hidden" id="err-badge">0</span><small>Repite cada fallo hasta acertarlo 3 veces</small>
+      2. Repaso de Errores<span class="badge hidden" id="err-badge">0</span><small>Repetición inteligente espaciada de tus fallos</small>
     </button>
     <button class="tab" role="tab" id="tab-oet" aria-selected="false" data-tab="oet" type="button">
       3. Simulador OET Nursing<small>Listening · Reading · Writing · Speaking</small>
     </button>
     <button class="tab" role="tab" id="tab-ielts" aria-selected="false" data-tab="ielts" type="button">
       4. Simulador IELTS Academic (Meta 7.5)<small>Reading · Listening · Writing · Speaking</small>
+    </button>
+    <button class="tab" role="tab" id="tab-progreso" aria-selected="false" data-tab="progreso" type="button">
+      5. Simulacros y Progreso<small>Exámenes completos cronometrados · Estadísticas · Offline</small>
+    </button>
+    <button class="tab" role="tab" id="tab-profesor" aria-selected="false" data-tab="profesor" type="button">
+      6. Profesor Gratuito · Chat y Llamada<small>Habla sin límite con la voz de tu teléfono · Corrección en español</small>
     </button>
   </nav>
 
@@ -363,8 +406,12 @@ function speak(text){
     u.lang="en-GB"; u.rate=0.88;
     var voices=window.speechSynthesis.getVoices();
     var v=null;
-    for(var i=0;i<voices.length;i++){ if(/^en[-_]GB/i.test(voices[i].lang)){v=voices[i];break;} }
-    if(!v){ for(var j=0;j<voices.length;j++){ if(/^en/i.test(voices[j].lang)){v=voices[j];break;} } }
+    /* Preferir voces locales del dispositivo: funcionan sin conexión. */
+    var prefs=[/^en[-_]GB/i,/^en/i];
+    for(var p=0;p<prefs.length&&!v;p++){
+      for(var i=0;i<voices.length;i++){ if(prefs[p].test(voices[i].lang)&&voices[i].localService){v=voices[i];break;} }
+      if(!v){ for(var j=0;j<voices.length;j++){ if(prefs[p].test(voices[j].lang)){v=voices[j];break;} } }
+    }
     if(v)u.voice=v;
     window.speechSynthesis.speak(u);
   }catch(e){ toast("No se pudo reproducir el audio."); }
@@ -831,7 +878,14 @@ var state={
   attempts:{},         /* qid -> {correct:bool} último intento en lección */
   errors:{},           /* qid -> {streak:n, fails:n} */
   mastered:0, correctTotal:0, answeredTotal:0,
-  reviewQueue:[], reviewIdx:0, reviewActive:false
+  reviewQueue:[], reviewIdx:0, reviewActive:false, reviewMode:"smart",
+  reviewAnswered:0, reviewCorrect:0, reviewStartMastered:0,
+  history:[],            /* {t,q,c,ok,r} cada respuesta, para estadísticas */
+  mock:null, mockHistory:[], mockCaseChoice:null,
+  speakingMode:"choice", speakEval:{texts:{},intelligibility:{},evaluated:{}},
+  speakTimers:{prep:{left:180,running:false,endsAt:null},talk:{left:300,running:false,endsAt:null}},
+  speakingEvals:[],
+  chat:{mode:"profesor",topic:"presentacion",scen:"adherence",patient:"davies",turn:0,messages:[],examTexts:[],examDone:false}
 };
 var REGISTRY={};
 LEVELS.forEach(function(lv){ lv.lessons.forEach(function(ls){
@@ -854,7 +908,7 @@ try{
   storageOK=true;
 }catch(e){ storageOK=false; }
 function progressData(){
-  return {app:"NurseCayman Prep",version:1,savedAt:new Date().toISOString(),
+  return {app:"NurseCayman Prep",version:2,savedAt:new Date().toISOString(),
     completed:state.completed,attempts:state.attempts,errors:state.errors,
     mastered:state.mastered,correctTotal:state.correctTotal,answeredTotal:state.answeredTotal,
     level:state.level,tab:state.tab,lessonId:state.lessonId,oet:state.oet,
@@ -864,7 +918,9 @@ function progressData(){
     ielts:state.ielts,ieltsReading:state.ieltsReading,ieltsListening:state.ieltsListening,
     ieltsWriting:state.ieltsWriting,ieltsTask1:state.ieltsTask1,ieltsTask2:state.ieltsTask2,
     ieltsSpeaking:state.ieltsSpeaking,ieltsSpeakTurn:state.ieltsSpeakTurn,ieltsSpeakDone:state.ieltsSpeakDone,
-    ieltsDrafts:state.ieltsDrafts,ieltsChecks:state.ieltsChecks,ieltsModels:state.ieltsModels,ieltsTimers:state.ieltsTimers};
+    ieltsDrafts:state.ieltsDrafts,ieltsChecks:state.ieltsChecks,ieltsModels:state.ieltsModels,ieltsTimers:state.ieltsTimers,
+    history:state.history,mock:state.mock,mockHistory:state.mockHistory,mockCaseChoice:state.mockCaseChoice,
+    speakingMode:state.speakingMode,speakEval:state.speakEval,speakingEvals:state.speakingEvals,chat:state.chat};
 }
 function saveProgress(){
   if(!storageOK) return;
@@ -877,13 +933,18 @@ function applyProgress(data){
   Object.keys(data.completed||{}).forEach(function(id){ if(lessonById(id)) state.completed[id]=true; });
   Object.keys(data.attempts||{}).forEach(function(id){ if(REGISTRY[id]) state.attempts[id]={correct:!!data.attempts[id].correct,chosen:(typeof data.attempts[id].chosen==="number"?data.attempts[id].chosen:undefined)}; });
   Object.keys(data.errors||{}).forEach(function(id){
-    if(REGISTRY[id]) state.errors[id]={streak:Math.min(2,Math.max(0,data.errors[id].streak|0)),fails:Math.max(1,data.errors[id].fails|0)};
+    if(REGISTRY[id]){ var oe=data.errors[id]||{};
+      state.errors[id]={streak:Math.min(2,Math.max(0,oe.streak|0)),fails:Math.max(1,oe.fails|0),
+        ease:(typeof oe.ease==="number"?Math.min(2.8,Math.max(1.3,oe.ease)):2.5),
+        reps:Math.max(0,oe.reps|0),intervalH:(typeof oe.intervalH==="number"?oe.intervalH:0),
+        dueAt:(typeof oe.dueAt==="number"?oe.dueAt:Date.now()),
+        lastAt:(typeof oe.lastAt==="number"?oe.lastAt:null)}; }
   });
   state.mastered=Math.max(0,data.mastered|0);
   state.correctTotal=Math.max(0,data.correctTotal|0);
   state.answeredTotal=Math.max(0,data.answeredTotal|0);
   if(LEVELS.some(function(l){return l.code===data.level;})) state.level=data.level;
-  if(["academia","errores","oet","ielts"].indexOf(data.tab)>=0) state.tab=data.tab;
+  if(["academia","errores","oet","ielts","progreso","profesor"].indexOf(data.tab)>=0) state.tab=data.tab;
   state.lessonId=(data.lessonId&&lessonById(data.lessonId))?data.lessonId:null;
   if(data.oet&&["listening","reading","writing","speaking"].indexOf(data.oet)>=0) state.oet=data.oet;
   if(data.oetPart){
@@ -978,6 +1039,41 @@ function applyProgress(data){
     state.ieltsTimers[k]=rec;
   });
   state.reviewActive=false; state.reviewQueue=[]; state.reviewIdx=0;
+  /* fase 5: historial, simulacros, speaking evaluado (respaldos antiguos sin estos campos) */
+  state.history=Array.isArray(data.history)?data.history.filter(function(x){return x&&typeof x.t==="number";}).slice(-3000):[];
+  state.mockHistory=Array.isArray(data.mockHistory)?data.mockHistory.slice(-60):[];
+  state.speakingEvals=Array.isArray(data.speakingEvals)?data.speakingEvals.slice(-60):[];
+  state.mock=(data.mock&&typeof data.mock==="object"&&(data.mock.exam==="oet"||data.mock.exam==="ielts"))?data.mock:null;
+  if(state.mock&&state.mock.phase==="running"&&state.mock.sectionEndsAt&&!state.mock.pausedLeft){
+    /* si el tiempo de la sección venció con la app cerrada, se pausa al volver: no se castiga el cierre */
+    if(state.mock.sectionEndsAt<=Date.now()){ state.mock.pausedLeft=1; state.mock.sectionEndsAt=null; }
+  }
+  state.mockCaseChoice=(typeof data.mockCaseChoice==="string")?data.mockCaseChoice:null;
+  state.speakingMode=(data.speakingMode==="eval")?"eval":"choice";
+  state.speakEval={texts:{},intelligibility:{},evaluated:{}};
+  if(data.speakEval&&typeof data.speakEval==="object"){
+    if(data.speakEval.texts) Object.keys(data.speakEval.texts).forEach(function(k){
+      if(Array.isArray(data.speakEval.texts[k])) state.speakEval.texts[k]=data.speakEval.texts[k].map(function(t){return String(t||"").slice(0,4000);});
+    });
+    if(data.speakEval.intelligibility) Object.keys(data.speakEval.intelligibility).forEach(function(k){
+      var n=parseFloat(data.speakEval.intelligibility[k]); if(!isNaN(n)) state.speakEval.intelligibility[k]=Math.min(6,Math.max(0,n));
+    });
+    if(data.speakEval.evaluated) Object.keys(data.speakEval.evaluated).forEach(function(k){ if(data.speakEval.evaluated[k]) state.speakEval.evaluated[k]=true; });
+  }
+  state.chat={mode:"profesor",topic:"presentacion",scen:"adherence",patient:"davies",turn:0,messages:[],examTexts:[],examDone:false};
+  if(data.chat&&typeof data.chat==="object"){
+    var dc=data.chat;
+    if(["profesor","examinador","paciente"].indexOf(dc.mode)>=0) state.chat.mode=dc.mode;
+    if(typeof dc.topic==="string") state.chat.topic=dc.topic;
+    if(typeof dc.scen==="string") state.chat.scen=dc.scen;
+    if(typeof dc.patient==="string") state.chat.patient=dc.patient;
+    state.chat.turn=Math.max(0,dc.turn|0);
+    state.chat.examDone=!!dc.examDone;
+    if(Array.isArray(dc.examTexts)) state.chat.examTexts=dc.examTexts.map(function(t){return String(t||"").slice(0,4000);});
+    if(Array.isArray(dc.messages)) state.chat.messages=dc.messages.filter(function(m){
+      return m&&["user","assistant","feedback"].indexOf(m.role)>=0&&typeof m.text==="string";
+    }).slice(-150).map(function(m){ return {role:m.role,text:m.text.slice(0,6000),es:(typeof m.es==="string"?m.es.slice(0,1000):null),t:m.t||0}; });
+  }
   return true;
 }
 function loadProgress(){
@@ -990,26 +1086,85 @@ function loadProgress(){
 window.addEventListener("pagehide",saveProgress);
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") saveProgress(); });
 
+function catOf(q){
+  if(!q) return "General";
+  if(q.level&&q.level!=="OET"&&q.level!=="IELTS") return "Academia "+q.level;
+  var t=q.lessonTitle||q.level||"General";
+  return t.split(" · ")[0];
+}
+function subcatOf(q){
+  if(!q) return "General";
+  if(q.level&&q.level!=="OET"&&q.level!=="IELTS") return "Academia "+q.level+" · "+(q.lessonTitle||"");
+  return q.lessonTitle||catOf(q);
+}
+var SRS_INTERVALS_H=[24,72,72]; /* fallo: 10 min · acierto 1: 1 día · acierto 2: 3 días · acierto 3: dominada */
+function srsOnFail(e,now){
+  e.streak=0; e.fails=(e.fails||0)+1; e.reps=(e.reps||0)+1;
+  e.ease=Math.max(1.3,(e.ease||2.5)-0.2);
+  e.intervalH=0.17; e.dueAt=now+10*60*1000; e.lastAt=now;
+}
 function recordResult(qid,correct,inReview,chosen){
   state.answeredTotal++;
   if(correct) state.correctTotal++;
+  var now=Date.now(), q=REGISTRY[qid];
+  if(!state.history) state.history=[];
+  state.history.push({t:now,q:qid,c:catOf(q),s:subcatOf(q),ok:correct?1:0,r:inReview?1:0});
+  if(state.history.length>3000) state.history=state.history.slice(-3000);
   if(inReview){
-    var e=state.errors[qid]; if(!e) return;
-    if(correct){ e.streak++; if(e.streak>=3){ delete state.errors[qid]; state.mastered++; toast("¡Dominada! Esa pregunta sale de tu repaso."); } }
-    else { e.streak=0; e.fails++; }
+    var e=state.errors[qid]; if(!e){ updateStats(); return; }
+    if(correct){
+      e.streak++; e.reps=(e.reps||0)+1; e.lastAt=now;
+      e.ease=Math.min(2.8,(e.ease||2.5)+0.05);
+      if(e.streak>=3){ delete state.errors[qid]; state.mastered++; toast("¡Dominada! Esa pregunta sale de tu repaso."); }
+      else{
+        e.intervalH=SRS_INTERVALS_H[e.streak-1]*(e.ease/2.5);
+        e.dueAt=now+e.intervalH*3600*1000;
+      }
+    }else srsOnFail(e,now);
   }else{
     state.attempts[qid]={correct:correct,chosen:chosen};
-    if(!correct && !state.errors[qid]) state.errors[qid]={streak:0,fails:1};
-    else if(!correct && state.errors[qid]) state.errors[qid].fails++;
+    if(!correct){
+      if(!state.errors[qid]) state.errors[qid]={streak:0,fails:0,ease:2.5,reps:0,intervalH:0,dueAt:now,lastAt:null};
+      srsOnFail(state.errors[qid],now);
+    }
   }
   updateStats();
+}
+function dueErrors(){
+  var now=Date.now();
+  return Object.keys(state.errors).filter(function(id){ return (state.errors[id].dueAt||0)<=now; });
+}
+function srsPriority(id){
+  var e=state.errors[id], now=Date.now();
+  var overdueH=Math.max(0,(now-(e.dueAt||now))/3600000);
+  return overdueH*2+(e.fails||0)*6-(e.streak||0)*4+(2.5-(e.ease||2.5))*10;
+}
+function smartQueue(ids){
+  return ids.slice().sort(function(a,b){ return srsPriority(b)-srsPriority(a); });
+}
+function fmtDue(e){
+  var now=Date.now(), due=e.dueAt||now, diff=due-now;
+  if(diff<=0){
+    var h=Math.floor(-diff/3600000);
+    if(h<1) return {txt:"Toca repasarla ahora",cls:"due"};
+    if(h<24) return {txt:"Vencida hace "+h+" h",cls:"due"};
+    return {txt:"Vencida hace "+Math.floor(h/24)+" día(s)",cls:"due"};
+  }
+  var mins=Math.round(diff/60000);
+  if(mins<60) return {txt:"Próximo repaso en "+mins+" min",cls:"soon"};
+  var hh=Math.round(diff/3600000);
+  if(hh<24) return {txt:"Próximo repaso en "+hh+" h",cls:"soon"};
+  var d=new Date(due);
+  return {txt:"Próximo repaso: "+d.toLocaleDateString("es-ES",{day:"numeric",month:"short"}),cls:""};
 }
 function updateStats(){
   var done=Object.keys(state.completed).length;
   document.getElementById("stat-lessons").textContent=done+"/"+totalLessons();
   document.getElementById("stat-correct").textContent=state.correctTotal;
   var badge=document.getElementById("err-badge");
-  badge.textContent=errorCount();
+  var dueN=(typeof dueErrors==="function")?dueErrors().length:0;
+  badge.textContent=dueN||errorCount();
+  badge.title=dueN?dueN+" repaso(s) vencidos ahora":errorCount()+" error(es) en repetición espaciada";
   badge.classList.toggle("hidden",errorCount()===0);
   saveProgress();
 }
@@ -1178,40 +1333,64 @@ function checkLessonComplete(ls){
 /* ================= render: errores ================= */
 function erroresHTML(){
   var ids=Object.keys(state.errors);
-  var h='<section class="hero"><h1>Repaso de Errores</h1><p>Cada pregunta que fallas se guarda aquí automáticamente. La practicarás una y otra vez, con la explicación en español cada vez, hasta acertarla <b>3 veces</b>. Si fallas durante el repaso, la racha vuelve a cero: así el acierto es de verdad, no de memoria.</p>'+
-    '<div class="hero-stats"><div class="hstat"><b>'+ids.length+'</b><span>preguntas por dominar</span></div>'+
+  var due=dueErrors();
+  var h='<section class="hero"><h1>Repaso de Errores · Repetición inteligente</h1><p>Cada fallo entra en un sistema de <b>repetición espaciada</b>: si fallas, la pregunta vuelve en <b>10 minutos</b>; si aciertas, el siguiente repaso se programa a <b>1 día</b> y luego a <b>3 días</b> (ajustado según tu facilidad con cada pregunta). Al tercer acierto espaciado, queda dominada. El orden no es al azar: primero las más vencidas y las que más veces has fallado.</p>'+
+    '<div class="hero-stats"><div class="hstat"><b>'+due.length+'</b><span>tocan ahora</span></div>'+
+    '<div class="hstat"><b>'+ids.length+'</b><span>por dominar</span></div>'+
     '<div class="hstat"><b>'+state.mastered+'</b><span>ya dominadas</span></div></div></section>';
   if(state.reviewActive) return h+reviewHTML();
   if(!ids.length){
     return h+'<div class="empty" style="margin-top:18px"><b>No tienes errores pendientes</b>'+
-      (state.mastered? "Ya dominaste "+state.mastered+" pregunta(s) en el repaso. Sigue con la Academia para avanzar de nivel."
-                      : "Cuando falles una pregunta en la Academia, aparecerá aquí para practicarla hasta acertarla 3 veces.")+
+      (state.mastered? "Ya dominaste "+state.mastered+" pregunta(s) con repetición espaciada. Sigue con la Academia o haz un simulacro completo."
+                      : "Cuando falles una pregunta en la Academia, OET o IELTS, aparecerá aquí con su fecha de repaso programada.")+
       '<br><br><button type="button" class="btn primary" data-action="goto-academia">Ir a la Academia</button></div>';
   }
-  h+='<div style="margin-top:18px"><button type="button" class="btn coral" data-action="review-start">Practicar ahora ('+ids.length+' pregunta'+(ids.length>1?"s":"")+')</button></div>';
+  h+='<div class="ex-actions" style="margin-top:18px">';
+  if(due.length) h+='<button type="button" class="btn coral" data-action="review-start" data-mode="smart">Repaso inteligente ahora ('+due.length+' vencida'+(due.length>1?"s":"")+')</button>';
+  else h+='<span class="due-pill soon">Nada vencido ahora mismo: tu próximo repaso está programado abajo. La repetición espaciada funciona mejor si esperas a que toque.</span>';
+  h+='<button type="button" class="btn" data-action="review-start" data-mode="free">Práctica libre con todas ('+ids.length+')</button></div>';
   h+='<div class="err-list">';
-  ids.forEach(function(id){
-    var q=REGISTRY[id], e=state.errors[id];
+  smartQueue(ids).forEach(function(id){
+    var q=REGISTRY[id]; if(!q) return;
+    var e=state.errors[id];
     var txt=q.type==="mcq"? q.q.replace("___","_____") : "Ordena: «"+q.es+"»";
     var dots="";
     for(var i=0;i<3;i++) dots+='<span class="dot'+(i<e.streak?" on":"")+'"></span>';
-    h+='<div class="err-item"><div class="grow"><div class="from">'+q.level+' · '+esc(q.lessonTitle)+'</div><div class="txt">'+esc(txt)+'</div></div>'+
-       '<div class="dots" aria-label="Racha: '+e.streak+' de 3">'+dots+'<span>'+e.streak+'/3</span></div></div>';
+    var fd=fmtDue(e);
+    h+='<div class="err-item"><div class="grow"><div class="from">'+q.level+' · '+esc(q.lessonTitle)+'</div><div class="txt">'+esc(txt)+'</div>'+
+       '<div style="margin-top:7px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="due-pill '+fd.cls+'">'+fd.txt+'</span>'+
+       '<span class="due-pill">Fallada '+(e.fails||0)+' vez/veces</span></div></div>'+
+       '<div class="dots" aria-label="Aciertos espaciados: '+e.streak+' de 3">'+dots+'<span>'+e.streak+'/3</span></div></div>';
   });
   h+='</div>';
   return h;
 }
+function startReview(ids,mode){
+  state.reviewQueue=smartQueue(ids);
+  state.reviewIdx=0; state.reviewActive=true; state.reviewMode=mode||"smart";
+  state.reviewAnswered=0; state.reviewCorrect=0; state.reviewStartMastered=state.mastered;
+  render(); window.scrollTo(0,0);
+}
 function reviewHTML(){
   if(state.reviewIdx>=state.reviewQueue.length){
-    var left=Object.keys(state.errors);
-    if(!left.length){
-      state.reviewActive=false;
-      return '<div class="empty" style="margin-top:18px"><b>¡Repaso completado!</b>Dominaste todas tus preguntas falladas. Vuelve a la Academia para seguir avanzando.<br><br><button type="button" class="btn primary" data-action="goto-academia">Ir a la Academia</button></div>';
-    }
-    state.reviewQueue=shuffle(left); state.reviewIdx=0;
+    var left=Object.keys(state.errors), due=dueErrors();
+    var gained=state.mastered-(state.reviewStartMastered||0);
+    var h='<div class="empty" style="margin-top:18px"><b>Ronda de repaso terminada</b>'+
+      'Respondiste '+state.reviewAnswered+' pregunta(s) y acertaste '+state.reviewCorrect+'.'+
+      (gained>0?' Dominaste '+gained+' pregunta(s) en esta ronda.':'')+
+      (left.length? ' Quedan '+left.length+' por dominar; cada una ya tiene su próximo repaso programado (10 min si fallaste, 1–3 días si acertaste).'
+                  : ' ¡No queda ningún error pendiente!')+
+      '<br><br>';
+    if(due.length) h+='<button type="button" class="btn coral" data-action="review-start" data-mode="smart">Seguir con las vencidas ('+due.length+')</button> ';
+    if(left.length) h+='<button type="button" class="btn" data-action="review-start" data-mode="free">Práctica libre con todas</button> ';
+    h+='<button type="button" class="btn primary" data-action="review-stop">Terminar por ahora</button></div>';
+    return h;
   }
-  var qid=state.reviewQueue[state.reviewIdx], q=REGISTRY[qid], e=state.errors[qid]||{streak:0};
-  var h='<p style="margin:18px 0 10px;color:var(--muted);font-weight:700">Pregunta '+(state.reviewIdx+1)+' de '+state.reviewQueue.length+' en esta ronda · Racha de esta pregunta: '+e.streak+'/3 · Quedan '+errorCount()+' por dominar</p>';
+  var qid=state.reviewQueue[state.reviewIdx], q=REGISTRY[qid], e=state.errors[qid]||{streak:0,fails:0,dueAt:Date.now()};
+  var fd=fmtDue(e);
+  var h='<p style="margin:18px 0 10px;color:var(--muted);font-weight:700">Pregunta '+(state.reviewIdx+1)+' de '+state.reviewQueue.length+
+    ' · '+(state.reviewMode==="smart"?"Repaso inteligente (orden por vencimiento y dificultad)":"Práctica libre")+
+    ' · Aciertos espaciados: '+e.streak+'/3 · Fallada '+(e.fails||0)+' vez/veces · '+fd.txt+'</p>';
   if(q.type==="mcq"){
     var order=shuffle(q.opts.map(function(_,i){return i;}));
     h+=mcqHTML(q,"review",order);
@@ -1645,7 +1824,9 @@ function timerHTML(){
 var audioState={id:null,paused:false};
 function pickVoice(langPrefs,nameHints){
   if(!("speechSynthesis" in window)) return null;
-  var voices=window.speechSynthesis.getVoices();
+  var allVoices=window.speechSynthesis.getVoices();
+  /* Voces locales primero: son las que suenan sin conexión. */
+  var voices=allVoices.filter(function(v){return v.localService;}).concat(allVoices.filter(function(v){return !v.localService;}));
   var i,j;
   for(i=0;i<langPrefs.length;i++){
     for(j=0;j<voices.length;j++){
@@ -1712,7 +1893,7 @@ function playExtract(id){
     window.speechSynthesis.speak(u);
   });
 }
-function audioBoxHTML(ex){
+function audioBoxHTML(ex,hideTranscript){
   var rate=state.audioRate;
   var h='<section class="audio-box" aria-label="Controles de audio: '+esc(ex.title)+'">';
   h+='<div class="audio-title">🎧 '+esc(ex.title)+'</div>';
@@ -1723,8 +1904,9 @@ function audioBoxHTML(ex){
      '<span class="rate-group" role="group" aria-label="Velocidad del audio">'+
      '<button type="button" class="btn'+(rate===0.85?" primary":"")+'" data-action="audio-rate" data-rate="0.85" aria-pressed="'+(rate===0.85)+'">0.85x lenta</button>'+
      '<button type="button" class="btn'+(rate===1?" primary":"")+'" data-action="audio-rate" data-rate="1" aria-pressed="'+(rate===1)+'">1.0x examen</button></span>'+
-     '<button type="button" class="btn" data-action="transcript" data-extract="'+ex.id+'">Ver transcripción</button></div>';
+     (hideTranscript?'':'<button type="button" class="btn" data-action="transcript" data-extract="'+ex.id+'">Ver transcripción</button>')+'</div>';
   h+='<p class="audio-status" id="audio-status-'+ex.id+'" aria-live="polite">Pulsa Play y escucha la conversación completa antes de responder. La velocidad 1.0x es la del examen; 0.85x sirve para entrenar.</p>';
+  if(hideTranscript){ h+='<p class="audio-status">Modo simulacro: sin transcripción, como en el examen real.</p></section>'; return h; }
   h+='<div class="transcript hidden" id="transcript-'+ex.id+'">';
   ex.lines.forEach(function(line){
     h+='<p><b>'+esc(line[1])+':</b> '+esc(line[2])+'</p>';
@@ -2318,8 +2500,12 @@ function nurseBubble(t){
   return '<div class="chat-row nurse-row"><div class="bubble nurse-bubble"><div class="bubble-who">Tú (enfermería) '+pill+'</div><p>'+esc(t.q.opts[a.chosen][0])+'</p></div></div>';
 }
 function speakingHTML(){
+  var modeNav='<div class="oet-subnav" role="group" aria-label="Modo de Speaking">'+
+    '<button type="button" class="btn'+(state.speakingMode!=="eval"?" primary":"")+'" data-action="speaking-mode" data-mode="choice" aria-pressed="'+(state.speakingMode!=="eval")+'">Modo guiado · Elegir la mejor respuesta</button>'+
+    '<button type="button" class="btn'+(state.speakingMode==="eval"?" primary":"")+'" data-action="speaking-mode" data-mode="eval" aria-pressed="'+(state.speakingMode==="eval")+'">Hablar y evaluar · Criterios oficiales OET</button></div>';
+  if(state.speakingMode==="eval") return modeNav+speakingEvalHTML();
   var s=wsScen(state.speakingScenario), st=speakingState(s.id), score=speakingScore(s);
-  var h='<div class="oet-subnav" role="group" aria-label="Escenarios de Speaking">';
+  var h=modeNav+'<div class="oet-subnav" role="group" aria-label="Escenarios de Speaking">';
   SPEAK_SCEN.forEach(function(ss){
     var sc=speakingScore(ss);
     h+='<button type="button" class="btn'+(ss.id===s.id?" primary":"")+'" data-action="speaking-scenario" data-scen="'+ss.id+'" aria-pressed="'+(ss.id===s.id)+'">'+ss.icon+' '+esc(ss.title)+' · '+sc.pts+'/'+sc.max+'</button>';
@@ -2336,6 +2522,7 @@ function speakingHTML(){
       "Aún por debajo de la B: repite el escenario leyendo cada explicación y escucha al paciente antes de elegir.";
     h+='<div class="lesson-score"><b>'+score.pts+' / '+score.max+' puntos ('+pct+'%)</b><p>'+verdict+'</p>'+
        '<button type="button" class="btn primary" data-action="speaking-restart" data-scen="'+s.id+'">Repetir este role-play</button></div>';
+    h+=speakingCriteriaProfileHTML(s);
     h+='<h3 class="oet-qs-title">Conversación completa</h3><div class="chat">';
     s.turns.forEach(function(t){ h+=patientBubble(s,t)+nurseBubble(t); });
     h+='</div>';
@@ -3341,6 +3528,1655 @@ document.getElementById("view").addEventListener("input",function(ev){
   saveProgress();
 });
 
+/* ================= fase 5: estadísticas, debilidades, speaking OET,
+   simulacros completos y offline real =================
+   Nota: no hay IA conversacional de voz/chat en esta fase. La evaluación
+   de Speaking es por criterios oficiales OET sobre lo que el alumno dice
+   (grabación local + transcripción escrita por él), sin servidor. */
+function pctOf(a,b){ return b?Math.round(a/b*100):0; }
+function gradeFromPct(p){
+  if(p>=85) return "A"; if(p>=70) return "B"; if(p>=60) return "C+";
+  if(p>=50) return "C"; if(p>=40) return "D"; return "E";
+}
+function bandFromPct(p){
+  if(p>=90) return 8.5; if(p>=82) return 8.0; if(p>=75) return 7.5;
+  if(p>=68) return 7.0; if(p>=60) return 6.5; if(p>=52) return 6.0;
+  if(p>=44) return 5.5; if(p>=36) return 5.0; return 4.5;
+}
+function historyStats(){
+  var h=state.history||[];
+  var byCat={}, bySub={}, byDay={};
+  h.forEach(function(x){
+    var c=x.c||"General", s=x.s||c;
+    if(!byCat[c]) byCat[c]={n:0,ok:0,items:[]};
+    if(!bySub[s]) bySub[s]={n:0,ok:0,items:[],cat:c};
+    byCat[c].n++; byCat[c].ok+=x.ok; byCat[c].items.push(x);
+    bySub[s].n++; bySub[s].ok+=x.ok; bySub[s].items.push(x);
+    var d=new Date(x.t); var key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+    if(!byDay[key]) byDay[key]={n:0,ok:0,t:new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+    byDay[key].n++; byDay[key].ok+=x.ok;
+  });
+  return {total:h.length,ok:h.filter(function(x){return x.ok;}).length,byCat:byCat,bySub:bySub,byDay:byDay};
+}
+function trendOf(items){
+  if(items.length<8) return null;
+  var last=items.slice(-8), prev=items.slice(-16,-8);
+  if(prev.length<4) return null;
+  var a=pctOf(last.filter(function(x){return x.ok;}).length,last.length);
+  var b=pctOf(prev.filter(function(x){return x.ok;}).length,prev.length);
+  return a-b;
+}
+function weaknessList(){
+  var st=historyStats(), out=[];
+  Object.keys(st.bySub).forEach(function(k){
+    var g=st.bySub[k];
+    if(g.n<4) return;
+    var acc=pctOf(g.ok,g.n);
+    var errIds=Object.keys(state.errors).filter(function(id){ return REGISTRY[id]&&subcatOf(REGISTRY[id])===k; });
+    out.push({name:k,cat:g.cat,n:g.n,ok:g.ok,acc:acc,trend:trendOf(g.items),errIds:errIds});
+  });
+  out.sort(function(a,b){ return a.acc-b.acc||b.n-a.n; });
+  return out;
+}
+function weaknessAdvice(w){
+  var n=w.name;
+  if(n.indexOf("OET Listening")===0) return "Escucha cada audio una sola vez a 1.0x y anota solo datos clave (números, dosis, tiempos). Después comprueba con la transcripción qué palabras no captaste: ahí está tu debilidad real.";
+  if(n.indexOf("OET Reading")===0) return "Lee primero la pregunta, busca sinónimos en el texto y descarta la opción que copia palabras pero cambia el significado. En la Parte A, cronométrate: 15 minutos.";
+  if(n.indexOf("OET Writing")===0) return "Practica el filtro de datos antes de escribir: en el OET, omitir un dato clave y meter relleno restan lo mismo. Luego compara tu carta con el modelo de nivel B/A.";
+  if(n.indexOf("OET Speaking")===0) return "Usa el modo «Hablar y evaluar»: graba tu respuesta, escríbela y revisa qué criterio clínico baja tu nota (empatía, estructura o teach-back suelen ser los culpables).";
+  if(n.indexOf("IELTS Reading")===0) return "En TRUE/FALSE/NOT GIVEN solo cuenta lo que dice el texto, nunca tu conocimiento. Localiza el párrafo antes de leer las opciones.";
+  if(n.indexOf("IELTS Listening")===0) return "Ojo con los distractores: el primer número o precio que oyes suele corregirse después. Anota el dato final, no el primero.";
+  if(n.indexOf("IELTS Writing")===0) return "Domina el vocabulario de tendencias y escribe con temporizador: overview sin cifras en Task 1 y posición constante en Task 2.";
+  if(n.indexOf("IELTS Speaking")===0) return "Compara las respuestas de banda 5.5, 6.5 y 8.0: la diferencia es vocabulario preciso, frases complejas y desarrollo con ejemplos.";
+  if(n.indexOf("Academia")===0) return "Vuelve a la lección, lee la gramática en español y repite los ejemplos en voz alta antes de rehacer los ejercicios. Tus fallos de esta lección están en el repaso espaciado.";
+  return "Practica esta área en sesiones cortas y revisa la explicación en español de cada fallo antes de seguir.";
+}
+function barRowHTML(label,acc,detail){
+  var col=acc>=75?"var(--good)":acc>=55?"var(--amber)":"var(--coral)";
+  return '<div class="skill-row"><div class="lab"><span>'+esc(label)+'</span><span>'+esc(detail)+'</span></div>'+
+    '<div class="bar" role="progressbar" aria-valuenow="'+acc+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(label)+'">'+
+    '<i style="width:'+acc+'%;background:'+col+'"></i></div></div>';
+}
+function dayChartHTML(st){
+  var days=[], now=new Date();
+  for(var i=13;i>=0;i--){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    var key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+    var g=st.byDay[key]||{n:0,ok:0};
+    days.push({label:d.getDate()+"/"+(d.getMonth()+1),n:g.n,acc:g.n?pctOf(g.ok,g.n):null});
+  }
+  if(!days.some(function(d){return d.n>0;})) return '<p>Todavía no hay actividad registrada por días. Responde ejercicios en cualquier módulo y tu evolución aparecerá aquí.</p>';
+  var W=560,H=190,base=155,bw=30,gap=10,x=8,svg='';
+  days.forEach(function(d){
+    var h=d.acc===null?3:Math.max(3,Math.round(d.acc/100*120));
+    var col=d.acc===null?"var(--line)":d.acc>=75?"var(--good)":d.acc>=55?"var(--amber)":"var(--coral)";
+    svg+='<rect x="'+x+'" y="'+(base-h)+'" width="'+bw+'" height="'+h+'" rx="5" fill="'+col+'"><title>'+d.label+': '+(d.n?d.acc+"% ("+d.n+" respuestas)":"sin actividad")+'</title></rect>';
+    if(d.n) svg+='<text x="'+(x+bw/2)+'" y="'+(base-h-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">'+d.acc+'%</text>';
+    svg+='<text x="'+(x+bw/2)+'" y="'+(base+16)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+d.label+'</text>';
+    x+=bw+gap;
+  });
+  svg+='<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="var(--line)" stroke-width="1"/>';
+  return '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Precisión diaria de los últimos 14 días">'+svg+'</svg></div>'+
+    '<p>Precisión diaria (últimos 14 días). La meta no es un día perfecto: es que la tendencia suba semana a semana.</p>';
+}
+function mockChartHTML(){
+  var mh=state.mockHistory||[];
+  if(mh.length<2) return "";
+  var pts=mh.slice(-10), W=560,H=170,base=140,stepX=(W-60)/Math.max(1,pts.length-1),svg='',line='';
+  pts.forEach(function(m,i){
+    var x=30+i*stepX, y=base-Math.round(m.pct/100*110);
+    line+=(i?"L":"M")+x+" "+y+" ";
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(m.exam==="oet"?"var(--teal2)":"var(--coral)")+'"><title>'+(m.exam==="oet"?"OET":"IELTS")+" "+m.pct+'%</title></circle>';
+    svg+='<text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">'+m.pct+'%</text>';
+  });
+  return '<h3 class="oet-qs-title">Evolución en simulacros completos</h3><div class="stat-card"><div class="chart-wrap">'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución de simulacros"><path d="'+line+'" fill="none" stroke="var(--teal2)" stroke-width="2.5"/>'+svg+
+    '<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="var(--line)"/></svg></div>'+
+    '<p>Cada punto es un simulacro completo terminado. Compara simulacros del mismo examen entre sí.</p></div>';
+}
+function statsHTML(){
+  var st=historyStats();
+  var acc=st.total?pctOf(st.ok,st.total):0;
+  var daysActive=Object.keys(st.byDay).length;
+  var h='<section class="hero"><h1>Estadísticas de evolución</h1><p>Todo lo que respondes en Academia, OET, IELTS, repaso y simulacros se registra aquí automáticamente, sin conexión y sin que tengas que apuntar nada.</p>'+
+    '<div class="hero-stats"><div class="hstat"><b>'+st.total+'</b><span>respuestas registradas</span></div>'+
+    '<div class="hstat"><b>'+(st.total?acc+"%":"—")+'</b><span>precisión global</span></div>'+
+    '<div class="hstat"><b>'+daysActive+'</b><span>días de estudio</span></div>'+
+    '<div class="hstat"><b>'+state.mastered+'</b><span>errores dominados</span></div></div></section>';
+  h+='<div class="stat-grid"><div class="stat-card"><h3>Precisión por área</h3>';
+  var cats=Object.keys(st.byCat).sort();
+  if(!cats.length) h+='<p>Aún no hay datos. Completa una lección o una parte de OET/IELTS y vuelve aquí.</p>';
+  cats.forEach(function(c){
+    var g=st.byCat[c];
+    h+=barRowHTML(c,pctOf(g.ok,g.n),pctOf(g.ok,g.n)+"% · "+g.ok+"/"+g.n);
+  });
+  h+='</div><div class="stat-card"><h3>Evolución diaria</h3>'+dayChartHTML(st)+'</div></div>';
+  h+=mockChartHTML();
+  /* debilidades */
+  var weak=weaknessList();
+  h+='<h3 class="oet-qs-title">Detección de debilidades</h3>';
+  if(!weak.length){
+    h+='<div class="empty"><b>Aún no se pueden detectar debilidades con fiabilidad</b>Necesito al menos 4 respuestas en un área para juzgarla. Sigue practicando y esta sección te dirá exactamente dónde pierdes puntos.</div>';
+  }else{
+    weak.slice(0,6).forEach(function(w,i){
+      var sev=w.acc<50?"Debilidad importante":w.acc<70?"A reforzar":"En buen camino";
+      var trendTxt=w.trend===null?"":w.trend>4?" · ↗ mejorando (+"+w.trend+" pts)":w.trend<-4?" · ↘ empeorando ("+w.trend+" pts)":" · → estable";
+      h+='<div class="weak-item"><h4>'+(i+1)+'. '+esc(w.name)+' — '+w.acc+'% <span class="due-pill '+(w.acc<50?"due":w.acc<70?"soon":"")+'">'+sev+'</span></h4>'+
+        barRowHTML("Precisión",w.acc,w.ok+"/"+w.n+" correctas"+trendTxt)+
+        '<p>'+esc(weaknessAdvice(w))+'</p><div class="ex-actions">';
+      if(w.errIds.length) h+='<button type="button" class="btn coral" data-action="weak-review" data-sub="'+esc(w.name)+'">Repasar mis '+w.errIds.length+' error(es) de esta área</button>';
+      h+='<button type="button" class="btn" data-action="weak-goto" data-cat="'+esc(w.cat)+'">Ir a practicar esta área</button></div></div>';
+    });
+    h+='<p style="color:var(--muted);line-height:1.55">Ordenadas de menor a mayor precisión, solo áreas con al menos 4 respuestas. Ataca la primera debilidad durante una semana y vuelve a medir.</p>';
+  }
+  return h;
+}
+
+/* ---------- Speaking: criterios oficiales OET ---------- */
+var OET_SPEAK_LINGUISTIC=[
+ {key:"intelligibility",name:"Intelligibility (inteligibilidad)",max:6,advice:"Grábate y escúchate: si tú mismo no te entiendes a la primera, el examinador tampoco. Habla más despacio, marca las consonantes finales (asked, tablets) y acentúa la palabra clave de cada frase."},
+ {key:"fluency",name:"Fluency (fluidez)",max:6,advice:"Habla en frases completas sin parar a traducir. Usa muletillas profesionales para ganar tiempo: «Let me explain…», «That's a good question…». Frases cortas y seguidas valen más que una larga con pausas."},
+ {key:"appropriateness",name:"Appropriateness of Language (registro adecuado)",max:6,advice:"Lenguaje sencillo y cortés con el paciente: «could you…?», «please», sin jerga (di «blood pressure», no «hypertension», salvo que lo expliques) y sin órdenes secas."},
+ {key:"grammar",name:"Resources of Grammar & Expression (gramática y expresión)",max:6,advice:"Varía: preguntas abiertas, condicionales («if the pain returns…»), conectores (because, however, so that) y vocabulario clínico preciso. Evita errores típicos del español: «I am agree», «he don't», «informations»."}];
+var OET_SPEAK_CLINICAL=[
+ {key:"relationship",name:"Relationship Building (crear relación)",max:3,advice:"Saluda por su nombre, preséntate, muestra empatía («I can see this is worrying») y agradece su sinceridad. Sin relación, el paciente no cuenta lo importante."},
+ {key:"perspective",name:"Understanding & Incorporating Patient's Perspective (perspectiva del paciente)",max:3,advice:"Pregunta qué sabe, qué teme y qué le importa (su trabajo, su familia) y usa eso en el plan. No corrijas antes de explorar."},
+ {key:"structure",name:"Providing Structure (estructura)",max:3,advice:"Anuncia el orden («First…, then…, finally…»), resume al cerrar y comprueba con teach-back: «To be sure I explained clearly, could you tell me in your own words…?»."},
+ {key:"gathering",name:"Information Gathering (recoger información)",max:3,advice:"Empieza con preguntas abiertas («How have you been getting on with…?») y luego concretas: inicio, duración, intensidad y qué lo mejora o empeora."},
+ {key:"giving",name:"Information Giving (dar información)",max:3,advice:"Explica en trozos pequeños con lenguaje sencillo, comprueba comprensión, da red de seguridad (signos de alarma y a quién llamar) y seguimiento con plazos."}];
+var TURN_CRITERIA=[["relationship","perspective"],["perspective","gathering"],["giving"],["perspective","giving"],["structure","giving"]];
+function speakingCriteriaProfile(s){
+  var acc={};
+  OET_SPEAK_CLINICAL.forEach(function(c){ acc[c.key]={pts:0,max:0}; });
+  s.turns.forEach(function(t,i){
+    var a=state.attempts[t.q.id];
+    if(!a||typeof a.chosen!=="number") return;
+    var kind=t.q.kinds[a.chosen], pts=kind==="best"?2:kind==="cold"?1:0;
+    (TURN_CRITERIA[i]||["giving"]).forEach(function(k){ acc[k].pts+=pts; acc[k].max+=2; });
+  });
+  return OET_SPEAK_CLINICAL.map(function(c){
+    var g=acc[c.key];
+    var score=g.max?Math.round(g.pts/g.max*3*2)/2:0;
+    return {key:c.key,name:c.name,max:3,score:score,advice:c.advice,measured:g.max>0};
+  });
+}
+function critRowsHTML(rows){
+  var h='';
+  rows.forEach(function(r){
+    var acc=Math.round(r.score/r.max*100);
+    h+='<div class="crit-row"><div class="lab"><span>'+esc(r.name)+'</span><span>'+r.score+' / '+r.max+'</span></div>'+
+      '<div class="bar" role="progressbar" aria-valuenow="'+acc+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(r.name)+'"><i style="width:'+acc+'%;background:'+(acc>=67?"var(--good)":acc>=40?"var(--amber)":"var(--coral)")+'"></i></div>'+
+      (r.evidence?'<p>'+esc(r.evidence)+'</p>':'')+'</div>';
+  });
+  return h;
+}
+function speakingCriteriaProfileHTML(s){
+  var rows=speakingCriteriaProfile(s);
+  var total=rows.reduce(function(n,r){return n+r.score;},0);
+  return '<section class="oet-detail"><h3>Tu perfil según los criterios de comunicación clínica del OET</h3>'+
+    '<p>El Speaking del OET se evalúa con 4 criterios lingüísticos (0–6) y 5 de comunicación clínica (0–3). El modo guiado mide los clínicos según tus elecciones: <b>'+total+' / 15</b>. Para medir fluidez, pronunciación y gramática hablando de verdad, usa el modo «Hablar y evaluar».</p>'+
+    critRowsHTML(rows)+'</section>';
+}
+
+/* ---------- Speaking: hablar, grabar y evaluar (sin IA, offline) ---------- */
+var recState={stream:null,recorder:null,chunks:[],key:null,startedAt:0,urls:{},durations:{}};
+function speakEvalTexts(scenId){
+  if(!state.speakEval.texts[scenId]) state.speakEval.texts[scenId]=["","","","",""];
+  return state.speakEval.texts[scenId];
+}
+function speakTimerLeft(which){
+  var t=state.speakTimers[which];
+  if(t.running&&t.endsAt) return Math.max(0,Math.ceil((t.endsAt-Date.now())/1000));
+  return t.left;
+}
+var speakTimerInterval=null;
+function stopSpeakTimerInterval(){ if(speakTimerInterval){clearInterval(speakTimerInterval);speakTimerInterval=null;} }
+function startSpeakTimerInterval(){
+  stopSpeakTimerInterval();
+  speakTimerInterval=setInterval(function(){
+    var any=false;
+    ["prep","talk"].forEach(function(which){
+      var el=document.querySelector('[data-speak-clock="'+which+'"]');
+      var left=speakTimerLeft(which);
+      if(el){ el.textContent=fmtClock(left); el.classList.toggle("low",left<=30&&left>0); }
+      if(state.speakTimers[which].running){
+        any=true;
+        if(left<=0){
+          state.speakTimers[which].running=false; state.speakTimers[which].left=0; state.speakTimers[which].endsAt=null;
+          saveProgress();
+          toast(which==="prep"?"⏰ 3 minutos de preparación cumplidos: empieza el role-play (5 minutos).":"⏰ 5 minutos cumplidos: así termina el role-play en el examen.");
+          render();
+        }
+      }
+    });
+    if(!any) stopSpeakTimerInterval();
+  },250);
+}
+function speakTimerHTML(which,label,help){
+  var t=state.speakTimers[which], left=speakTimerLeft(which), total=which==="prep"?180:300;
+  return '<section class="timer-box" aria-label="'+esc(label)+'">'+
+    '<div class="timer-clock'+(left<=30&&left>0?" low":"")+'" data-speak-clock="'+which+'" role="timer" aria-label="Tiempo restante">'+fmtClock(left)+'</div>'+
+    '<div class="timer-side"><p><b>'+esc(label)+'</b> · '+esc(help)+'</p><div class="ex-actions" style="margin-top:8px">'+
+    (t.running?'<button type="button" class="btn" data-action="speak-timer-pause" data-which="'+which+'">Pausar</button>'
+      :'<button type="button" class="btn coral" data-action="speak-timer-start" data-which="'+which+'">'+(left<total&&left>0?"Seguir":"Iniciar ("+fmtClock(total)+")")+'</button>')+
+    '<button type="button" class="btn" data-action="speak-timer-reset" data-which="'+which+'">Reiniciar</button></div></div></section>';
+}
+function speakingEvalHTML(){
+  var s=wsScen(state.speakingScenario);
+  var texts=speakEvalTexts(s.id);
+  var intel=(typeof state.speakEval.intelligibility[s.id]==="number")?state.speakEval.intelligibility[s.id]:3;
+  var h='<div class="oet-subnav" role="group" aria-label="Escenarios de Speaking evaluado">';
+  SPEAK_SCEN.forEach(function(ss){
+    h+='<button type="button" class="btn'+(ss.id===s.id?" primary":"")+'" data-action="speaking-scenario" data-scen="'+ss.id+'" aria-pressed="'+(ss.id===s.id)+'">'+ss.icon+' '+esc(ss.title)+'</button>';
+  });
+  h+='</div>';
+  h+='<section class="oet-detail"><h3>'+s.icon+' Role-play evaluado · '+esc(s.title)+'</h3><p>'+esc(s.setting)+'</p>'+
+     '<p><b>Tu tarjeta de enfermería (Nurse Roleplay Card):</b></p><ul>';
+  s.card.forEach(function(line){ h+='<li>'+esc(line)+'</li>'; });
+  h+='</ul><p>Formato real del OET: <b>3 minutos</b> para preparar la tarjeta y <b>5 minutos</b> de conversación. En cada turno: escucha al paciente, <b>responde en voz alta grabándote</b> y escribe lo que dijiste (o lo que dirías). Al final, «Evaluar» puntúa tu actuación con los <b>9 criterios oficiales del OET</b> y te dice qué mejorar primero. Todo funciona <b>sin conexión</b>: la grabación se queda en tu teléfono y la evaluación se calcula en la propia aplicación.</p>'+
+     '<p>Para conversar en vivo, ve a la pestaña <b>Profesor gratuito</b>: chat escrito y llamada de voz con la voz de tu teléfono, sin límite de tiempo.</p></section>';
+  h+=speakTimerHTML("prep","Preparación","Lee la tarjeta y piensa tus frases de apertura, empatía y cierre.");
+  h+=speakTimerHTML("talk","Role-play","Habla sin leer: en el examen no puedes leer respuestas escritas.");
+  s.turns.forEach(function(t,i){
+    var key=s.id+"-"+i;
+    h+='<section class="section"><h3><span class="n">'+(i+1)+'</span>Turno '+(i+1)+' de '+s.turns.length+'</h3>'+
+       '<p class="hint">Criterio en juego: '+esc(t.criterion)+'</p>'+
+       '<div class="chat">'+patientBubble(s,t)+'</div>'+
+       '<div class="ex-actions" style="margin-top:12px">'+
+       '<button type="button" class="btn coral" data-action="rec-toggle" data-key="'+key+'">'+(recState.key===key?"⏹ Detener grabación":"🎙 Grabar mi respuesta")+'</button>'+
+       '<span class="due-pill">La grabación no se guarda al cerrar la app; tu texto sí</span></div>'+
+       '<div id="rec-slot-'+key+'">'+(recState.urls[key]?'<audio class="rec-audio" controls src="'+recState.urls[key]+'"></audio>':'')+'</div>'+
+       '<label class="editor-label" for="speak-text-'+key+'" style="margin-top:12px">Escribe lo que dijiste en inglés</label>'+
+       '<textarea id="speak-text-'+key+'" class="speak-text" data-scen="'+s.id+'" data-turn="'+i+'" rows="4" placeholder="Good morning, Mr Thompson. …">'+esc(texts[i]||"")+'</textarea></section>';
+  });
+  h+='<section class="oet-detail"><h3>Autoevaluación de inteligibilidad</h3>'+
+     '<p>Escucha tus grabaciones y sé honesto: ¿se te entiende a la primera, sin esfuerzo? 0 = casi nada · 3 = se entiende con esfuerzo · 6 = claro y natural. Es el único criterio que la app no puede medir sin IA de voz, por eso lo marcas tú.</p>'+
+     '<label class="editor-label" for="intel-range">Intelligibility: <span id="intel-val">'+intel+'</span> / 6</label>'+
+     '<input type="range" id="intel-range" min="0" max="6" step="0.5" value="'+intel+'" data-scen="'+s.id+'" aria-label="Inteligibilidad de 0 a 6"></section>';
+  h+='<div class="ex-actions" style="margin-top:16px"><button type="button" class="btn primary" data-action="speak-evaluate" data-scen="'+s.id+'">Evaluar con los criterios OET</button>'+
+     '<button type="button" class="btn" data-action="speak-eval-clear" data-scen="'+s.id+'">Borrar mis respuestas</button></div>';
+  if(state.speakEval.evaluated[s.id]){
+    var res=analyzeSpeaking(s,texts,intel,recSecondsFor(s.id));
+    h+=speakingResultHTML(s,res);
+  }
+  var past=(state.speakingEvals||[]).filter(function(x){return x.scen===s.id;});
+  if(past.length){
+    h+='<section class="oet-detail"><h3>Tu evolución en este escenario</h3><p>'+
+      past.slice(-8).map(function(x){ return new Date(x.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})+": <b>"+x.pct+"%</b> ("+x.grade+")"; }).join(" · ")+
+      '</p><p>Meta: nivel B de forma consistente, no una sola vez.</p></section>';
+  }
+  return h;
+}
+function recSecondsFor(scenId){
+  var total=0;
+  Object.keys(recState.durations).forEach(function(k){ if(k.indexOf(scenId+"-")===0) total+=recState.durations[k]; });
+  return total;
+}
+function countMatches(text,patterns){
+  var n=0,found=[];
+  patterns.forEach(function(p){
+    var m=text.match(p.re);
+    if(m){ n+=m.length; if(found.indexOf(p.label)<0) found.push(p.label); }
+  });
+  return {n:n,found:found};
+}
+function analyzeSpeaking(s,texts,intel,recSeconds){
+  var full=texts.join(" \n ").trim();
+  var low=" "+full.toLowerCase()+" ";
+  var words=countWords(full);
+  var sentences=full.split(/[.!?]+/).filter(function(x){return x.trim().length>2;});
+  var questions=(full.match(/\?/g)||[]).length;
+  var answeredTurns=texts.filter(function(t){return countWords(t)>=5;}).length;
+  function P(label,re){ return {label:label,re:re}; }
+  var empathy=countMatches(low,[P("empatía",/\b(i understand|i can see|that sounds|i'?m sorry|it'?s understandable|many people feel|thank you for telling me|that must be)\b/g)]);
+  var polite=countMatches(low,[P("cortesía",/\b(please|could you|would you|thank you|shall we|let'?s)\b/g)]);
+  var greeting=countMatches(low,[P("saludo",/\b(good morning|good afternoon|hello|hi)\b/g),P("nombre del paciente",/\b(mr|mrs|ms|miss)\s+[a-z]+/g),P("presentación",/\b(my name is|i'?m (the|your) nurse|i am (the|your) nurse)\b/g)]);
+  var openQ=countMatches(low,[P("preguntas abiertas",/\b(how (have|has|are|do|did)|what (worries|concerns|have|do|did)|tell me|could you tell me|can you tell me|what feels|how long|when did)\b/g)]);
+  var explore=countMatches(low,[P("explorar perspectiva",/\b(what (worries|concerns) you|what have you heard|how do you feel|what matters|your (job|family|work)|most difficult|frighten|worried|concern)\b/g)]);
+  var structure=countMatches(low,[P("señalización",/\b(first|then|next|finally|to summarise|to summarize|in summary|let'?s agree|the plan is|so,? (today|from today))\b/g)]);
+  var teachback=countMatches(low,[P("teach-back",/\b(in your own words|to be sure i explained|just so i know|repeat back|what will you do|does that (make sense|sound))\b/g)]);
+  var safety=countMatches(low,[P("red de seguridad",/\b(call (us|the|me)|phone|come back|return (if|to)|if you (develop|notice|feel|have)|warning signs|leaflet|out-of-hours|review in|follow[- ]?up|appointment)\b/g)]);
+  var explain=countMatches(low,[P("explicación sencilla",/\b(because|this means|for example|a bit like|helps (your|to)|reduces the risk|so that)\b/g)]);
+  var connectors=countMatches(low,[P("conectores",/\b(because|however|although|so that|for example|in addition|in the meantime|as well as|instead of|rather than)\b/g)]);
+  var complex=countMatches(low,[P("frases complejas",/\b(which|who|if|when|while|although|because|so that)\b/g)]);
+  var jargon=countMatches(low,[P("jerga sin explicar",/\b(hypertension|chronic|contraindicated|prophylaxis|oedema|edema|dyspnoea|myocardial|antihypertensive|comorbidit\w*)\b/g)]);
+  var blunt=countMatches(full,[P("órdenes secas",/(^|[.!?]\s+)(Stop|Don't|You must|Just|Never|Sit down|Take this)\b/g)]);
+  var fillers=countMatches(low,[P("muletillas",/\b(um+|uh+|er+|erm)\b/g)]);
+  var errors=countMatches(low,[
+    P("«I am agree»",/\bi am agree\b/g),P("«he/she don't»",/\b(he|she|it) don'?t\b/g),
+    P("«she have»",/\b(he|she|it) have\b/g),P("«informations/advices»",/\b(informations|advices|peoples|furnitures)\b/g),
+    P("«more better»",/\bmore (better|worse|easier)\b/g),P("«must to / can to»",/\b(must|can|could|should) to\b/g),
+    P("«discuss about»",/\bdiscuss about\b/g),P("«I no understand»",/\bi no (understand|know|speak)\b/g),
+    P("«married with»",/\bmarried with\b/g),P("«depend of»",/\bdepend of\b/g),
+    P("«in the morning» mal usado",/\b(take|takes) in the morning the\b/g)]);
+  function clamp(v,max){ return Math.max(0,Math.min(max,Math.round(v*2)/2)); }
+  var wpm=recSeconds>20?Math.round(words/(recSeconds/60)):null;
+  var fluency;
+  if(words<40) fluency=1;
+  else if(words<90) fluency=2.5;
+  else if(words<160) fluency=3.5;
+  else if(words<240) fluency=4.5;
+  else fluency=5;
+  if(wpm!==null){ if(wpm>=110&&wpm<=170) fluency+=0.5; else if(wpm<70) fluency-=1; else if(wpm>200) fluency-=0.5; }
+  fluency-=Math.min(1,fillers.n*0.25);
+  if(answeredTurns<5) fluency-=(5-answeredTurns)*0.5;
+  var appropriateness=3+Math.min(1.5,empathy.n*0.5)+Math.min(1,polite.n*0.25)-Math.min(1.5,jargon.n*0.5)-Math.min(1.5,blunt.n*0.5);
+  var avgSent=sentences.length?words/sentences.length:0;
+  var grammar=2.5+(avgSent>=9?1:avgSent>=6?0.5:0)+Math.min(1,connectors.n*0.25)+Math.min(1,complex.n*0.2)-Math.min(2.5,errors.n*0.7);
+  var ling=[
+    {key:"intelligibility",name:OET_SPEAK_LINGUISTIC[0].name,max:6,score:clamp(intel,6),advice:OET_SPEAK_LINGUISTIC[0].advice,
+     evidence:"Autoevaluación al escucharte: "+intel+"/6."+(recSeconds>0?" Grabaste "+Math.round(recSeconds)+" s de respuesta.":" Sin grabación en esta sesión: grábate para juzgarte con oído real.")},
+    {key:"fluency",name:OET_SPEAK_LINGUISTIC[1].name,max:6,score:clamp(fluency,6),advice:OET_SPEAK_LINGUISTIC[1].advice,
+     evidence:words+" palabras en "+answeredTurns+"/5 turnos respondidos"+(wpm!==null?", ritmo ≈"+wpm+" palabras/min (meta 110–170)":"")+(fillers.n?", "+fillers.n+" muletilla(s) detectada(s)":"")+". En 5 minutos de role-play se esperan unas 450–650 palabras tuyas; aquí practicas por turnos."},
+    {key:"appropriateness",name:OET_SPEAK_LINGUISTIC[2].name,max:6,score:clamp(appropriateness,6),advice:OET_SPEAK_LINGUISTIC[2].advice,
+     evidence:"Empatía ×"+empathy.n+", cortesía ×"+polite.n+(jargon.n?", jerga sin explicar ×"+jargon.n:"")+(blunt.n?", órdenes secas ×"+blunt.n:"")+"."},
+    {key:"grammar",name:OET_SPEAK_LINGUISTIC[3].name,max:6,score:clamp(grammar,6),advice:OET_SPEAK_LINGUISTIC[3].advice,
+     evidence:"Frase media de "+Math.round(avgSent)+" palabras, conectores ×"+connectors.n+", estructuras complejas ×"+complex.n+(errors.n?", errores típicos detectados: "+errors.found.join(", "):", sin errores típicos detectados")+"."}];
+  function clinScore(parts){
+    var v=0;
+    parts.forEach(function(p){ v+=Math.min(p.cap,p.n*p.each); });
+    return clamp(v,3);
+  }
+  var clin=[
+    {key:"relationship",name:OET_SPEAK_CLINICAL[0].name,max:3,advice:OET_SPEAK_CLINICAL[0].advice,
+     score:clinScore([{n:greeting.n,each:0.7,cap:1.4},{n:empathy.n,each:0.6,cap:1.6}]),
+     evidence:"Saludo/presentación ×"+greeting.n+", frases de empatía ×"+empathy.n+"."},
+    {key:"perspective",name:OET_SPEAK_CLINICAL[1].name,max:3,advice:OET_SPEAK_CLINICAL[1].advice,
+     score:clinScore([{n:explore.n,each:0.7,cap:1.8},{n:openQ.n,each:0.4,cap:1.2}]),
+     evidence:"Exploración de su perspectiva ×"+explore.n+", preguntas abiertas ×"+openQ.n+"."},
+    {key:"structure",name:OET_SPEAK_CLINICAL[2].name,max:3,advice:OET_SPEAK_CLINICAL[2].advice,
+     score:clinScore([{n:structure.n,each:0.6,cap:1.5},{n:teachback.n,each:1.2,cap:1.5}]),
+     evidence:"Señalización/resumen ×"+structure.n+", teach-back ×"+teachback.n+(teachback.n?"":" — falta comprobar comprensión al cerrar")+"."},
+    {key:"gathering",name:OET_SPEAK_CLINICAL[3].name,max:3,advice:OET_SPEAK_CLINICAL[3].advice,
+     score:clinScore([{n:questions,each:0.45,cap:1.6},{n:openQ.n,each:0.5,cap:1.4}]),
+     evidence:questions+" pregunta(s) en total, "+openQ.n+" abierta(s)."},
+    {key:"giving",name:OET_SPEAK_CLINICAL[4].name,max:3,advice:OET_SPEAK_CLINICAL[4].advice,
+     score:clinScore([{n:explain.n,each:0.5,cap:1.4},{n:safety.n,each:0.6,cap:1.6}]),
+     evidence:"Explicaciones con «because/for example» ×"+explain.n+", red de seguridad/seguimiento ×"+safety.n+"."}];
+  var total=ling.reduce(function(n,r){return n+r.score;},0)+clin.reduce(function(n,r){return n+r.score;},0);
+  var pct=Math.round(total/39*100);
+  var all=ling.concat(clin).slice().sort(function(a,b){ return (a.score/a.max)-(b.score/b.max); });
+  return {ling:ling,clin:clin,total:total,pct:pct,grade:gradeFromPct(pct),words:words,priorities:all.slice(0,3)};
+}
+function speakingResultHTML(s,res){
+  var h='<section class="oet-detail" id="speak-result"><h3>Resultado · Criterios oficiales del OET Speaking</h3>'+
+    '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="grade-big">'+res.grade+'</div>'+
+    '<div><b>'+res.total+' / 39 puntos ('+res.pct+'%)</b><p style="margin:4px 0 0;color:var(--muted);line-height:1.55">Estimación formativa calculada en tu teléfono a partir de lo que dijiste y tu autoevaluación de inteligibilidad. No es una nota oficial del OET: úsala para ver qué criterio te frena. Meta: <b>B</b> (≈70% o más) de forma consistente.</p></div></div>';
+  h+='<h3 class="oet-qs-title">Criterios lingüísticos (0–6)</h3>'+critRowsHTML(res.ling);
+  h+='<h3 class="oet-qs-title">Criterios de comunicación clínica (0–3)</h3>'+critRowsHTML(res.clin);
+  h+='<h3 class="oet-qs-title">Tus 3 prioridades para subir de nivel</h3><ol style="line-height:1.65;margin:0;padding-left:22px">';
+  res.priorities.forEach(function(p){ h+='<li><b>'+esc(p.name)+' ('+p.score+'/'+p.max+'):</b> '+esc(p.advice)+'</li>'; });
+  h+='</ol><p style="color:var(--muted);line-height:1.55">Compara ahora tus respuestas con las del modo guiado en este mismo escenario: ahí ves la frase que suma +2 en cada turno.</p></section>';
+  return h;
+}
+function toggleRecording(key){
+  if(recState.key===key&&recState.recorder){
+    try{ recState.recorder.stop(); }catch(e){}
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+    toast("Este navegador no permite grabar audio aquí. Puedes responder en voz alta sin grabar y escribir lo que dijiste: la evaluación funciona igual.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recState.stream=stream; recState.chunks=[]; recState.key=key; recState.startedAt=Date.now();
+    var rec=new MediaRecorder(stream);
+    recState.recorder=rec;
+    rec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) recState.chunks.push(ev.data); };
+    rec.onstop=function(){
+      var blob=new Blob(recState.chunks,{type:rec.mimeType||"audio/webm"});
+      if(recState.urls[key]) URL.revokeObjectURL(recState.urls[key]);
+      recState.urls[key]=URL.createObjectURL(blob);
+      recState.durations[key]=Math.max(1,Math.round((Date.now()-recState.startedAt)/1000));
+      if(recState.stream) recState.stream.getTracks().forEach(function(t){t.stop();});
+      recState.stream=null; recState.recorder=null; recState.key=null;
+      render();
+      toast("Grabación lista: escúchate y escribe lo que dijiste.");
+    };
+    rec.start();
+    render();
+    toast("Grabando… responde en voz alta y pulsa «Detener grabación».");
+  }).catch(function(){
+    toast("No se pudo usar el micrófono (permiso denegado o no disponible). Responde en voz alta sin grabar y escribe tu respuesta.");
+  });
+}
+
+/* ---------- Simulacros completos cronometrados ---------- */
+function mockSections(exam,opts){
+  opts=opts||{};
+  if(exam==="oet"){
+    var listenQ=[], listenStim={};
+    ["A","B"].forEach(function(p){ OET_DATA.listening[p].extracts.forEach(function(ex){
+      ex.questions.forEach(function(q){ listenQ.push(q.id); listenStim[q.id]=ex.id; });
+    });});
+    var readQ=oetPartQuestions("reading","A").concat(oetPartQuestions("reading","B")).concat(oetPartQuestions("reading","C")).map(function(q){return q.id;});
+    var caseId=opts.caseId||W_CASES[0].id;
+    var scenIds=opts.scenIds||[SPEAK_SCEN[0].id,SPEAK_SCEN[1].id];
+    var speakItems=[];
+    scenIds.forEach(function(sid){ var sc=wsScen(sid);
+      sc.turns.forEach(function(t,i){ speakItems.push({qid:t.q.id,scen:sid,turn:i}); });
+    });
+    return [
+      {id:"listening",skill:"Listening",title:"Listening · Partes A y B",minutes:20,type:"mcq",qids:listenQ,stim:listenStim,
+       introEs:"Escucha cada audio y responde. Sin transcripción y sin explicaciones hasta el informe final, como en el examen."},
+      {id:"reading",skill:"Reading",title:"Reading · Partes A, B y C",minutes:40,type:"mcq",qids:readQ,stim:{},
+       introEs:"Parte A de búsqueda rápida (15 min de referencia), protocolos de la Parte B y artículo de la Parte C, en un solo bloque cronometrado."},
+      {id:"writing",skill:"Writing",title:"Writing · Carta clínica",minutes:45,type:"writing-oet",caseId:caseId,
+       introEs:"45 minutos reales. Escribe 180–200 palabras. Sin carta modelo ni autoevaluación hasta el informe final."},
+      {id:"speaking",skill:"Speaking",title:"Speaking · 2 role-plays",minutes:16,type:"speaking-oet",items:speakItems,scenIds:scenIds,
+       introEs:"Dos role-plays completos (3 min de preparación + 5 min de conversación cada uno en el examen; aquí eliges la mejor respuesta por turno)."}
+    ];
+  }
+  var lQ=[], lStim={};
+  Object.keys(IELTS_LISTENING).forEach(function(k){
+    IELTS_LISTENING[k].questions.forEach(function(q){ lQ.push(q.id); lStim[q.id]=IELTS_LISTENING[k].extract.id; });
+  });
+  var rQ=ieltsReadingQuestions("text1").concat(ieltsReadingQuestions("text2")).map(function(q){return q.id;});
+  var spItems=[];
+  IELTS_SPEAKING1.forEach(function(it,i){ spItems.push({qid:it.qObj.id,part:"part1",turn:i}); });
+  spItems.push({cue:true,part:"part2"});
+  IELTS_SPEAKING3.forEach(function(it,i){ spItems.push({qid:it.qObj.id,part:"part3",turn:i}); });
+  return [
+    {id:"listening",skill:"Listening",title:"Listening · Secciones 1–4",minutes:20,type:"mcq",qids:lQ,stim:lStim,
+     introEs:"Cuatro audios multi-acento. Sin transcripción hasta el informe final."},
+    {id:"reading",skill:"Reading",title:"Reading · Textos 1 y 2",minutes:40,type:"mcq",qids:rQ,stim:{},
+     introEs:"Dos textos académicos completos, 20 minutos por texto como en el examen."},
+    {id:"writing",skill:"Writing",title:"Writing · Task 1 + Task 2",minutes:60,type:"writing-ielts",
+     task1Id:opts.task1Id||IELTS_TASK1[0].id,task2Id:opts.task2Id||IELTS_TASK2[0].id,
+     introEs:"60 minutos reales para las dos tareas: unos 20 para Task 1 (150+ palabras) y 40 para Task 2 (250+)."},
+    {id:"speaking",skill:"Speaking",title:"Speaking · Partes 1, 2 y 3",minutes:14,type:"speaking-ielts",items:spItems,
+     introEs:"Parte 1 personal, cue card de la Parte 2 con notas, y Parte 3 abstracta eligiendo la respuesta de banda alta."}
+  ];
+}
+function mockTotalMinutes(exam){
+  return mockSections(exam,{}).reduce(function(n,s){return n+s.minutes;},0);
+}
+function currentMockSections(){
+  var m=state.mock; if(!m) return [];
+  return mockSections(m.exam,m);
+}
+function mockSectionLeft(){
+  var m=state.mock; if(!m) return 0;
+  if(m.pausedLeft) return m.pausedLeft;
+  if(m.sectionEndsAt) return Math.max(0,Math.ceil((m.sectionEndsAt-Date.now())/1000));
+  return 0;
+}
+var mockInterval=null;
+function stopMockInterval(){ if(mockInterval){clearInterval(mockInterval);mockInterval=null;} }
+function startMockInterval(){
+  stopMockInterval();
+  mockInterval=setInterval(function(){
+    var m=state.mock;
+    if(!m||m.phase!=="running"||m.pausedLeft){ stopMockInterval(); return; }
+    var left=mockSectionLeft();
+    var el=document.getElementById("mock-clock");
+    if(el){ el.textContent=fmtClock(left); el.classList.toggle("low",left<=120&&left>0); }
+    if(left<=0){
+      toast("⏰ Tiempo cumplido en esta sección: pasas a la siguiente, como en el examen.");
+      advanceMockSection();
+    }
+  },250);
+}
+function pauseMock(silent){
+  var m=state.mock; if(!m||m.phase!=="running"||m.pausedLeft) return;
+  m.pausedLeft=Math.max(1,mockSectionLeft()); m.sectionEndsAt=null;
+  stopMockInterval(); saveProgress();
+  if(!silent) render();
+}
+function resumeMock(){
+  var m=state.mock; if(!m||m.phase!=="running"||!m.pausedLeft) return;
+  m.sectionEndsAt=Date.now()+m.pausedLeft*1000; m.pausedLeft=null;
+  saveProgress(); render();
+}
+function startMock(exam){
+  var n=(state.mockHistory||[]).filter(function(x){return x.exam===exam;}).length;
+  var opts={};
+  if(exam==="oet"){
+    opts.caseId=state.mockCaseChoice||W_CASES[n%W_CASES.length].id;
+    var pairs=[[0,1],[2,3],[0,2],[1,3]];
+    var pair=pairs[n%pairs.length];
+    opts.scenIds=[SPEAK_SCEN[pair[0]].id,SPEAK_SCEN[pair[1]].id];
+  }else{
+    opts.task1Id=IELTS_TASK1[n%IELTS_TASK1.length].id;
+    opts.task2Id=IELTS_TASK2[n%IELTS_TASK2.length].id;
+  }
+  var secs=mockSections(exam,opts);
+  state.mock={exam:exam,phase:"running",section:0,q:0,answers:{},texts:{},
+    caseId:opts.caseId||null,scenIds:opts.scenIds||null,task1Id:opts.task1Id||null,task2Id:opts.task2Id||null,
+    startedAt:Date.now(),sectionEndsAt:Date.now()+secs[0].minutes*60000,pausedLeft:null,
+    recorded:false,reportChecks:{},confirmFinish:false,confirmAbandon:false,finishedAt:null};
+  saveProgress(); render(); window.scrollTo(0,0);
+  toast("Simulacro "+(exam==="oet"?"OET":"IELTS")+" iniciado: "+secs.length+" secciones, "+mockTotalMinutes(exam)+" minutos en total. Sin explicaciones hasta el final.");
+}
+function advanceMockSection(){
+  var m=state.mock; if(!m) return;
+  var secs=currentMockSections();
+  m.confirmFinish=false;
+  if(m.section>=secs.length-1){ finishMock(); return; }
+  m.section++; m.q=0; m.pausedLeft=null;
+  m.sectionEndsAt=Date.now()+secs[m.section].minutes*60000;
+  saveProgress(); render(); window.scrollTo(0,0);
+}
+function mockResults(){
+  var m=state.mock, secs=currentMockSections(), skills={}, wrong=[];
+  secs.forEach(function(sec){
+    if(sec.type==="mcq"){
+      var ok=0;
+      sec.qids.forEach(function(qid){
+        var q=REGISTRY[qid], a=m.answers[qid];
+        if(a===q.answer) ok++; else wrong.push({qid:qid,chosen:(typeof a==="number"?a:null),skill:sec.skill});
+      });
+      skills[sec.skill]={pct:pctOf(ok,sec.qids.length),detail:ok+"/"+sec.qids.length+" correctas"};
+    }else if(sec.type==="speaking-oet"){
+      var pts=0,max=sec.items.length*2;
+      sec.items.forEach(function(it){
+        var q=REGISTRY[it.qid], a=m.answers[it.qid];
+        if(typeof a==="number"){ var k=q.kinds[a]; pts+=k==="best"?2:k==="cold"?1:0; }
+        if(a!==q.answer) wrong.push({qid:it.qid,chosen:(typeof a==="number"?a:null),skill:sec.skill,speaking:true});
+      });
+      skills[sec.skill]={pct:pctOf(pts,max),detail:pts+"/"+max+" puntos de comunicación clínica"};
+    }else if(sec.type==="speaking-ielts"){
+      var items=sec.items.filter(function(it){return it.qid;}), ok2=0;
+      items.forEach(function(it){
+        var q=REGISTRY[it.qid], a=m.answers[it.qid];
+        if(a===q.answer) ok2++; else wrong.push({qid:it.qid,chosen:(typeof a==="number"?a:null),skill:sec.skill});
+      });
+      skills[sec.skill]={pct:pctOf(ok2,items.length),detail:ok2+"/"+items.length+" respuestas de banda alta"};
+    }else if(sec.type==="writing-oet"){
+      var words=countWords(m.texts["oet-writing"]||"");
+      var checks=OET_WRITING_CRITERIA.filter(function(c,i){return m.reportChecks["oet-"+i];}).length;
+      var wordPct=(words>=180&&words<=200)?100:words===0?0:Math.max(0,100-Math.abs(words-190));
+      skills[sec.skill]={pct:Math.round(wordPct*0.4+(checks/6*100)*0.6),detail:words+" palabras (meta 180–200) · autoevaluación "+checks+"/6",words:words,checks:checks};
+    }else if(sec.type==="writing-ielts"){
+      var w1=countWords(m.texts["ielts-task1"]||""), w2=countWords(m.texts["ielts-task2"]||"");
+      var c1=IELTS_WRITING_CRITERIA.filter(function(c,i){return m.reportChecks["t1-"+i];}).length;
+      var c2=IELTS_WRITING_CRITERIA.filter(function(c,i){return m.reportChecks["t2-"+i];}).length;
+      var p1=(w1>=150?50:Math.round(w1/150*50))+(c1/4*50);
+      var p2=(w2>=250?50:Math.round(w2/250*50))+(c2/4*50);
+      skills[sec.skill]={pct:Math.round((p1+p2)/2),detail:"Task 1: "+w1+" palabras, "+c1+"/4 · Task 2: "+w2+" palabras, "+c2+"/4",words:w1+w2,checks:c1+c2};
+    }
+  });
+  var pcts=Object.keys(skills).map(function(k){return skills[k].pct;});
+  var overall=pcts.length?Math.round(pcts.reduce(function(a,b){return a+b;},0)/pcts.length):0;
+  return {skills:skills,overall:overall,wrong:wrong};
+}
+function finishMock(){
+  var m=state.mock; if(!m) return;
+  m.phase="report"; m.finishedAt=Date.now(); m.sectionEndsAt=null; m.pausedLeft=null;
+  stopMockInterval(); stopAudio(true);
+  if(!m.recorded){
+    m.recorded=true;
+    var secs=currentMockSections();
+    secs.forEach(function(sec){
+      var qids=sec.type==="mcq"?sec.qids:(sec.items?sec.items.filter(function(it){return it.qid;}).map(function(it){return it.qid;}):[]);
+      qids.forEach(function(qid){
+        var q=REGISTRY[qid], a=m.answers[qid];
+        recordResult(qid,a===q.answer,false,(typeof a==="number"?a:undefined));
+      });
+    });
+    var res=mockResults();
+    if(!state.mockHistory) state.mockHistory=[];
+    state.mockHistory.push({t:Date.now(),exam:m.exam,pct:res.overall,
+      skills:Object.keys(res.skills).map(function(k){return k+" "+res.skills[k].pct+"%";}).join(" · ")});
+    if(state.mockHistory.length>60) state.mockHistory=state.mockHistory.slice(-60);
+  }
+  saveProgress(); render(); window.scrollTo(0,0);
+  toast("Simulacro terminado: aquí está tu informe completo. Tus fallos entraron en la repetición inteligente.");
+}
+function mockStimulusHTML(sec,qid){
+  var m=state.mock;
+  if(sec.id==="listening"&&sec.stim[qid]){
+    var ex=findExtract(sec.stim[qid]);
+    return ex?audioBoxHTML(ex,true):"";
+  }
+  if(m.exam==="oet"&&sec.id==="reading"){
+    if(qid.indexOf("oet-ra-")===0){
+      var h='<details class="stimulus" open><summary>Textos de la Parte A (4 textos cortos)</summary>';
+      OET_DATA.reading.A.texts.forEach(function(t){ h+='<p><b>'+esc(t.title)+'</b></p>'; t.paras.forEach(function(p){h+='<p>'+esc(p)+'</p>';}); });
+      return h+'</details>';
+    }
+    if(qid.indexOf("oet-rb-")===0){
+      var item=OET_DATA.reading.B.items.filter(function(it){return it.q.id===qid;})[0];
+      return item?'<article class="reading-text"><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></article>':"";
+    }
+    var d=OET_DATA.reading.C;
+    var h2='<details class="stimulus"><summary>Artículo de la Parte C · '+esc(d.articleTitle)+'</summary>';
+    d.paras.forEach(function(p){ h2+='<p>'+esc(p)+'</p>'; });
+    return h2+'</details>';
+  }
+  if(m.exam==="ielts"&&sec.id==="reading"){
+    var key=qid.indexOf("ielts-r1-")===0?"text1":"text2";
+    var rd=IELTS_READING[key];
+    var h3='<details class="stimulus"><summary>'+esc(rd.title)+'</summary>';
+    rd.paras.forEach(function(p){ h3+='<p><span class="para-label">'+p[0]+'</span>'+esc(p[1])+'</p>'; });
+    return h3+'</details>';
+  }
+  return "";
+}
+function mockOptionsHTML(qid){
+  var m=state.mock, q=REGISTRY[qid], sel=m.answers[qid];
+  var letters=["A","B","C","D"], h='<div class="opts">';
+  q.opts.forEach(function(o,i){
+    h+='<button type="button" class="opt'+(sel===i?" selected":"")+'" data-action="mock-answer" data-qid="'+qid+'" data-idx="'+i+'" aria-pressed="'+(sel===i)+'"><span class="letter">'+letters[i]+'</span><span>'+esc(o[0])+'</span></button>';
+  });
+  return h+'</div>';
+}
+function mockNavHTML(sec,total,answeredCount){
+  var m=state.mock, h='<div class="mock-nav" role="group" aria-label="Navegador de preguntas">';
+  for(var i=0;i<total;i++){
+    var item=sec.type==="mcq"?{qid:sec.qids[i]}:sec.items[i];
+    var answered=item.qid&&typeof m.answers[item.qid]==="number";
+    h+='<button type="button" class="mock-dot'+(answered?" answered":"")+(i===m.q?" current":"")+'" data-action="mock-goto" data-idx="'+i+'" aria-label="Ir a la pregunta '+(i+1)+(answered?", respondida":"")+'">'+(i+1)+'</button>';
+  }
+  return h+'</div><p style="color:var(--muted);margin:0">Respondidas: <b>'+answeredCount+'/'+total+'</b>. Puedes cambiar cualquier respuesta hasta terminar la sección.</p>';
+}
+function mockRunningHTML(){
+  var m=state.mock, secs=currentMockSections(), sec=secs[m.section];
+  var left=mockSectionLeft();
+  var h='<section class="mock-head"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">'+
+    '<div class="mock-clock'+(left<=120&&left>0?" low":"")+'" id="mock-clock" role="timer" aria-label="Tiempo restante de la sección">'+fmtClock(left)+'</div>'+
+    '<div style="flex:1;min-width:220px"><b>Simulacro completo '+(m.exam==="oet"?"OET Nursing":"IELTS Academic")+'</b> · Sección '+(m.section+1)+' de '+secs.length+': '+esc(sec.title)+
+    '<p style="margin:6px 0 0;color:var(--muted);line-height:1.5">'+esc(sec.introEs)+(m.pausedLeft?' <b>En pausa.</b> El reloj está detenido; en el examen real no hay pausa.':'')+'</p></div></div>'+
+    '<div class="bar" style="margin-top:14px" role="progressbar" aria-valuenow="'+Math.round(m.section/secs.length*100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del simulacro"><i style="width:'+Math.round(m.section/secs.length*100)+'%"></i></div>'+
+    '<div class="ex-actions">'+
+    (m.pausedLeft?'<button type="button" class="btn primary" data-action="mock-resume">Seguir el simulacro</button>'
+                  :'<button type="button" class="btn" data-action="mock-pause">Pausar</button>')+
+    (m.confirmAbandon?'<button type="button" class="btn coral" data-action="mock-abandon-confirm">Sí, abandonar y borrar este simulacro</button><button type="button" class="btn" data-action="mock-abandon-cancel">No, seguir</button>'
+                     :'<button type="button" class="btn" data-action="mock-abandon">Abandonar simulacro</button>')+
+    '</div></section>';
+  if(sec.type==="mcq"){
+    var qid=sec.qids[m.q], q=REGISTRY[qid];
+    var answered=sec.qids.filter(function(id){return typeof m.answers[id]==="number";}).length;
+    h+=mockNavHTML(sec,sec.qids.length,answered);
+    h+=mockStimulusHTML(sec,qid);
+    h+='<div class="ex"><span class="tag">'+esc(sec.title)+' · Pregunta '+(m.q+1)+' de '+sec.qids.length+'</span>'+
+       '<p class="q">'+esc(q.q).replace("___",'<span class="blank">&nbsp;</span>')+'</p>'+mockOptionsHTML(qid)+'</div>';
+  }else if(sec.type==="speaking-oet"){
+    var it=sec.items[m.q], sc=wsScen(it.scen), turn=sc.turns[it.turn];
+    var answeredS=sec.items.filter(function(x){return typeof m.answers[x.qid]==="number";}).length;
+    h+=mockNavHTML(sec,sec.items.length,answeredS);
+    if(it.turn===0){
+      h+='<section class="oet-detail"><h3>'+sc.icon+' Role-play · '+esc(sc.title)+'</h3><p>'+esc(sc.setting)+'</p><p><b>Tu tarjeta:</b></p><ul>';
+      sc.card.forEach(function(line){ h+='<li>'+esc(line)+'</li>'; });
+      h+='</ul></section>';
+    }
+    h+='<div class="chat" style="margin-top:16px">'+patientBubble(sc,turn)+'</div>';
+    h+='<div class="ex"><span class="tag">Tu respuesta como enfermero/a · Turno '+(it.turn+1)+' de '+sc.turns.length+'</span>'+mockOptionsHTML(it.qid)+'</div>';
+  }else if(sec.type==="speaking-ielts"){
+    var it2=sec.items[m.q];
+    var answeredI=sec.items.filter(function(x){return x.qid&&typeof m.answers[x.qid]==="number";}).length;
+    h+=mockNavHTML(sec,sec.items.length,answeredI);
+    if(it2.cue){
+      h+='<div class="cue-card"><h3>'+esc(IELTS_CUE.title)+'</h3><p style="margin:0;color:var(--muted)">You should say:</p><ul>';
+      IELTS_CUE.bullets.forEach(function(b){ h+='<li>'+esc(b)+'</li>'; });
+      h+='</ul><p>Prepara 1 minuto con notas y habla en voz alta 1–2 minutos. Escribe tus notas aquí:</p>'+
+         '<textarea class="speak-text mock-text" data-key="cue-notes" rows="5" placeholder="Palabras clave…">'+esc(m.texts["cue-notes"]||"")+'</textarea></div>';
+    }else{
+      var items=it2.part==="part1"?IELTS_SPEAKING1:IELTS_SPEAKING3;
+      var item=items[it2.turn];
+      h+='<div class="chat" style="margin-top:16px"><div class="chat-row"><div class="bubble patient-bubble"><div class="bubble-who">Examiner · '+(it2.part==="part1"?"Parte 1":"Parte 3")+'</div><p>'+esc(item.q)+'</p></div>'+
+         '<button type="button" class="speak" data-action="speak-examiner" data-text="'+esc(item.q)+'" aria-label="Escuchar al examinador">'+SPEAKER+'</button></div></div>';
+      h+='<div class="ex"><span class="tag">Elige la mejor respuesta</span>'+mockOptionsHTML(it2.qid)+'</div>';
+    }
+  }else if(sec.type==="writing-oet"){
+    var c=wsCase(sec.caseId);
+    h+='<section class="oet-detail"><h3>'+c.icon+' '+esc(c.typeEs)+' · '+esc(c.title)+'</h3>'+
+       '<p><b>Destinatario:</b> '+esc(c.recipient)+'</p><div class="transcript"><p><b>Task:</b> '+esc(c.task)+'</p></div></section>';
+    h+='<article class="reading-text"><h4>Case Notes</h4><div class="notes-grid">';
+    c.notes.forEach(function(ns){ h+='<div class="notes-sec"><h5>'+esc(ns[0])+'</h5><ul>'; ns[1].forEach(function(l){h+='<li>'+esc(l)+'</li>';}); h+='</ul></div>'; });
+    h+='</div></article>';
+    h+='<label class="editor-label" for="mock-oet-writing" style="margin-top:16px">Tu carta en inglés (180–200 palabras)</label>'+
+       '<textarea id="mock-oet-writing" class="draft mock-text" data-key="oet-writing" data-min="180" data-max="200" rows="16" placeholder="Dear …">'+esc(m.texts["oet-writing"]||"")+'</textarea>'+
+       '<div class="word-box" id="mock-word-oet-writing">'+countWords(m.texts["oet-writing"]||"")+' palabras · meta 180–200</div>';
+  }else if(sec.type==="writing-ielts"){
+    var t1=IELTS_TASK1.filter(function(x){return x.id===sec.task1Id;})[0]||IELTS_TASK1[0];
+    var t2=IELTS_TASK2.filter(function(x){return x.id===sec.task2Id;})[0]||IELTS_TASK2[0];
+    h+='<section class="oet-detail"><h3>'+esc(t1.title)+'</h3><div class="transcript"><p><b>Task:</b> '+esc(t1.prompt)+'</p></div>';
+    h+='<table class="data-table"><caption>'+esc(t1.table.caption)+'</caption><thead><tr>';
+    t1.table.head.forEach(function(x){ h+='<th scope="col">'+esc(x)+'</th>'; });
+    h+='</tr></thead><tbody>';
+    t1.table.rows.forEach(function(r){ h+='<tr>'; r.forEach(function(x){ h+='<td>'+esc(x)+'</td>'; }); h+='</tr>'; });
+    h+='</tbody></table></section>';
+    h+='<label class="editor-label" for="mock-ielts-task1" style="margin-top:16px">Task 1 · Mínimo 150 palabras (unos 20 min)</label>'+
+       '<textarea id="mock-ielts-task1" class="draft mock-text" data-key="ielts-task1" data-min="150" rows="12" placeholder="The table illustrates…">'+esc(m.texts["ielts-task1"]||"")+'</textarea>'+
+       '<div class="word-box" id="mock-word-ielts-task1">'+countWords(m.texts["ielts-task1"]||"")+' palabras · mínimo 150</div>';
+    h+='<section class="oet-detail" style="margin-top:18px"><h3>'+esc(t2.title)+'</h3><div class="transcript"><p><b>Task:</b> '+esc(t2.prompt)+'</p></div></section>';
+    h+='<label class="editor-label" for="mock-ielts-task2" style="margin-top:16px">Task 2 · Mínimo 250 palabras (unos 40 min)</label>'+
+       '<textarea id="mock-ielts-task2" class="draft mock-text" data-key="ielts-task2" data-min="250" rows="16" placeholder="It is often argued that…">'+esc(m.texts["ielts-task2"]||"")+'</textarea>'+
+       '<div class="word-box" id="mock-word-ielts-task2">'+countWords(m.texts["ielts-task2"]||"")+' palabras · mínimo 250</div>';
+  }
+  /* navegación de sección */
+  var isQ=sec.type==="mcq"||sec.type.indexOf("speaking")===0;
+  var total=isQ?(sec.type==="mcq"?sec.qids.length:sec.items.length):0;
+  h+='<div class="ex-actions" style="margin-top:18px">';
+  if(isQ){
+    h+='<button type="button" class="btn" data-action="mock-prev"'+(m.q===0?" disabled":"")+'>← Anterior</button>';
+    if(m.q<total-1) h+='<button type="button" class="btn primary" data-action="mock-next">Siguiente →</button>';
+  }
+  var unanswered=0;
+  if(sec.type==="mcq") unanswered=sec.qids.filter(function(id){return typeof m.answers[id]!=="number";}).length;
+  if(sec.items) unanswered=sec.items.filter(function(x){return x.qid&&typeof m.answers[x.qid]!=="number";}).length;
+  var last=m.section===secs.length-1;
+  if(m.confirmFinish){
+    h+='<button type="button" class="btn coral" data-action="mock-finish-section-confirm">'+(last?"Sí, terminar el simulacro y ver el informe":"Sí, terminar esta sección")+(unanswered?" ("+unanswered+" sin responder)":"")+'</button>'+
+       '<button type="button" class="btn" data-action="mock-finish-section-cancel">Seguir en esta sección</button>';
+  }else{
+    h+='<button type="button" class="btn '+(isQ&&m.q<total-1?"":"primary")+'" data-action="mock-finish-section">'+(last?"Terminar el simulacro":"Terminar sección y seguir")+'</button>';
+  }
+  h+='</div>';
+  return h;
+}
+function mockReportHTML(){
+  var m=state.mock, res=mockResults();
+  var isOet=m.exam==="oet";
+  var headline=isOet?gradeFromPct(res.overall):bandFromPct(res.overall).toFixed(1);
+  var h='<section class="hero"><h1>Informe del simulacro '+(isOet?"OET Nursing":"IELTS Academic")+'</h1>'+
+    '<p>Resultado global estimado: <b>'+headline+'</b> ('+res.overall+'%). Es una estimación formativa con el contenido de esta aplicación, no una nota oficial. '+
+    (isOet?"Meta habitual: B en cada prueba (confirma el requisito vigente de tu registro).":"Meta: banda 7.0+ en cada prueba, 7.5 global.")+'</p>'+
+    '<div class="hero-stats">';
+  Object.keys(res.skills).forEach(function(k){
+    var sk=res.skills[k];
+    h+='<div class="hstat"><b>'+(isOet?gradeFromPct(sk.pct):bandFromPct(sk.pct).toFixed(1))+'</b><span>'+k+' · '+sk.pct+'%</span></div>';
+  });
+  h+='</div></section>';
+  h+='<div class="stat-card" style="margin-top:16px"><h3>Detalle por prueba</h3>';
+  Object.keys(res.skills).forEach(function(k){
+    h+=barRowHTML(k,res.skills[k].pct,res.skills[k].pct+"% · "+res.skills[k].detail);
+  });
+  h+='<p>Tus fallos ya entraron en la <b>repetición inteligente</b> con fecha de repaso, y este resultado quedó en tu evolución.</p>'+
+     '<div class="ex-actions"><button type="button" class="btn coral" data-action="goto-errors">Repasar mis errores ('+errorCount()+')</button>'+
+     '<button type="button" class="btn" data-action="mock-close-report">Cerrar informe</button></div></div>';
+  /* autoevaluación writing en el informe */
+  var secs=currentMockSections();
+  secs.forEach(function(sec){
+    if(sec.type==="writing-oet"){
+      h+='<section class="oet-detail"><h3>Writing · Autoevaluación con los 6 criterios OET</h3><p>Marca con honestidad lo que tu carta cumple; la nota de Writing del informe se recalcula al momento. Después compárala con la carta modelo en el Simulador OET.</p><div class="checklist">';
+      OET_WRITING_CRITERIA.forEach(function(cr,i){
+        var on=!!m.reportChecks["oet-"+i];
+        h+='<div class="check-item'+(on?" on":"")+'"><div class="grow"><b>'+esc(cr[0])+'</b><p>'+esc(cr[1])+'</p></div>'+
+           '<button type="button" class="btn'+(on?" primary":"")+'" data-action="mock-check" data-key="oet-'+i+'" aria-pressed="'+on+'">'+(on?"✓ Lo cumplí":"Aún no")+'</button></div>';
+      });
+      h+='</div><article class="model-letter" style="margin-top:14px"><p><b>Tu carta ('+countWords(m.texts["oet-writing"]||"")+' palabras):</b></p><p>'+esc(m.texts["oet-writing"]||"(sin texto)")+'</p></article></section>';
+    }
+    if(sec.type==="writing-ielts"){
+      [["t1","Task 1","ielts-task1"],["t2","Task 2","ielts-task2"]].forEach(function(cfg){
+        h+='<section class="oet-detail"><h3>Writing '+cfg[1]+' · Autoevaluación con los 4 criterios IELTS</h3><div class="checklist">';
+        IELTS_WRITING_CRITERIA.forEach(function(cr,i){
+          var on=!!m.reportChecks[cfg[0]+"-"+i];
+          h+='<div class="check-item'+(on?" on":"")+'"><div class="grow"><b>'+esc(cr[0])+'</b><p>'+esc(cr[1])+'</p></div>'+
+             '<button type="button" class="btn'+(on?" primary":"")+'" data-action="mock-check" data-key="'+cfg[0]+'-'+i+'" aria-pressed="'+on+'">'+(on?"✓ Lo cumplí":"Aún no")+'</button></div>';
+        });
+        h+='</div><article class="model-letter" style="margin-top:14px"><p><b>Tu texto ('+countWords(m.texts[cfg[2]]||"")+' palabras):</b></p><p>'+esc(m.texts[cfg[2]]||"(sin texto)")+'</p></article></section>';
+      });
+    }
+  });
+  if(res.wrong.length){
+    h+='<h3 class="oet-qs-title">Revisión de fallos ('+res.wrong.length+') · explicación en español</h3>';
+    res.wrong.forEach(function(w,i){
+      var q=REGISTRY[w.qid];
+      h+='<details class="stimulus"><summary>'+(i+1)+'. '+esc(w.skill)+' · '+esc(q.lessonTitle||"")+' — '+(w.chosen===null?"sin responder":"respuesta incorrecta")+'</summary>'+
+         '<p><b>'+esc(q.q)+'</b></p>';
+      if(w.speaking&&w.chosen!==null) h+=explainSpeaking(q,w.chosen);
+      else if(w.chosen!==null) h+=explainMCQ(q,w.chosen);
+      else h+='<p>La dejaste en blanco. Respuesta correcta: <b>'+esc(q.opts[q.answer][0])+'</b><br>'+esc(q.opts[q.answer][1])+'</p>';
+      h+='</details>';
+    });
+  }else{
+    h+='<div class="empty" style="margin-top:16px"><b>Sin fallos en las preguntas</b>Excelente. Sube la dificultad practicando el Speaking hablando y evaluándote con los criterios OET.</div>';
+  }
+  return h;
+}
+
+/* ---------- Offline real ---------- */
+var swStatus="comprobando…";
+function isOnline(){ return navigator.onLine!==false; }
+function updateNetChip(){
+  var chip=document.getElementById("net-chip"), txt=document.getElementById("net-chip-text");
+  if(!chip||!txt) return;
+  chip.classList.toggle("off",!isOnline());
+  txt.textContent=isOnline()?"En línea":"Sin conexión · offline";
+  chip.title=isOnline()?"Tienes conexión. Todo el contenido también funciona sin ella."
+                        :"Sin conexión: Academia, OET, IELTS, simulacros, estadísticas, repaso y chat escrito siguen funcionando.";
+}
+window.addEventListener("online",function(){ updateNetChip(); toast("Conexión recuperada."); if(state.tab==="progreso") render(); });
+window.addEventListener("offline",function(){ updateNetChip(); toast("Sin conexión: sigues en modo offline. Tu progreso se guarda en el teléfono."); if(state.tab==="progreso") render(); });
+function registerServiceWorker(){
+  if(!("serviceWorker" in navigator)){ swStatus="no disponible en este navegador"; return; }
+  /* La copia descargable es la garantía offline principal. Si el servidor
+     permite registrar el service worker con alcance de la app, la página
+     instalada también se cachea; si no, no pasa nada y no se promete. */
+  navigator.serviceWorker.register("data:application/javascript;base64,LyogTnVyc2VDYXltYW4gUHJlcCDCtyBzZXJ2aWNlIHdvcmtlciBkZSBjYWNow6kgb2ZmbGluZS4KICAgU29sbyBhY3TDumEgc2kgZWwgc2Vydmlkb3IgcGVybWl0ZSByZWdpc3RyYXJsbyBjb24gYWxjYW5jZSBkZSBsYSBhcHAuCiAgIExhIGdhcmFudMOtYSBvZmZsaW5lIHByaW5jaXBhbCBlcyBsYSBjb3BpYSBkZXNjYXJnYWJsZSBkZSB1biBhcmNoaXZvLiAqLwp2YXIgQ0FDSEUgPSAibnVyc2VjYXltYW4tcHJlcC12MiI7CnZhciBBU1NFVFMgPSBbIi4uL2luZGV4Lmh0bWwiLCAiaWNvbi0xOTIucG5nIiwgImljb24tNTEyLnBuZyIsICJtYW5pZmVzdC53ZWJtYW5pZmVzdCJdOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgcmV0dXJuIGNhY2hlLmFkZEFsbChBU1NFVFMpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrICE9PSBDQUNIRTsgfSkKICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LnJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rICYmIG5ldyBVUkwoZXZlbnQucmVxdWVzdC51cmwpLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzcG9uc2UuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==",{scope:"./"}).then(function(){
+    swStatus="activa (caché de la app instalada)";
+    if(state.tab==="progreso") render();
+  }).catch(function(){
+    swStatus="no disponible en este entorno (usa la copia descargable)";
+  });
+}
+function downloadBlob(blob,filename){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+function downloadOfflineCopy(){
+  try{
+    var html="<!doctype html>\n"+document.documentElement.outerHTML;
+    /* quitar referencias a archivos externos: la copia es un solo archivo */
+    html=html.replace(/<link rel="manifest"[^>]*>/,"").replace(/<link rel="apple-touch-icon"[^>]*>/,"");
+    /* sembrar el progreso actual dentro de la copia (solo si está vacía) */
+    var seedJson=JSON.stringify(JSON.stringify(progressData())).replace(/</g,"\\u003c");
+    var seed="<script>try{if(!window.localStorage.getItem("+JSON.stringify(STORAGE_KEY)+"))window.localStorage.setItem("+
+      JSON.stringify(STORAGE_KEY)+","+seedJson+");}catch(e){}<\/script>";
+    var idx=html.indexOf('"use strict"');
+    var scriptStart=html.lastIndexOf("<script>",idx);
+    if(scriptStart>0) html=html.slice(0,scriptStart)+seed+"\n"+html.slice(scriptStart);
+    downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),"NurseCayman-Prep-offline.html");
+    toast("Copia offline descargada: un solo archivo con todo el contenido y tu progreso actual. Ábrela sin internet cuando quieras.");
+  }catch(e){
+    toast("No se pudo generar la copia offline en este navegador. Prueba desde Chrome.");
+  }
+}
+function exportProgress(){
+  downloadBlob(new Blob([JSON.stringify(progressData(),null,2)],{type:"application/json"}),"nursecayman-progreso.json");
+  toast("Progreso exportado: guárdalo para pasarlo a otro teléfono o a la copia offline.");
+}
+function importProgressFile(file){
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result||""));
+      if(applyProgress(data)){ saveProgress(); render(); toast("Progreso importado correctamente."); }
+      else toast("Ese archivo no es un progreso válido de NurseCayman Prep.");
+    }catch(e){ toast("No se pudo leer ese archivo de progreso."); }
+  };
+  reader.readAsText(file);
+}
+function offlineHTML(){
+  var due=dueErrors().length;
+  var h='<h3 class="oet-qs-title">Offline real: qué funciona sin conexión</h3><div class="stat-card">'+
+    '<p style="margin-top:0">Estado ahora: <b>'+(isOnline()?"en línea":"sin conexión (modo offline)")+'</b> · Caché de app instalada: <b>'+esc(swStatus)+'</b> · Repasos vencidos: <b>'+due+'</b></p>'+
+    '<ul class="offline-list">'+
+    '<li><b>Funciona 100% sin conexión:</b> Academia A1–C1, OET e IELTS completos, simulacros cronometrados, evaluación Speaking por criterios, estadísticas y debilidades, repetición inteligente, chat escrito del Profesor con corrección, y todo tu progreso (se guarda solo en el teléfono).</li>'+
+    '<li><b>Audio de escucha:</b> usa las voces del teléfono y la app prefiere voces locales, que suenan offline. Si tu voz en inglés es «de red», descárgala en los ajustes de voz de tu teléfono para oírla sin conexión.</li>'+
+    '<li><b>Grabación de tu voz:</b> funciona offline y no sale del teléfono.</li>'+
+    '<li><b>Reconocimiento de voz de la llamada:</b> en Chrome suele procesarse en servidores de Google, así que <b>puede necesitar internet</b> aunque la app sea offline. Sin conexión, usa el chat escrito: corrige igual.</li>'+
+    '<li><b>Sin letra pequeña:</b> esta aplicación no carga fuentes, librerías ni imágenes de internet. Todo el contenido viaja dentro de la propia página.</li></ul>'+
+    '<div class="ex-actions">'+
+    '<button type="button" class="btn primary" data-action="offline-download">Descargar copia offline (1 archivo)</button>'+
+    '<button type="button" class="btn" data-action="progress-export">Exportar mi progreso (JSON)</button>'+
+    '<label class="btn" for="progress-import" style="cursor:pointer">Importar progreso</label>'+
+    '<input type="file" id="progress-import" accept="application/json,.json" class="hidden" aria-label="Importar progreso desde un archivo JSON"></div>'+
+    '<p>La copia offline es un único archivo HTML con todo el contenido y tu progreso actual: guárdala en el teléfono y ábrela en Cuba o donde no haya internet. Para llevar progreso nuevo a esa copia, exporta el JSON aquí e impórtalo allí.</p></div>';
+  return h;
+}
+
+/* ---------- Pestaña Simulacros y Progreso ---------- */
+function progresoHTML(){
+  if(state.mock&&state.mock.phase==="running") return mockRunningHTML();
+  if(state.mock&&state.mock.phase==="report") return mockReportHTML();
+  var h='<section class="hero"><h1>Simulacros completos y progreso</h1><p>Exámenes completos cronometrados con las 4 pruebas seguidas, sin explicaciones hasta el informe final. Al terminar: nota estimada por prueba, revisión de fallos en español y tus errores directos a la repetición inteligente.</p></section>';
+  h+='<div class="oet-grid">';
+  h+='<div class="oet-card"><h3>Simulacro completo OET Nursing</h3><span class="fmt">'+mockTotalMinutes("oet")+' minutos · Listening 20 · Reading 40 · Writing 45 · Speaking 16</span>'+
+     '<p>Las 4 pruebas seguidas con reloj por sección. Writing con caso real de 45 minutos y 2 role-plays de Speaking. Puedes pausar, pero el informe te dirá tu nivel como si fuera el examen.</p>'+
+     '<div class="ex-actions"><button type="button" class="btn coral" data-action="mock-start" data-exam="oet">Empezar simulacro OET</button></div>'+
+     '<p style="margin-top:10px">Caso de Writing: </p><div class="ex-actions" style="margin-top:4px">';
+  W_CASES.forEach(function(c){
+    var sel=(state.mockCaseChoice||W_CASES[0].id)===c.id;
+    h+='<button type="button" class="btn'+(sel?" primary":"")+'" data-action="mock-case" data-case="'+c.id+'" aria-pressed="'+sel+'">'+c.icon+' '+esc(c.type)+'</button>';
+  });
+  h+='</div></div>';
+  h+='<div class="oet-card"><h3>Simulacro completo IELTS Academic</h3><span class="fmt">'+mockTotalMinutes("ielts")+' minutos · Listening 20 · Reading 40 · Writing 60 · Speaking 14</span>'+
+     '<p>Las 4 pruebas seguidas: 4 audios, 2 textos académicos, Task 1 + Task 2 en 60 minutos y Speaking Partes 1, 2 y 3. Informe con banda estimada por prueba. Meta 7.5.</p>'+
+     '<div class="ex-actions"><button type="button" class="btn coral" data-action="mock-start" data-exam="ielts">Empezar simulacro IELTS</button></div></div>';
+  h+='</div>';
+  var mh=state.mockHistory||[];
+  if(mh.length){
+    h+='<section class="oet-detail"><h3>Historial de simulacros</h3><ul style="line-height:1.8">';
+    mh.slice(-8).reverse().forEach(function(x){
+      h+='<li><b>'+(x.exam==="oet"?"OET":"IELTS")+' · '+x.pct+'%</b> — '+esc(x.skills||"")+' <span style="color:var(--muted)">('+new Date(x.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})+')</span></li>';
+    });
+    h+='</ul></section>';
+  }
+  h+=statsHTML();
+  h+=offlineHTML();
+  return h;
+}
+
+/* ---------- eventos fase 5 ---------- */
+document.getElementById("view").addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-action]"); if(!el) return;
+  var action=el.getAttribute("data-action");
+  if(action==="speaking-mode"){ state.speakingMode=el.getAttribute("data-mode"); saveProgress(); render(); return; }
+  if(action==="speak-timer-start"){
+    var which=el.getAttribute("data-which"), t=state.speakTimers[which];
+    var left=speakTimerLeft(which); if(left<=0) left=(which==="prep"?180:300);
+    t.left=left; t.running=true; t.endsAt=Date.now()+left*1000;
+    saveProgress(); render(); return;
+  }
+  if(action==="speak-timer-pause"){
+    var w2=el.getAttribute("data-which");
+    state.speakTimers[w2].left=speakTimerLeft(w2);
+    state.speakTimers[w2].running=false; state.speakTimers[w2].endsAt=null;
+    saveProgress(); render(); return;
+  }
+  if(action==="speak-timer-reset"){
+    var w3=el.getAttribute("data-which");
+    state.speakTimers[w3]={left:(w3==="prep"?180:300),running:false,endsAt:null};
+    saveProgress(); render(); return;
+  }
+  if(action==="rec-toggle"){ toggleRecording(el.getAttribute("data-key")); return; }
+  if(action==="speak-evaluate"){
+    var scen=wsScen(el.getAttribute("data-scen"));
+    var texts=speakEvalTexts(scen.id);
+    var totalWords=texts.reduce(function(n,t){return n+countWords(t);},0);
+    if(totalWords<20){ toast("Escribe primero tus respuestas (al menos unas frases por turno): sin texto no hay nada que evaluar."); return; }
+    var intel=(typeof state.speakEval.intelligibility[scen.id]==="number")?state.speakEval.intelligibility[scen.id]:3;
+    var res=analyzeSpeaking(scen,texts,intel,recSecondsFor(scen.id));
+    state.speakEval.evaluated[scen.id]=true;
+    if(!state.speakingEvals) state.speakingEvals=[];
+    state.speakingEvals.push({t:Date.now(),scen:scen.id,pct:res.pct,grade:res.grade});
+    if(state.speakingEvals.length>60) state.speakingEvals=state.speakingEvals.slice(-60);
+    if(!state.history) state.history=[];
+    state.history.push({t:Date.now(),q:"speak-eval-"+scen.id,c:"OET Speaking",s:"OET Speaking · "+scen.title,ok:res.pct>=70?1:0,r:0});
+    saveProgress(); render();
+    var slot=document.getElementById("speak-result");
+    if(slot) slot.scrollIntoView({behavior:"smooth",block:"start"});
+    toast("Evaluación lista: nivel estimado "+res.grade+" ("+res.pct+"%). Revisa tus 3 prioridades.");
+    return;
+  }
+  if(action==="speak-eval-clear"){
+    var sid=el.getAttribute("data-scen");
+    state.speakEval.texts[sid]=["","","","",""];
+    delete state.speakEval.evaluated[sid];
+    saveProgress(); render(); return;
+  }
+  if(action==="mock-case"){ state.mockCaseChoice=el.getAttribute("data-case"); saveProgress(); render(); return; }
+  if(action==="mock-start"){ startMock(el.getAttribute("data-exam")); return; }
+  if(action==="mock-pause"){ pauseMock(false); return; }
+  if(action==="mock-resume"){ resumeMock(); return; }
+  if(action==="mock-abandon"){ state.mock.confirmAbandon=true; saveProgress(); render(); return; }
+  if(action==="mock-abandon-cancel"){ state.mock.confirmAbandon=false; saveProgress(); render(); return; }
+  if(action==="mock-abandon-confirm"){
+    state.mock=null; stopMockInterval(); saveProgress(); render(); window.scrollTo(0,0);
+    toast("Simulacro abandonado y borrado. Cuando quieras, empieza otro.");
+    return;
+  }
+  if(action==="mock-answer"){
+    state.mock.answers[el.getAttribute("data-qid")]=parseInt(el.getAttribute("data-idx"),10);
+    saveProgress(); render(); return;
+  }
+  if(action==="mock-goto"){ state.mock.q=parseInt(el.getAttribute("data-idx"),10); saveProgress(); render(); window.scrollTo(0,0); return; }
+  if(action==="mock-prev"){ state.mock.q=Math.max(0,state.mock.q-1); saveProgress(); render(); window.scrollTo(0,0); return; }
+  if(action==="mock-next"){
+    var secs=currentMockSections(), sec=secs[state.mock.section];
+    var total=sec.type==="mcq"?sec.qids.length:sec.items.length;
+    state.mock.q=Math.min(total-1,state.mock.q+1);
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="mock-finish-section"){ state.mock.confirmFinish=true; saveProgress(); render(); return; }
+  if(action==="mock-finish-section-cancel"){ state.mock.confirmFinish=false; saveProgress(); render(); return; }
+  if(action==="mock-finish-section-confirm"){ advanceMockSection(); return; }
+  if(action==="mock-check"){
+    var key=el.getAttribute("data-key");
+    if(state.mock.reportChecks[key]) delete state.mock.reportChecks[key];
+    else state.mock.reportChecks[key]=true;
+    saveProgress(); render(); return;
+  }
+  if(action==="mock-close-report"){ state.mock=null; saveProgress(); render(); window.scrollTo(0,0); return; }
+  if(action==="weak-review"){
+    var sub=el.getAttribute("data-sub");
+    var ids=Object.keys(state.errors).filter(function(id){ return REGISTRY[id]&&subcatOf(REGISTRY[id])===sub; });
+    if(!ids.length){ toast("Ya no quedan errores de esta área en el repaso."); return; }
+    state.tab="errores"; startReview(ids,"free"); return;
+  }
+  if(action==="weak-goto"){
+    var cat=el.getAttribute("data-cat");
+    if(cat.indexOf("OET ")===0){ state.oet=cat.slice(4).toLowerCase(); goTab("oet"); }
+    else if(cat.indexOf("IELTS ")===0){ state.ielts=cat.slice(6).toLowerCase(); goTab("ielts"); }
+    else if(cat.indexOf("Academia ")===0){ state.level=cat.slice(9); state.lessonId=null; goTab("academia"); }
+    else goTab("errores");
+    return;
+  }
+  if(action==="offline-download"){ downloadOfflineCopy(); return; }
+  if(action==="progress-export"){ exportProgress(); return; }
+});
+document.getElementById("view").addEventListener("input",function(ev){
+  var ta=ev.target;
+  if(ta.classList&&ta.classList.contains("speak-text")&&ta.getAttribute("data-scen")){
+    var texts=speakEvalTexts(ta.getAttribute("data-scen"));
+    texts[parseInt(ta.getAttribute("data-turn"),10)]=ta.value;
+    saveProgress(); return;
+  }
+  if(ta.id==="intel-range"){
+    var v=parseFloat(ta.value);
+    state.speakEval.intelligibility[ta.getAttribute("data-scen")]=v;
+    var lab=document.getElementById("intel-val"); if(lab) lab.textContent=v;
+    saveProgress(); return;
+  }
+  if(ta.classList&&ta.classList.contains("mock-text")&&state.mock){
+    var key=ta.getAttribute("data-key");
+    state.mock.texts[key]=ta.value;
+    var box=document.getElementById("mock-word-"+key);
+    if(box){
+      var words=countWords(ta.value), min=parseInt(ta.getAttribute("data-min")||"0",10), max=parseInt(ta.getAttribute("data-max")||"0",10);
+      box.textContent=words+" palabras"+(max?" · meta "+min+"–"+max:min?" · mínimo "+min:"");
+    }
+    saveProgress(); return;
+  }
+});
+document.getElementById("view").addEventListener("change",function(ev){
+  if(ev.target.id==="progress-import") importProgressFile(ev.target.files&&ev.target.files[0]);
+});
+updateNetChip();
+registerServiceWorker();
+
+/* ================= Profesor gratuito: chat + llamada de voz =================
+   Motor de práctica guiado en el propio teléfono: corrección por patrones
+   frecuentes, escenarios clínicos y criterios OET. No es IA generativa
+   tipo Gemini y no promete serlo: es gratis, sin límite de tiempo y las
+   explicaciones van en español. La voz usa Web Speech API del navegador:
+   speechSynthesis (voces del teléfono) para hablar y SpeechRecognition
+   para escuchar (en Chrome puede necesitar internet). */
+var CHAT_ERRORS=[
+ {id:"agree",cat:"Gramática",re:/\bi am agree\b/gi,fix:"I agree",es:"«Agree» es verbo, no adjetivo: se dice «I agree», nunca «I am agree».",wrong:"I am agree with you.",right:"I agree with you."},
+ {id:"he-dont",cat:"Gramática",re:/\b(he|she|it) don'?t\b/gi,fix:"$1 doesn't",es:"Con he/she/it el auxiliar es «doesn't»: «She doesn't take her tablets».",wrong:"She don't take her tablets.",right:"She doesn't take her tablets."},
+ {id:"she-have",cat:"Gramática",re:/\b(he|she|it) have\b/gi,fix:"$1 has",es:"Con he/she/it, «have» se convierte en «has»: «He has a fever».",wrong:"He have a fever.",right:"He has a fever."},
+ {id:"uncountable",cat:"Vocabulario",re:/\b(informations|advices|peoples|furnitures|equipments)\b/gi,fix:function(m){return m.slice(0,-1);},es:"Information, advice, people, furniture y equipment no llevan -s: son incontables o ya son plural.",wrong:"I need some informations.",right:"I need some information."},
+ {id:"more-comparative",cat:"Gramática",re:/\bmore (better|worse|easier|stronger|bigger|smaller|taller|faster|slower|happier)\b/gi,fix:"$1",es:"Los comparativos cortos ya llevan -er: «better», «stronger». Nunca «more better».",wrong:"Today he is more better.",right:"Today he is better."},
+ {id:"modal-to",cat:"Gramática",re:/\b(must|can|could|should|will|may) to\b/gi,fix:"$1",es:"Tras un modal (must, can, should…) el verbo va sin «to»: «You must rest».",wrong:"You must to rest.",right:"You must rest."},
+ {id:"discuss-about",cat:"Preposiciones",re:/\bdiscuss about\b/gi,fix:"discuss",es:"«Discuss» ya incluye la idea de «sobre»: «discuss the plan», sin «about».",wrong:"We discuss about the plan.",right:"We discuss the plan."},
+ {id:"i-no",cat:"Gramática",re:/\bi no (understand|know|speak|remember)\b/gi,fix:"I don't $1",es:"La negación en presente es «I don't + verbo»: «I don't understand».",wrong:"I no understand.",right:"I don't understand."},
+ {id:"married-with",cat:"Preposiciones",re:/\bmarried with\b/gi,fix:"married to",es:"Casado/a con alguien es «married to», no «married with».",wrong:"She is married with a doctor.",right:"She is married to a doctor."},
+ {id:"depend-of",cat:"Preposiciones",re:/\bdepend(s|ed)? of\b/gi,fix:"depend$1 on",es:"Depender de algo es «depend on»: «It depends on the results».",wrong:"It depends of the results.",right:"It depends on the results."},
+ {id:"in-monday",cat:"Preposiciones",re:/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,fix:"on $1",es:"Con los días de la semana va «on»: «on Monday», «on Friday morning».",wrong:"The review is in Monday.",right:"The review is on Monday."},
+ {id:"have-years",cat:"Gramática",re:/\bi have (\d+) years( old)?\b/gi,fix:"I am $1 years old",es:"La edad en inglés va con «be», no con «have»: «I am 40 years old».",wrong:"I have 40 years.",right:"I am 40 years old."},
+ {id:"a-nurse",cat:"Artículos",re:/\b(i am|she is|he is|you are) (nurse|doctor|teacher|patient|student|midwife|surgeon)\b/gi,fix:"$1 a $2",es:"Delante de la profesión va «a»: «I am a nurse», «She is a doctor».",wrong:"I am nurse.",right:"I am a nurse."},
+ {id:"people-is",cat:"Gramática",re:/\bpeople is\b/gi,fix:"people are",es:"«People» es plural: «People are waiting», nunca «people is».",wrong:"People is waiting.",right:"People are waiting."},
+ {id:"didnt-went",cat:"Gramática",re:/\bdidn'?t (went|came|saw|took|gave|felt)\b/gi,fix:function(m,v){return "didn't "+({went:"go",came:"come",saw:"see",took:"take",gave:"give",felt:"feel"})[v.toLowerCase()];},es:"Tras «didn't» el verbo vuelve a su forma base: «didn't go», no «didn't went».",wrong:"He didn't went home.",right:"He didn't go home."},
+ {id:"have-went",cat:"Gramática",re:/\b(have|has) went\b/gi,fix:"$1 gone",es:"El participio de go es «gone»: «She has gone home».",wrong:"She has went home.",right:"She has gone home."},
+ {id:"explain-me",cat:"Gramática",re:/\bexplain me\b/gi,fix:"explain to me",es:"«Explain» necesita «to» delante de la persona: «Explain it to me, please».",wrong:"Explain me this, please.",right:"Explain this to me, please."},
+ {id:"say-me",cat:"Vocabulario",re:/\bsay me\b/gi,fix:"tell me",es:"Decirle algo a alguien es «tell me»; «say» va con lo que se dice: «say hello».",wrong:"Say me your name.",right:"Tell me your name."},
+ {id:"want-that",cat:"Gramática",re:/\bi want that you\b/gi,fix:"I want you to",es:"«Quiero que tú…» es «I want you to + verbo»: «I want you to rest».",wrong:"I want that you rest.",right:"I want you to rest."},
+ {id:"assist-meeting",cat:"Falsos amigos",re:/\bassist (to )?(the|a|an) (meeting|class|course|appointment)\b/gi,fix:"attend $2 $3",es:"Falso amigo: «assist» es ayudar; asistir a una reunión/clase es «attend».",wrong:"I assist to the meeting.",right:"I attend the meeting."},
+ {id:"realize-test",cat:"Falsos amigos",re:/\brealize (a|an|the) (test|procedure|assessment|examination)\b/gi,fix:"carry out $1 $2",es:"Falso amigo: «realize» es darse cuenta; realizar una prueba es «carry out / perform a test».",wrong:"We realize a blood test.",right:"We carry out a blood test."},
+ {id:"i-am-boring",cat:"Vocabulario",re:/\bi am boring\b/gi,fix:"I am bored",es:"«I am boring» significa «soy aburrido». Si te aburres: «I am bored». Igual: tired (cansado), worried (preocupado).",wrong:"I am boring today.",right:"I am bored today."},
+ {id:"how-is-called",cat:"Gramática",re:/\bhow is (it|this|that) called\b/gi,fix:"what is $1 called",es:"«¿Cómo se llama esto?» es «What is this called?», con what, no how.",wrong:"How is this called?",right:"What is this called?"},
+ {id:"what-means",cat:"Gramática",re:/\bwhat means\b/gi,fix:"what does it mean",es:"«¿Qué significa?» es «What does it mean?»: hace falta el auxiliar does.",wrong:"What means this word?",right:"What does this word mean?"},
+ {id:"double-negative",cat:"Gramática",re:/\b(don'?t|doesn'?t|didn'?t) have nothing\b/gi,fix:"$1 have anything",es:"Doble negación incorrecta: «I don't have anything», con anything.",wrong:"I don't have nothing.",right:"I don't have anything."},
+ {id:"since-years",cat:"Gramática",re:/\bsince (\d+) (years|months|weeks|days)\b/gi,fix:"for $1 $2",es:"Duración = «for» (for 3 years); momento concreto = «since» (since 2020).",wrong:"I work here since 3 years.",right:"I have worked here for 3 years."},
+ {id:"at-home",cat:"Preposiciones",re:/\bin the home\b/gi,fix:"at home",es:"En casa es «at home», sin artículo.",wrong:"She is in the home.",right:"She is at home."},
+ {id:"take-decision",cat:"Vocabulario",re:/\btake a decision\b/gi,fix:"make a decision",es:"Colocación: «make a decision» (tomar una decisión).",wrong:"We take a decision today.",right:"We make a decision today."},
+ {id:"make-question",cat:"Vocabulario",re:/\bmake (a|one) question\b/gi,fix:"ask $1 question",es:"Colocación: «ask a question» (hacer una pregunta).",wrong:"Can I make a question?",right:"Can I ask a question?"},
+ {id:"do-mistake",cat:"Vocabulario",re:/\bdo (a|one) mistake\b/gi,fix:"make $1 mistake",es:"Colocación: «make a mistake» (cometer un error).",wrong:"I do a mistake.",right:"I make a mistake."},
+ {id:"much-people",cat:"Gramática",re:/\bmuch people\b/gi,fix:"many people",es:"Con contables en plural va «many»: «many people», «many patients».",wrong:"Much people are waiting.",right:"Many people are waiting."},
+ {id:"arrive-to",cat:"Preposiciones",re:/\barrive to\b/gi,fix:"arrive in",es:"Llegar a un lugar es «arrive in» (ciudad/país) o «arrive at» (hospital, casa), nunca «arrive to».",wrong:"I arrive to Jamaica tomorrow.",right:"I arrive in Jamaica tomorrow."},
+ {id:"listen-me",cat:"Preposiciones",re:/\blisten me\b/gi,fix:"listen to me",es:"Escuchar a alguien es «listen to me»: listen siempre lleva to delante de la persona.",wrong:"Please listen me.",right:"Please listen to me."},
+ {id:"wait-me",cat:"Preposiciones",re:/\bwait me\b/gi,fix:"wait for me",es:"Esperar a alguien es «wait for me».",wrong:"Wait me here, please.",right:"Wait for me here, please."}
+];
+var CHAT_WARNINGS=[
+ {re:/\bconstipated\b/i,es:"Ojo, falso amigo: «constipated» es estreñido. Constipado (resfriado) es «I have a cold / a blocked nose»."},
+ {re:/\bembarrassed\b/i,es:"Ojo: «embarrassed» es avergonzado/a. Embarazada es «pregnant»."},
+ {re:/\bsensible\b/i,es:"Ojo: «sensible» es sensato/a. Sensible (emocionalmente) es «sensitive»."},
+ {re:/\bactually\b/i,es:"Recuerda: «actually» es «en realidad», no «actualmente». Actualmente es «currently / at the moment»."},
+ {re:/\bassist\b/i,es:"Recuerda: «assist» es ayudar. Asistir a un sitio es «attend»."}
+];
+/* registrar ejercicios de repaso para cada error frecuente */
+CHAT_ERRORS.forEach(function(p){
+  var q={id:"chat-err-"+p.id,type:"mcq",level:"Chat",lessonId:null,
+    lessonTitle:"Profesor · "+p.cat,
+    q:"Elige la frase correcta en inglés.",
+    ctx:"Error frecuente detectado en tu práctica con el Profesor. "+p.es,
+    answer:0,
+    opts:[[p.right,"Correcto. "+p.es],[p.wrong,"Incorrecto. "+p.es]],
+    full:p.right,source:null};
+  REGISTRY[q.id]=q; p.qid=q.id;
+});
+var ES_EN_DICT={dolor:"pain",fiebre:"fever",mareo:"dizziness",herida:"wound",pastilla:"tablet",
+ "tensión":"blood pressure","tension":"blood pressure","azúcar":"sugar","respiración":"breathing",
+ tos:"cough","náuseas":"nausea",nauseas:"nausea","vómito":"vomiting",vomito:"vomiting",
+ diarrea:"diarrhoea","estreñimiento":"constipation",alergia:"allergy",cita:"appointment",
+ alta:"discharge",ingreso:"admission",urgencias:"emergency department",enfermero:"nurse",
+ enfermera:"nurse",paciente:"patient","médico":"doctor",medico:"doctor",suero:"IV fluids (a drip)",
+ "inyección":"injection",inyeccion:"injection","radiografía":"X-ray",receta:"prescription",
+ turno:"shift",planta:"ward","quirófano":"operating theatre",anestesia:"anaesthesia",
+ cicatriz:"scar","hinchazón":"swelling",sangrado:"bleeding",desmayo:"fainting",
+ calambre:"cramp",hormigueo:"tingling",entumecimiento:"numbness","escalofríos":"chills",
+ "palpitaciones":"palpitations",insomnio:"insomnia",ansiedad:"anxiety","embarazo":"pregnancy",
+ parto:"childbirth",vacuna:"vaccine",mascarilla:"mask",guantes:"gloves",jeringa:"syringe",
+ aguja:"needle",venda:"bandage","apósito":"dressing",muletas:"crutches",
+ "silla de ruedas":"wheelchair",camilla:"trolley","análisis de sangre":"blood test",
+ "constipado":"a cold / a blocked nose","embarazada":"pregnant",gracias:"thank you",
+ hola:"hello","por favor":"please","perdón":"sorry / excuse me"};
+function correctEnglish(text){
+  var corrected=text, found=[], warnings=[];
+  CHAT_ERRORS.forEach(function(p){
+    var re=new RegExp(p.re.source,"gi");
+    if(re.test(corrected)){
+      corrected=corrected.replace(new RegExp(p.re.source,"gi"),p.fix);
+      found.push(p);
+    }
+  });
+  CHAT_WARNINGS.forEach(function(w){ if(w.re.test(text)) warnings.push(w.es); });
+  if(corrected) corrected=corrected.charAt(0).toUpperCase()+corrected.slice(1);
+  return {corrected:corrected,found:found,warnings:warnings};
+}
+function feedChatError(pattern){
+  var now=Date.now(), id=pattern.qid;
+  if(!state.errors[id]) state.errors[id]={streak:0,fails:0,ease:2.5,reps:0,intervalH:0,dueAt:now,lastAt:null};
+  srsOnFail(state.errors[id],now);
+  if(!state.history) state.history=[];
+  state.history.push({t:now,q:id,c:"Profesor",s:"Profesor · "+pattern.cat,ok:0,r:0});
+}
+function chatFeedback(text){
+  var res=correctEnglish(text);
+  var words=countWords(text);
+  var lines=[];
+  if(res.found.length){
+    res.found.forEach(function(p){ lines.push("✗ "+p.es); feedChatError(p); });
+    lines.push("Forma natural: «"+res.corrected+"»");
+  }else if(words>=6){
+    lines.push("✓ Sin errores frecuentes detectados. Bien construido.");
+  }
+  res.warnings.forEach(function(w){ lines.push("⚠ "+w); });
+  var low=" "+text.toLowerCase()+" ";
+  if(/\b(i understand|that sounds|i'?m sorry|thank you for telling me)\b/.test(low)) lines.push("✓ Buena empatía: eso suma puntos de comunicación clínica en el OET.");
+  if(/\b(how|what|tell me|could you tell me)\b[^.]*\?/.test(low)) lines.push("✓ Pregunta abierta: así se recoge información en el OET.");
+  if(/\b(because|however|for example|so that)\b/.test(low)) lines.push("✓ Buen conector: tu inglés suena más desarrollado.");
+  if(words>0&&words<5&&!res.found.length) lines.push("Respuesta muy corta: extiéndela con «because…» o «for example…». En IELTS y OET, responder con una palabra baja la nota.");
+  if(res.found.length) lines.push("Este error entró en tu Repetición Inteligente: lo practicarás hasta dominarlo.");
+  return {lines:lines,corrected:res.corrected,errors:res.found.length};
+}
+
+var CHAT_TOPICS=[
+ {id:"presentacion",icon:"👋",title:"Presentarte como enfermero",prompts:[
+   {en:"Hello! I'm your English teacher. Tell me about yourself: what's your name, where are you from, and what is your job?",es:"Preséntate: nombre, origen y trabajo. Ejemplo: «My name is… I am from Cuba and I am a nurse.»"},
+   {en:"How many years of experience do you have, and in which areas have you worked?",es:"Habla de tu experiencia: urgencias, cardiología… «I have worked in emergency care for… years.»"},
+   {en:"Why did you choose nursing?",es:"Explica tu motivación con «because»."},
+   {en:"What are your strengths as a nurse?",es:"Tus puntos fuertes: «I am calm under pressure…»"},
+   {en:"Where would you like to work in the future, and why?",es:"Tu plan: Jamaica, Cayman, Saint Lucia… y el porqué."},
+   {en:"What is the most difficult part of learning English for you?",es:"Sé honesto: pronunciación, vocabulario, gramática…"}]},
+ {id:"sintomas",icon:"🩺",title:"Preguntar por síntomas",prompts:[
+   {en:"Let's practise. I am your patient. Ask me what my problem is, in English.",es:"Pregúntame por mi problema: «What seems to be the problem?»"},
+   {en:"I have a pain in my chest. Ask me where exactly, and when it started.",es:"Pregunta dónde y desde cuándo: «Where exactly is the pain? When did it start?»"},
+   {en:"The pain started this morning. Ask me if it goes anywhere else, for example to my arm or jaw.",es:"«Does the pain go anywhere else?»"},
+   {en:"It goes to my left arm. Ask me about other symptoms: breathing, sweating, nausea.",es:"Pregunta por respiración, sudoración y náuseas."},
+   {en:"I feel breathless and sweaty. Tell me what you are going to do now.",es:"Di tu plan: constantes, ECG, avisar al médico. «First, I am going to…»"},
+   {en:"Thank you. Reassure me and explain the next steps in simple words.",es:"Tranquilízame con empatía y explica los pasos sin jerga."}]},
+ {id:"medicacion",icon:"💊",title:"Explicar medicación",prompts:[
+   {en:"I am your patient and I have new tablets. Explain to me how to take them: how many, and when.",es:"«Take one tablet twice a day, with food.»"},
+   {en:"What should I do if I forget a dose?",es:"Explica qué hacer si olvida una dosis, sin duplicar."},
+   {en:"Can these tablets cause side effects? Which ones should I watch for?",es:"Efectos adversos frecuentes y signos de alarma."},
+   {en:"I also take medicine for my blood pressure. Why is it important to tell you that?",es:"Interacciones y seguridad: por qué debe contar toda su medicación."},
+   {en:"How long do I need to take this treatment?",es:"Duración y revisión: «for seven days, then the doctor will review you»."},
+   {en:"Check that I understood: ask me to repeat the plan in my own words.",es:"Teach-back: «Could you tell me in your own words…?»"}]},
+ {id:"alta",icon:"🏠",title:"Cuidados al alta",prompts:[
+   {en:"I am going home today after surgery. Tell me how to care for my wound.",es:"Herida: apósito limpio y seco, cuándo se revisa."},
+   {en:"When can I shower, and when can I drive again?",es:"Ducha y conducción con plazos claros."},
+   {en:"What pain relief can I take at home, and how often?",es:"Analgesia: dosis e intervalo, máximo diario."},
+   {en:"Which warning signs mean I should call the hospital the same day?",es:"Red de seguridad: fiebre, enrojecimiento, dolor que aumenta…"},
+   {en:"Who will visit me at home, and when is my follow-up appointment?",es:"Visitas y seguimiento con fechas."},
+   {en:"Summarise my discharge plan in three clear points.",es:"Resumen en tres puntos: estructura OET."}]},
+ {id:"entrevista",icon:"💼",title:"Entrevista de trabajo",prompts:[
+   {en:"Good morning. Please introduce yourself and tell me why you want this nursing post.",es:"Presentación profesional breve y motivada."},
+   {en:"Tell me about your experience in emergency and cardiology care.",es:"Experiencia concreta con ejemplos."},
+   {en:"How do you cope with a very busy shift and several urgent patients?",es:"Priorización y calma bajo presión."},
+   {en:"Describe a difficult situation with a patient and how you handled it.",es:"Situación, acción y resultado (STAR)."},
+   {en:"How is your English, and how are you improving it?",es:"Honestidad + plan de estudio: esta app, examen OET/IELTS…"},
+   {en:"Do you have any questions for us about the post?",es:"Pregunta algo inteligente: equipo, formación, turnos."}]},
+ {id:"vida",icon:"🌴",title:"Vida diaria y conversación",prompts:[
+   {en:"What do you usually do on your day off?",es:"Rutina con present simple: «I usually…»"},
+   {en:"Tell me about your family.",es:"Familia: «I am married. My wife…»"},
+   {en:"What food do you like, and can you cook?",es:"Comida y cocina."},
+   {en:"Describe your town or city to someone who has never visited it.",es:"Describe tu ciudad: tamaño, clima, gente."},
+   {en:"What are your plans for next year?",es:"Planes con «I am going to… / I would like to…»"},
+   {en:"What music or films do you enjoy, and why?",es:"Gustos con «because»."}]}
+];
+var CHAT_PATIENTS=[
+ {id:"davies",icon:"❤️",name:"Mr Davies · Dolor torácico",setting:"Mr Davies, 58 años, llega a urgencias con dolor en el pecho. Tú eres su enfermero: valora, tranquiliza y actúa.",
+  intro:"Nurse, I have this tight pain in my chest. It started about an hour ago and I'm frightened.",
+  intents:[
+   {keys:["where","location","exactly"],reply:"It's in the centre of my chest, like a heavy weight. It goes into my left arm a bit."},
+   {keys:["when","start","how long","duration"],reply:"It started about an hour ago, while I was walking to the shops. It hasn't gone away."},
+   {keys:["breath","breathing","short of breath"],reply:"Yes, I feel a bit breathless, and I'm sweating even though it's cold."},
+   {keys:["nausea","sick","vomit","sweat"],reply:"I feel sick and sweaty. That's what frightens me."},
+   {keys:["pain","scale","rate","severe","bad"],reply:"I'd say seven out of ten. It's the worst pain I've had."},
+   {keys:["medication","tablets","medicine","take"],reply:"I take tablets for blood pressure and cholesterol. I took them this morning."},
+   {keys:["allerg"],reply:"No allergies that I know of. Penicillin is fine, I think."},
+   {keys:["heart","before","history","angina"],reply:"I had angina two years ago, but this feels different — stronger."},
+   {keys:["ecg","monitor","blood test","doctor","aspirin"],reply:"All right, nurse. Please do whatever you need to do. Will the doctor come soon?"},
+   {keys:["family","wife","call","phone"],reply:"My wife is at home. Could someone phone her, please?"},
+   {keys:["smoke","smoking","alcohol","drink"],reply:"I stopped smoking last year. I drink a beer at weekends."}]},
+ {id:"lewis",icon:"👶",name:"Mrs Lewis · Fiebre en su hija",setting:"Mrs Lewis trae a su hija de 3 años con fiebre. Está muy preocupada. Valora a la niña a través de la madre y tranquilízala.",
+  intro:"Nurse, my little girl has had a fever since yesterday. She's three. I'm so worried — she isn't herself.",
+  intents:[
+   {keys:["temperature","fever","how high"],reply:"It was 39 degrees this morning. I gave her paracetamol two hours ago."},
+   {keys:["drink","eating","eat","fluid","wet napp"],reply:"She's drinking a little water, but she doesn't want food. Her nappies are still wet."},
+   {keys:["rash","spots"],reply:"No rash that I can see. I checked her tummy and back."},
+   {keys:["cough","cold","breathing","breath"],reply:"She has a cough and a runny nose. Her breathing seems fast to me."},
+   {keys:["sleep","drowsy","alert","play"],reply:"She's sleepy and clingy. Normally she never stops playing."},
+   {keys:["medicine","paracetamol","ibuprofen","dose"],reply:"I gave the dose on the bottle for her weight. Should I give ibuprofen too?"},
+   {keys:["vaccin","immunis","immuniz"],reply:"She's up to date with all her vaccinations."},
+   {keys:["doctor","examine","check"],reply:"Yes please, I'd like the doctor to examine her. How long will we wait?"},
+   {keys:["home","discharge","warning","return"],reply:"So if she stops drinking or gets a rash, I come back straight away?"}]},
+ {id:"brown",icon:"🩹",name:"Mr Brown · Herida infectada",setting:"Mr Brown viene a curas: su herida de la pierna está roja y duele más. Valora, explica y acuerda el plan.",
+  intro:"Morning, nurse. This leg wound of mine looks worse — it's red and it throbs at night.",
+  intents:[
+   {keys:["when","how long","start","operation","surgery"],reply:"The operation was ten days ago. It was fine at first, then it got red two days ago."},
+   {keys:["pain","hurt","sore"],reply:"It throbs, especially at night. I'd say five out of ten."},
+   {keys:["fever","temperature","hot","shiver"],reply:"I felt hot and shivery last night. I didn't measure it, though."},
+   {keys:["dressing","change","shower","wet"],reply:"I've kept the dressing dry, like they told me. It feels tight now."},
+   {keys:["pus","discharge","smell","oozing"],reply:"There's some yellow discharge on the dressing, and it smells a bit."},
+   {keys:["diabetes","sugar","blood"],reply:"Yes, I have type 2 diabetes. My sugar control isn't great, to be honest."},
+   {keys:["antibiotic","tablets","medicine"],reply:"I'm not on antibiotics. Do you think I need them now?"},
+   {keys:["walk","mobility","leg up","elevate"],reply:"I walk around the house. Should I keep the leg up more?"},
+   {keys:["return","call","warning","appointment"],reply:"All right: if the redness spreads or I get fever, I call the same day."}]},
+ {id:"sofia",icon:"🫁",name:"Sofia · Asma",setting:"Sofia, 24 años, con asma: usa el inhalador azul cada día y duerme mal. Educa y acuerda un plan de acción.",
+  intro:"Hi. My asthma has been worse this month. I'm using my blue inhaler every day and I wake up at night coughing.",
+  intents:[
+   {keys:["inhaler","puffer","blue","reliever"],reply:"The blue one helps for a few hours, then the tightness comes back."},
+   {keys:["preventer","brown","steroid","daily"],reply:"I have a brown preventer, but I often forget it when I feel well."},
+   {keys:["trigger","dust","cold","exercise","smoke","cat"],reply:"Cold air and dust make it worse. My flatmate smokes on the balcony."},
+   {keys:["night","sleep","wake"],reply:"I wake up coughing three or four nights a week. I'm exhausted."},
+   {keys:["technique","spacer","how do you use"],reply:"I just puff and breathe in quickly. Nobody ever showed me a spacer."},
+   {keys:["peak flow","diary","plan","action plan"],reply:"I don't have an action plan. What should I do when it gets bad?"},
+   {keys:["hospital","emergency","attack","999","ambulance"],reply:"I've never been to hospital with it, but last week I was scared."},
+   {keys:["work","job","study","university"],reply:"I'm at university. Missing lectures because of coughing is a problem."}]}
+];
+function chatState(){
+  if(!state.chat) state.chat={mode:"profesor",topic:"presentacion",scen:"adherence",patient:"davies",turn:0,messages:[],examTexts:[],examDone:false};
+  return state.chat;
+}
+function chatTopic(){ return CHAT_TOPICS.filter(function(t){return t.id===chatState().topic;})[0]||CHAT_TOPICS[0]; }
+function chatPatient(){ return CHAT_PATIENTS.filter(function(p){return p.id===chatState().patient;})[0]||CHAT_PATIENTS[0]; }
+function pushChatMsg(role,text,es){
+  var c=chatState();
+  c.messages.push({role:role,text:text,es:es||null,t:Date.now()});
+  if(c.messages.length>150) c.messages=c.messages.slice(-150);
+}
+function chatOpening(){
+  var c=chatState();
+  if(c.mode==="profesor"){
+    var t=chatTopic(), p=t.prompts[Math.min(c.turn,t.prompts.length-1)];
+    return {en:p.en,es:p.es};
+  }
+  if(c.mode==="examinador"){
+    var s=wsScen(c.scen);
+    if(c.examDone) return {en:"The role-play is finished. Read your evaluation, then restart to try again.",es:"Role-play terminado: lee tu evaluación y reinicia para repetir."};
+    var turn=s.turns[Math.min(c.turn,s.turns.length-1)];
+    return {en:turn.patient,es:turn.es+" Criterio: "+turn.criterion};
+  }
+  var pat=chatPatient();
+  return {en:pat.intro,es:pat.setting};
+}
+function resetChat(keepMode){
+  var c=chatState();
+  c.turn=0; c.messages=[]; c.examTexts=[]; c.examDone=false;
+  var open=chatOpening();
+  pushChatMsg("assistant",open.en,open.es);
+  saveProgress();
+}
+function handleChatText(rawText,source,confidence){
+  var text=String(rawText||"").trim();
+  if(!text) return null;
+  var c=chatState();
+  pushChatMsg("user",text,source==="voice"&&typeof confidence==="number"?"🎙 Escuchado por el micrófono (confianza "+Math.round(confidence*100)+"%)":null);
+  var low=text.toLowerCase();
+  /* comandos útiles */
+  var dictMatch=low.match(/(?:how do you say|cómo se dice|como se dice)\s+(.+?)(?:\s+in english|\s+en inglés|\?|$)/);
+  if(dictMatch){
+    var word=dictMatch[1].trim().replace(/[?.!]+$/,"");
+    var found=ES_EN_DICT[word];
+    var fb=found?("«"+word+"» en inglés es «"+found+"». Escúchalo y repítelo en una frase.")
+                :("Esa palabra no está en mi diccionario clínico todavía. Prueba con dolor, fiebre, herida, mareo, tensión, alta, urgencias…");
+    pushChatMsg("feedback",fb,null);
+    var rep=found?("In English, we say: "+found+". Can you use it in a sentence?"):"Let's continue. "+chatOpening().en;
+    pushChatMsg("assistant",rep,null);
+    saveProgress(); render(); scrollChat();
+    return rep;
+  }
+  if(/\b(i don'?t understand|no entiendo|repeat|repite|again please)\b/.test(low)){
+    var open=chatOpening();
+    pushChatMsg("feedback","Sin problema: te repito la pregunta despacio. Escúchala y responde con una frase sencilla; yo te corrijo.",null);
+    pushChatMsg("assistant",open.en,open.es);
+    saveProgress(); render(); scrollChat();
+    return open.en;
+  }
+  var feedback=chatFeedback(text);
+  if(feedback.lines.length) pushChatMsg("feedback",feedback.lines.join("\n"),null);
+  var reply="";
+  if(c.mode==="profesor"){
+    var t=chatTopic();
+    c.turn++;
+    if(c.turn<t.prompts.length){
+      var p=t.prompts[c.turn];
+      reply=p.en;
+      pushChatMsg("assistant",p.en,p.es);
+    }else{
+      var extras=["Very good. Now tell me more: can you give me an example from your real work?",
+        "Good. What would you say to a patient who is worried about that?",
+        "Excellent. How would you explain that in very simple words to an elderly patient?",
+        "Well done. What is the next thing you want to practise: symptoms, medication, or discharge care?"];
+      reply=extras[c.turn%extras.length];
+      pushChatMsg("assistant",reply,"Tema completado: seguimos conversando libremente o elige otro tema arriba.");
+    }
+  }else if(c.mode==="examinador"){
+    var s=wsScen(c.scen);
+    c.examTexts.push(text);
+    var turnIdx=Math.min(c.turn,s.turns.length-1);
+    var turnScore=analyzeSpeaking(s,[text,"","","",""],3,0);
+    var critNames=TURN_CRITERIA[turnIdx].map(function(k){
+      var found=OET_SPEAK_CLINICAL.filter(function(x){return x.key===k;})[0];
+      return found?found.name:k;
+    }).join(" + ");
+    pushChatMsg("feedback","Turno evaluado · Criterio en juego: "+critNames+".\nLa respuesta que suma +2 aquí sería: «"+s.turns[turnIdx].q.full+"»",null);
+    c.turn++;
+    if(c.turn<s.turns.length){
+      var nt=s.turns[c.turn];
+      reply=nt.patient;
+      pushChatMsg("assistant",nt.patient,nt.es+" Criterio: "+nt.criterion);
+    }else{
+      c.examDone=true;
+      var texts=c.examTexts.slice(0,5);
+      while(texts.length<5) texts.push("");
+      var res=analyzeSpeaking(s,texts,3,0);
+      if(!state.speakingEvals) state.speakingEvals=[];
+      state.speakingEvals.push({t:Date.now(),scen:s.id,pct:res.pct,grade:res.grade});
+      if(!state.history) state.history=[];
+      state.history.push({t:Date.now(),q:"exam-"+s.id,c:"OET Speaking",s:"OET Speaking · "+s.title,ok:res.pct>=70?1:0,r:0});
+      var summary="Evaluación final del role-play: "+res.total+"/39 ("+res.pct+"%), nivel estimado "+res.grade+".\n"+
+        res.ling.map(function(r){return "• "+r.name+": "+r.score+"/"+r.max;}).join("\n")+"\n"+
+        res.clin.map(function(r){return "• "+r.name+": "+r.score+"/"+r.max;}).join("\n")+"\n"+
+        "Prioridades: "+res.priorities.map(function(p){return p.name;}).join("; ")+".\n"+
+        "Nota: la inteligibilidad se estimó en 3/6 porque aquí no te grabaste; en el modo «Hablar y evaluar» del OET puedes marcarla tú al escucharte.";
+      pushChatMsg("feedback",summary,null);
+      reply="That is the end of the role-play. Thank you. Your estimated level is grade "+res.grade+". Read your evaluation and restart when you are ready.";
+      pushChatMsg("assistant",reply,"Fin del role-play. Reinicia para repetir el escenario o elige otro.");
+    }
+  }else{
+    var pat=chatPatient();
+    var matched=null;
+    pat.intents.forEach(function(it){
+      if(matched) return;
+      if(it.keys.some(function(k){ return low.indexOf(k)>=0; })) matched=it;
+    });
+    if(/\b(goodbye|bye|see you|take care)\b/.test(low)){
+      reply="Thank you, nurse. I feel much better knowing the plan. Goodbye!";
+      pushChatMsg("assistant",reply,"Cierre del role-play. Reinicia o elige otro paciente.");
+    }else if(matched){
+      reply=matched.reply;
+      pushChatMsg("assistant",reply,null);
+    }else{
+      var fallbacks=["Sorry, nurse, I didn't quite understand. Could you ask me in simpler words?",
+        "Hmm. Could you explain that again, please? I want to be sure I understand.",
+        "All right. And what should I do if it gets worse at home?",
+        "Thank you for listening. What happens next?"];
+      reply=fallbacks[c.turn%fallbacks.length];
+      pushChatMsg("assistant",reply,"El paciente no ha entendido o espera el siguiente paso: reformula con palabras sencillas, pregunta o da red de seguridad.");
+    }
+    c.turn++;
+  }
+  saveProgress(); render(); scrollChat();
+  return reply;
+}
+function scrollChat(){
+  var el=document.getElementById("chat-scroll");
+  if(el) el.scrollTop=el.scrollHeight;
+}
+
+/* ---------- Llamada de voz (Web Speech API, sin límite) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var callState={active:false,listening:false,speaking:false,recognition:null,startedAt:0,timerInt:null,noSpeech:0,interim:""};
+function callStatusText(){
+  if(!SR) return "Reconocimiento de voz no disponible en este navegador: usa el chat escrito, que corrige igual.";
+  if(!callState.active) return "Llamada detenida. Pulsa «Iniciar llamada» y habla en inglés: te escucho, te corrijo y te respondo hablando.";
+  if(callState.speaking) return "🔊 Hablando… escucha mi respuesta.";
+  if(callState.listening) return "🎙 Escuchando… habla ahora en inglés.";
+  return "En llamada… preparando el micrófono.";
+}
+function updateCallUI(){
+  var st=document.getElementById("call-status"); if(st) st.textContent=callStatusText();
+  var btn=document.getElementById("call-toggle");
+  if(btn){ btn.textContent=callState.active?"⏹ Detener llamada":"📞 Iniciar llamada de voz"; btn.classList.toggle("coral",!callState.active); btn.classList.toggle("primary",callState.active); }
+  var inter=document.getElementById("call-interim");
+  if(inter) inter.textContent=callState.interim?("Escuchando: «"+callState.interim+"»"):"";
+}
+function speakReplyThenListen(text){
+  if(!text){ if(callState.active) listenOnce(); return; }
+  callState.speaking=true; updateCallUI();
+  if(!("speechSynthesis" in window)){ callState.speaking=false; if(callState.active) listenOnce(); return; }
+  try{
+    window.speechSynthesis.cancel();
+    var cfg=voiceForRole("gbF");
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=cfg.lang; u.rate=0.95; u.pitch=cfg.pitch;
+    if(cfg.voice) u.voice=cfg.voice;
+    var done=false;
+    var finish=function(){ if(done) return; done=true; callState.speaking=false; updateCallUI(); if(callState.active) listenOnce(); };
+    u.onend=finish; u.onerror=finish;
+    window.speechSynthesis.speak(u);
+    setTimeout(finish,Math.max(4000,text.length*110));
+  }catch(e){ callState.speaking=false; if(callState.active) listenOnce(); }
+}
+function listenOnce(){
+  if(!callState.active||callState.listening||callState.speaking||!SR) return;
+  var rec;
+  try{ rec=new SR(); }catch(e){ stopCall("No se pudo iniciar el reconocimiento de voz en este navegador. Usa el chat escrito."); return; }
+  callState.recognition=rec;
+  rec.lang="en-GB"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  var gotFinal=false;
+  rec.onstart=function(){ callState.listening=true; updateCallUI(); };
+  rec.onresult=function(ev){
+    var interim="",finalText="",conf=null;
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r=ev.results[i];
+      if(r.isFinal){ finalText+=r[0].transcript; conf=r[0].confidence; }
+      else interim+=r[0].transcript;
+    }
+    callState.interim=interim; updateCallUI();
+    if(finalText.trim()){
+      gotFinal=true; callState.noSpeech=0; callState.interim="";
+      try{ rec.stop(); }catch(e){}
+      var reply=handleChatText(finalText.trim(),"voice",conf);
+      if(callState.active) speakReplyThenListen(reply);
+    }
+  };
+  rec.onerror=function(ev){
+    callState.listening=false;
+    var err=ev&&ev.error?ev.error:"";
+    if(err==="not-allowed"||err==="service-not-allowed"){
+      stopCall("Micrófono bloqueado: permite el micrófono en tu navegador para la llamada, o sigue por chat escrito.");
+      return;
+    }
+    if(err==="network"){
+      stopCall("El reconocimiento de voz de Chrome necesita internet y ahora no hay conexión. El chat escrito sigue funcionando offline.");
+      return;
+    }
+    if(err==="no-speech"||err==="aborted"){
+      callState.noSpeech++;
+      if(callState.active&&callState.noSpeech>=6){
+        callState.noSpeech=0;
+        toast("No te escucho: acércate al micrófono y habla en inglés, o escribe tu respuesta.");
+      }
+    }
+    updateCallUI();
+  };
+  rec.onend=function(){
+    callState.listening=false; callState.recognition=null; updateCallUI();
+    if(callState.active&&!callState.speaking&&!gotFinal){
+      setTimeout(function(){ if(callState.active&&!callState.speaking) listenOnce(); },350);
+    }
+  };
+  try{ rec.start(); }catch(e){ callState.listening=false; }
+}
+function startCall(){
+  if(!SR){
+    toast("Este navegador no soporta reconocimiento de voz. Usa Chrome en Android para la llamada; mientras, el chat escrito corrige igual.");
+    pushChatMsg("feedback","Tu navegador no soporta reconocimiento de voz (SpeechRecognition). La llamada necesita Chrome en Android o un navegador compatible. El chat escrito de abajo funciona igual y también corrige tus errores.",null);
+    saveProgress(); render(); scrollChat();
+    return;
+  }
+  var c=chatState();
+  if(!c.messages.length) resetChat(true);
+  callState.active=true; callState.startedAt=Date.now(); callState.noSpeech=0;
+  if(callState.timerInt) clearInterval(callState.timerInt);
+  callState.timerInt=setInterval(function(){
+    var el=document.getElementById("call-duration");
+    if(el&&callState.active) el.textContent=fmtClock(Math.floor((Date.now()-callState.startedAt)/1000));
+  },1000);
+  render(); scrollChat();
+  var lastAssistant=null;
+  for(var i=c.messages.length-1;i>=0;i--){ if(c.messages[i].role==="assistant"){ lastAssistant=c.messages[i].text; break; } }
+  toast("Llamada iniciada, sin límite de tiempo. Habla en inglés cuando veas «Escuchando».");
+  speakReplyThenListen(lastAssistant||chatOpening().en);
+}
+function stopCall(msg){
+  callState.active=false; callState.listening=false; callState.speaking=false; callState.interim="";
+  if(callState.recognition){ try{ callState.recognition.abort(); }catch(e){} callState.recognition=null; }
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if(callState.timerInt){ clearInterval(callState.timerInt); callState.timerInt=null; }
+  if(msg) toast(msg);
+  if(state.tab==="profesor"){ render(); scrollChat(); }
+}
+function dictateOnce(){
+  if(!SR){ toast("Este navegador no soporta dictado por voz. Escribe tu respuesta: la corrección es la misma."); return; }
+  var rec=new SR();
+  rec.lang="en-GB"; rec.interimResults=false; rec.continuous=false;
+  toast("Escuchando… dicta tu respuesta en inglés.");
+  rec.onresult=function(ev){
+    var text=ev.results[0][0].transcript;
+    var input=document.getElementById("chat-input");
+    if(input){ input.value=text; input.focus(); }
+  };
+  rec.onerror=function(ev){
+    toast(ev.error==="network"?"El dictado de Chrome necesita internet. Escribe tu respuesta: funciona offline."
+      :"No se pudo dictar (permiso de micrófono o sin voz). Escribe tu respuesta.");
+  };
+  try{ rec.start(); }catch(e){ toast("No se pudo iniciar el dictado."); }
+}
+
+/* ---------- UI Profesor ---------- */
+function profesorHTML(){
+  var c=chatState();
+  if(!c.messages.length) resetChat(true);
+  var modes=[["profesor","👩‍🏫 Profesor","Corrige tus errores y te explica en español, tema a tema."],
+             ["examinador","📋 Examinador OET","Role-play evaluado con los criterios oficiales del OET."],
+             ["paciente","🧑‍🤝‍🧑 Paciente","Roleplay clínico: tú eres el enfermero y yo tu paciente."]];
+  var h='<section class="hero"><h1>Profesor gratuito · Chat y llamada de voz</h1>'+
+    '<p>Practica hablando o escribiendo en inglés, <b>sin límite de tiempo y sin pagar</b>: la voz es la de tu teléfono y la corrección se hace en la propia aplicación. Las explicaciones van en español. No es una IA generativa tipo Gemini: es un profesor guiado con escenarios clínicos, corrección de errores frecuentes y criterios OET.</p></section>';
+  h+='<div class="oet-grid">';
+  modes.forEach(function(m){
+    h+='<button type="button" class="oet-card" data-action="chat-mode" data-mode="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'"><h3>'+m[1]+'</h3><p>'+m[2]+'</p></button>';
+  });
+  h+='</div>';
+  if(c.mode==="profesor"){
+    h+='<div class="oet-subnav" role="group" aria-label="Temas del Profesor">';
+    CHAT_TOPICS.forEach(function(t){
+      h+='<button type="button" class="btn'+(c.topic===t.id?" primary":"")+'" data-action="chat-topic" data-topic="'+t.id+'" aria-pressed="'+(c.topic===t.id)+'">'+t.icon+' '+esc(t.title)+'</button>';
+    });
+    h+='</div>';
+  }else if(c.mode==="examinador"){
+    h+='<div class="oet-subnav" role="group" aria-label="Escenarios OET">';
+    SPEAK_SCEN.forEach(function(s){
+      h+='<button type="button" class="btn'+(c.scen===s.id?" primary":"")+'" data-action="chat-scen" data-scen="'+s.id+'" aria-pressed="'+(c.scen===s.id)+'">'+s.icon+' '+esc(s.title)+'</button>';
+    });
+    h+='</div><section class="oet-detail"><p><b>Examinador OET:</b> te hablo como el paciente del role-play, respondes hablando o escribiendo y al final te evalúo con los 9 criterios oficiales (comunicación clínica, empatía, estructura, lenguaje y fluidez según tu transcripción).</p></section>';
+  }else{
+    h+='<div class="oet-subnav" role="group" aria-label="Pacientes">';
+    CHAT_PATIENTS.forEach(function(p){
+      h+='<button type="button" class="btn'+(c.patient===p.id?" primary":"")+'" data-action="chat-patient" data-patient="'+p.id+'" aria-pressed="'+(c.patient===p.id)+'">'+p.icon+' '+esc(p.name)+'</button>';
+    });
+    h+='</div><section class="oet-detail"><p>'+esc(chatPatient().setting)+' Pregunta, explora, explica y cierra con red de seguridad. Te corrijo cada turno en español.</p></section>';
+  }
+  /* panel de llamada */
+  h+='<section class="timer-box" aria-label="Llamada de voz"><div style="flex:1;min-width:230px">'+
+     '<div class="audio-title">📞 Llamada de voz en tiempo real · sin límite</div>'+
+     '<p class="audio-status" id="call-status" aria-live="polite">'+esc(callStatusText())+'</p>'+
+     '<p class="audio-status" id="call-interim" aria-live="polite"></p>'+
+     '<p class="audio-status">Duración: <b id="call-duration">00:00</b> · Escucha por turnos: hablas tú, te corrijo y te respondo hablando con la voz del teléfono. La transcripción queda visible abajo.</p>'+
+     (SR?'<p class="audio-status">Nota honesta: en Chrome, reconocer tu voz suele necesitar internet. Sin conexión, el chat escrito corrige igual.</p>'
+        :'<p class="audio-status"><b>Este navegador no soporta reconocimiento de voz.</b> Para la llamada usa Chrome en Android; aquí puedes practicar por chat escrito con la misma corrección.</p>')+
+     '</div><div class="ex-actions" style="margin-top:0">'+
+     '<button type="button" class="btn '+(callState.active?"primary":"coral")+'" id="call-toggle" data-action="call-toggle">'+(callState.active?"⏹ Detener llamada":"📞 Iniciar llamada de voz")+'</button>'+
+     '<button type="button" class="btn" data-action="chat-reset">Reiniciar conversación</button></div></section>';
+  /* chat */
+  h+='<div id="chat-scroll" style="max-height:56vh;overflow-y:auto;margin-top:16px;padding:4px" aria-live="polite" aria-label="Conversación">';
+  h+='<div class="chat">';
+  c.messages.forEach(function(m){
+    if(m.role==="user"){
+      h+='<div class="chat-row nurse-row"><div class="bubble nurse-bubble"><div class="bubble-who">Tú</div><p>'+esc(m.text)+'</p>'+
+         (m.es?'<p class="bubble-es" style="color:#d9f0f1">'+esc(m.es)+'</p>':'')+'</div></div>';
+    }else if(m.role==="feedback"){
+      h+='<div class="explain ok" role="status" style="margin:0"><h5>Corrección y consejo</h5><p style="white-space:pre-line">'+esc(m.text)+'</p></div>';
+    }else{
+      var who=c.mode==="profesor"?"Teacher":c.mode==="examinador"?"Patient (OET role-play)":"Patient";
+      h+='<div class="chat-row"><div class="bubble patient-bubble"><div class="bubble-who">'+who+'</div><p>'+esc(m.text)+'</p>'+
+         (m.es?'<p class="bubble-es">'+esc(m.es)+'</p>':'')+'</div>'+
+         '<button type="button" class="speak" data-action="speak-examiner" data-text="'+esc(m.text)+'" aria-label="Escuchar este mensaje" title="Escuchar">'+SPEAKER+'</button></div>';
+    }
+  });
+  h+='</div></div>';
+  h+='<div class="ex-actions" style="margin-top:12px">'+
+     ["I don't understand. Can you repeat, please?","How do you say dolor in English?","Can you speak more slowly, please?"].map(function(q){
+       return '<button type="button" class="btn" data-action="chat-quick" data-text="'+esc(q)+'">'+esc(q)+'</button>';
+     }).join("")+'</div>';
+  h+='<form id="chat-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+     '<label class="hidden" for="chat-input">Escribe tu respuesta en inglés</label>'+
+     '<input id="chat-input" type="text" autocomplete="off" placeholder="Write your answer in English…" '+
+     'style="flex:1;min-width:220px;border:2px solid var(--line);border-radius:999px;padding:12px 18px;font:inherit;background:var(--surface);color:var(--ink)">'+
+     '<button type="button" class="btn" data-action="chat-dictate">🎙 Dictar</button>'+
+     '<button type="submit" class="btn primary">Enviar</button></form>';
+  h+='<p style="color:var(--muted);line-height:1.55">Tu conversación, tus errores y tu progreso se guardan en el teléfono: cada error frecuente entra en la <b>Repetición Inteligente</b> y en tus <b>estadísticas de debilidades</b>. El chat escrito y la corrección funcionan sin conexión.</p>';
+  return h;
+}
+document.getElementById("view").addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-action]"); if(!el) return;
+  var action=el.getAttribute("data-action");
+  var c=chatState();
+  if(action==="chat-mode"){
+    if(callState.active) stopCall();
+    c.mode=el.getAttribute("data-mode"); resetChat(true); render(); scrollChat(); return;
+  }
+  if(action==="chat-topic"){
+    if(callState.active) stopCall();
+    c.topic=el.getAttribute("data-topic"); resetChat(true); render(); scrollChat(); return;
+  }
+  if(action==="chat-scen"){
+    if(callState.active) stopCall();
+    c.scen=el.getAttribute("data-scen"); resetChat(true); render(); scrollChat(); return;
+  }
+  if(action==="chat-patient"){
+    if(callState.active) stopCall();
+    c.patient=el.getAttribute("data-patient"); resetChat(true); render(); scrollChat(); return;
+  }
+  if(action==="chat-reset"){
+    if(callState.active) stopCall();
+    resetChat(true); render(); scrollChat();
+    toast("Conversación reiniciada.");
+    return;
+  }
+  if(action==="call-toggle"){
+    if(callState.active){ stopCall("Llamada terminada. Tu conversación y tus correcciones quedan guardadas."); }
+    else startCall();
+    return;
+  }
+  if(action==="chat-dictate"){ dictateOnce(); return; }
+  if(action==="chat-quick"){
+    var reply=handleChatText(el.getAttribute("data-text"),"text");
+    if(callState.active) speakReplyThenListen(reply);
+    return;
+  }
+});
+document.getElementById("view").addEventListener("submit",function(ev){
+  if(ev.target.id!=="chat-form") return;
+  ev.preventDefault();
+  var input=document.getElementById("chat-input");
+  var text=input?input.value:"";
+  if(!text.trim()) return;
+  var reply=handleChatText(text,"text");
+  if(callState.active) speakReplyThenListen(reply);
+});
+
 /* ================= render: OET ================= */
 var OET={
  listening:{name:"Listening",fmt:"≈45 minutos · 42 preguntas · 3 partes",desc:"Escucharás consultas reales: una conversación enfermera-paciente, charlas cortas del equipo y una presentación clínica.",
@@ -3354,7 +5190,7 @@ var OET={
   next:"Ya disponible abajo: 3 casos completos (alta, derivación y traslado) con filtro de datos, tono formal, editor con temporizador de 45 minutos, carta modelo de nivel B/A y autoevaluación con los 6 criterios oficiales."},
  speaking:{name:"Speaking",fmt:"≈20 minutos · 2 role-plays",desc:"Dos simulaciones con un interlocutor: tú eres el enfermero y debes resolver la situación hablando con empatía y seguridad.",
   points:["Cada role-play dura unos 5 minutos, con 3 minutos para preparar tu tarjeta.","Se evalúa fluidez, pronunciación, gramática, vocabulario y cómo tratas al paciente.","Frases de empatía y explicación sencilla al paciente valen tanto como la gramática."],
-  next:"Ya disponible abajo: 4 role-plays por turnos (adherencia, diabetes, ansiedad preoperatoria y cuidados al alta) con paciente en texto y audio, 3 respuestas por turno y explicación de puntos en español."}
+  next:"Ya disponible abajo: 4 role-plays por turnos con paciente en texto y audio, y el modo «Hablar y evaluar» con los criterios oficiales del OET (lingüísticos y de comunicación clínica), grabación de tu voz y temporizadores de 3 + 5 minutos."}
 };
 function oetHTML(){
   var h='<section class="hero"><h1>Simulador OET Nursing</h1><p>El OET de Enfermería tiene cuatro pruebas: Listening, Reading, Writing y Speaking. <b>Las cuatro pruebas están completas y jugables</b> con el formato real del examen y explicación en español de cada interacción: Reading, Listening, Writing y Speaking.</p></section>';
@@ -3378,10 +5214,14 @@ function oetHTML(){
 /* ================= navegación y eventos ================= */
 function render(){
   stopAudio(true); stopTimerInterval(); stopWritingTimerInterval(); stopIeltsTimerInterval();
+  if(typeof stopMockInterval==="function") stopMockInterval();
+  if(typeof stopSpeakTimerInterval==="function") stopSpeakTimerInterval();
   var view=document.getElementById("view");
   if(state.tab==="academia") view.innerHTML=academiaHTML();
   else if(state.tab==="errores") view.innerHTML=erroresHTML();
   else if(state.tab==="ielts") view.innerHTML=ieltsHTML();
+  else if(state.tab==="progreso") view.innerHTML=progresoHTML();
+  else if(state.tab==="profesor") view.innerHTML=profesorHTML();
   else view.innerHTML=oetHTML();
   document.querySelectorAll(".tab").forEach(function(t){
     t.setAttribute("aria-selected", t.getAttribute("data-tab")===state.tab ? "true":"false");
@@ -3390,8 +5230,20 @@ function render(){
   if(state.tab==="oet"&&state.oet==="reading"&&state.oetPart.reading==="A"&&state.oetTimer.running) startTimerInterval();
   if(state.tab==="oet"&&state.oet==="writing"&&state.writingTimer.running) startWritingTimerInterval();
   if(state.tab==="ielts"&&Object.keys(state.ieltsTimers||{}).some(function(k){return state.ieltsTimers[k].running;})) startIeltsTimerInterval();
+  if(state.tab==="progreso"&&state.mock&&state.mock.phase==="running"&&!state.mock.pausedLeft) startMockInterval();
+  if(state.tab==="oet"&&state.oet==="speaking"&&state.speakingMode==="eval"&&(state.speakTimers.prep.running||state.speakTimers.talk.running)) startSpeakTimerInterval();
+  if(state.tab==="profesor") scrollChat();
 }
-function goTab(tab){ state.tab=tab; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function goTab(tab){
+  if(typeof callState!=="undefined"&&callState.active&&tab!=="profesor"){
+    stopCall("Llamada detenida al cambiar de pestaña. Tu conversación quedó guardada.");
+  }
+  if(state.mock&&state.mock.phase==="running"&&tab!=="progreso"&&!state.mock.pausedLeft){
+    pauseMock(true);
+    toast("Simulacro en pausa: el reloj se detiene mientras estás en otra pestaña. Vuelve a «Simulacros y Progreso» para seguir.");
+  }
+  state.tab=tab; render(); window.scrollTo({top:0,behavior:"smooth"});
+}
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){ goTab(t.getAttribute("data-tab")); });
 });
@@ -3476,6 +5328,7 @@ document.getElementById("view").addEventListener("click",function(ev){
       (ctx==="ielts-speaking-part3")?explainIeltsSpeaking(q,chosen,"part3"):
       explainMCQ(q,chosen);
     recordResult(q.id,ok,ctx==="review",chosen);
+    if(ctx==="review"){ state.reviewAnswered++; if(ok) state.reviewCorrect++; }
     if(ctx==="speaking"){
       var scenNow=wsScen(box.getAttribute("data-scen")), stNow=speakingState(scenNow.id);
       slot.innerHTML+='<div class="ex-actions"><button type="button" class="btn primary" data-action="speaking-next" data-scen="'+scenNow.id+'">'+(stNow.turn>=scenNow.turns.length-1?"Ver mi resultado":"Siguiente turno")+'</button></div>';
@@ -3550,6 +5403,7 @@ document.getElementById("view").addEventListener("click",function(ev){
     slot3.innerHTML=explainOrder(q3,ok3,ctx3);
     if(ctx3==="review"){
       recordResult(q3.id,ok3,true);
+      state.reviewAnswered++; if(ok3) state.reviewCorrect++;
       slot3.innerHTML+='<div class="ex-actions"><button type="button" class="btn primary" data-action="review-next">Siguiente pregunta</button></div>';
     }else if(!box3.getAttribute("data-recorded")){
       box3.setAttribute("data-recorded","1");
@@ -3773,8 +5627,10 @@ document.getElementById("view").addEventListener("click",function(ev){
     return;
   }
   if(action==="review-start"){
-    state.reviewQueue=shuffle(Object.keys(state.errors));
-    state.reviewIdx=0; state.reviewActive=true; render(); window.scrollTo(0,0); return;
+    var mode=el.getAttribute("data-mode")||"smart";
+    var ids=(mode==="smart")?dueErrors():Object.keys(state.errors);
+    if(!ids.length){ toast("No hay repasos vencidos ahora mismo. Vuelve cuando toque o usa la práctica libre."); return; }
+    startReview(ids,mode); return;
   }
   if(action==="review-next"){ state.reviewIdx++; render(); window.scrollTo(0,0); return; }
   if(action==="review-stop"){ state.reviewActive=false; render(); return; }
