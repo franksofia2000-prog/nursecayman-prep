@@ -340,6 +340,20 @@
   .offline-list b{color:var(--ink)}
   .grade-big{font-size:2.6rem;font-weight:800;line-height:1;color:var(--teal2)}
   .rec-audio{width:100%;margin-top:10px}
+  /* ---------- prueba de nivel opcional ---------- */
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .hero-actions .btn{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .hero-level-note{font-weight:700;color:#fff;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:.88rem}
+  .placement-wrap{max-width:820px;margin:18px auto 0}
+  .placement-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .placement-top .spacer{flex:1}
+  .placement-progress{font-weight:800;color:var(--muted);font-size:.9rem}
+  .placement-level-big{font-size:3.4rem;font-weight:800;line-height:1;color:var(--teal2);letter-spacing:-.02em}
+  .placement-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .placement-cols ul{margin:8px 0 0;padding-left:20px;line-height:1.65}
+  .placement-cols h4{margin:0;font-size:1rem}
+  @media (max-width:640px){ .placement-cols{grid-template-columns:1fr} .placement-level-big{font-size:2.7rem} }
   @media (max-width:820px){ .mock-clock{font-size:2rem} .grade-big{font-size:2.1rem} }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -885,7 +899,9 @@ var state={
   speakingMode:"choice", speakEval:{texts:{},intelligibility:{},evaluated:{}},
   speakTimers:{prep:{left:180,running:false,endsAt:null},talk:{left:300,running:false,endsAt:null}},
   speakingEvals:[],
-  chat:{mode:"profesor",topic:"presentacion",scen:"adherence",patient:"davies",turn:0,messages:[],examTexts:[],examDone:false}
+  chat:{mode:"profesor",topic:"presentacion",scen:"adherence",patient:"davies",turn:0,messages:[],examTexts:[],examDone:false},
+  placement:{active:false,phase:"intro",idx:0,answers:{}}, /* prueba de nivel opcional en curso */
+  placementResult:null, placementHistory:[]                 /* último resultado + historial */
 };
 var REGISTRY={};
 LEVELS.forEach(function(lv){ lv.lessons.forEach(function(ls){
@@ -920,7 +936,8 @@ function progressData(){
     ieltsSpeaking:state.ieltsSpeaking,ieltsSpeakTurn:state.ieltsSpeakTurn,ieltsSpeakDone:state.ieltsSpeakDone,
     ieltsDrafts:state.ieltsDrafts,ieltsChecks:state.ieltsChecks,ieltsModels:state.ieltsModels,ieltsTimers:state.ieltsTimers,
     history:state.history,mock:state.mock,mockHistory:state.mockHistory,mockCaseChoice:state.mockCaseChoice,
-    speakingMode:state.speakingMode,speakEval:state.speakEval,speakingEvals:state.speakingEvals,chat:state.chat};
+    speakingMode:state.speakingMode,speakEval:state.speakEval,speakingEvals:state.speakingEvals,chat:state.chat,
+    placement:state.placement,placementResult:state.placementResult,placementHistory:state.placementHistory};
 }
 function saveProgress(){
   if(!storageOK) return;
@@ -1074,6 +1091,38 @@ function applyProgress(data){
       return m&&["user","assistant","feedback"].indexOf(m.role)>=0&&typeof m.text==="string";
     }).slice(-150).map(function(m){ return {role:m.role,text:m.text.slice(0,6000),es:(typeof m.es==="string"?m.es.slice(0,1000):null),t:m.t||0}; });
   }
+  /* prueba de nivel opcional (respaldos antiguos sin estos campos) */
+  state.placement={active:false,phase:"intro",idx:0,answers:{}};
+  state.placementResult=null; state.placementHistory=[];
+  if(data.placement&&typeof data.placement==="object"){
+    var dp=data.placement;
+    state.placement.active=!!dp.active;
+    if(["intro","test","result"].indexOf(dp.phase)>=0) state.placement.phase=dp.phase;
+    state.placement.idx=Math.min(24,Math.max(0,dp.idx|0));
+    Object.keys(dp.answers||{}).forEach(function(id){
+      var v=dp.answers[id];
+      if(REGISTRY[id]&&REGISTRY[id].placement&&typeof v==="number"&&v>=0&&v<=3) state.placement.answers[id]=v;
+    });
+  }
+  function cleanPlacementResult(r){
+    if(!r||typeof r!=="object") return null;
+    if(["A1","A2","B1","B2","C1"].indexOf(r.level)<0) return null;
+    return {t:(typeof r.t==="number"?r.t:Date.now()),level:r.level,
+      levelNote:(typeof r.levelNote==="string"?r.levelNote.slice(0,200):""),
+      startLevel:(["A1","A2","B1","B2","C1"].indexOf(r.startLevel)>=0?r.startLevel:r.level),
+      startLessonId:(r.startLessonId&&lessonById(r.startLessonId))?r.startLessonId:null,
+      startLessonTitle:(typeof r.startLessonTitle==="string"?r.startLessonTitle.slice(0,200):""),
+      correct:Math.max(0,r.correct|0),total:Math.max(0,r.total|0),
+      byLevel:(r.byLevel&&typeof r.byLevel==="object")?r.byLevel:{},
+      byCat:(r.byCat&&typeof r.byCat==="object")?r.byCat:{},
+      strengths:Array.isArray(r.strengths)?r.strengths.map(function(s){return String(s).slice(0,300);}):[],
+      weaknesses:Array.isArray(r.weaknesses)?r.weaknesses.map(function(s){return String(s).slice(0,300);}):[]};
+  }
+  state.placementResult=cleanPlacementResult(data.placementResult);
+  if(Array.isArray(data.placementHistory)){
+    state.placementHistory=data.placementHistory.map(cleanPlacementResult).filter(Boolean).slice(-20);
+  }
+  if(state.placement.phase==="result"&&!state.placementResult) state.placement.phase="intro";
   return true;
 }
 function loadProgress(){
@@ -1088,12 +1137,14 @@ document.addEventListener("visibilitychange",function(){ if(document.visibilityS
 
 function catOf(q){
   if(!q) return "General";
+  if(q.placement) return "Prueba de nivel";
   if(q.level&&q.level!=="OET"&&q.level!=="IELTS") return "Academia "+q.level;
   var t=q.lessonTitle||q.level||"General";
   return t.split(" · ")[0];
 }
 function subcatOf(q){
   if(!q) return "General";
+  if(q.placement) return "Prueba de nivel · "+q.level+" "+(q.cat||"");
   if(q.level&&q.level!=="OET"&&q.level!=="IELTS") return "Academia "+q.level+" · "+(q.lessonTitle||"");
   return q.lessonTitle||catOf(q);
 }
@@ -1235,6 +1286,339 @@ function explainOrder(q,ok,ctx){
   h+='<div class="full"><span>'+esc(sentence)+'</span>'+speakBtn(sentence,"Escuchar la frase correcta")+'</div></div>';
   return h;
 }
+/* ================= prueba de nivel opcional =================
+   25 preguntas progresivas (5 por nivel, de A1 a C1): gramática,
+   vocabulario, lectura/comprensión e inglés clínico. Es opcional: se
+   puede saltar o cerrar en cualquier momento sin bloquear la app.
+   Cada respuesta lleva la Regla de Oro en español (por qué sí la
+   correcta y por qué no las demás) y los fallos entran en la
+   repetición inteligente como cualquier otro error. */
+function pq(level,cat,ctx,q,full,answer,opts){
+  return {level:level,cat:cat,ctx:ctx,q:q,full:full,answer:answer,opts:opts,
+    placement:true,type:"mcq",lessonTitle:"Prueba de nivel · "+level+" "+cat};
+}
+var PLACEMENT_QUESTIONS=[
+ /* ---------- A1 ---------- */
+ pq("A1","Gramática","Te presentas a una paciente nueva.","My name ___ Ana.","My name is Ana.",0,[
+   ["is","Con «my name» (mi nombre, una cosa singular) el verbo to be es «is»: My name is Ana."],
+   ["am","«Am» solo va con «I» (yo). Aquí el sujeto no eres tú, es «my name», así que va «is»."],
+   ["are","«Are» es para you/we/they (plural o tú). «My name» es singular: necesita «is»."],
+   ["be","«Be» es el infinitivo sin conjugar; la frase necesita la forma conjugada «is»."]]),
+ pq("A1","Gramática","Preguntas a alguien si es paciente de la sala.","___ you a patient here?","Are you a patient here?",2,[
+   ["Do","«Do you a patient?» no funciona: «do» pregunta por acciones (Do you work…?), y aquí no hay acción, hay ser/estar."],
+   ["Is","«Is» va con he/she (él/ella). Con «you» (tú) el verbo to be es «are»."],
+   ["Are","Para preguntar con to be, el verbo va delante: Are you…? Con you siempre es «are»."],
+   ["Does","«Does» es para he/she y pregunta por acciones. Aquí necesitas ser/estar con you: «Are»."]]),
+ pq("A1","Vocabulario","Elige la palabra contraria.","The opposite of «hot» is ___.","The opposite of hot is cold.",1,[
+   ["warm","«Warm» es templado: es parecido a hot, no su contrario. El contrario de caliente es frío."],
+   ["cold","«Cold» significa frío, el contrario exacto de «hot» (caliente)."],
+   ["big","«Big» significa grande: habla de tamaño, no de temperatura."],
+   ["fast","«Fast» significa rápido: habla de velocidad, no de temperatura."]]),
+ pq("A1","Lectura","Lee el texto: «Tom is in bed 6. He has a fever. The nurse gives him water.»","What does Tom have?","Tom has a fever.",0,[
+   ["A fever","El texto lo dice directamente: «He has a fever» (tiene fiebre)."],
+   ["A pain in his leg","El texto no menciona ningún dolor en la pierna; solo dice que está en la cama 6 y tiene fiebre."],
+   ["A headache","No aparece dolor de cabeza en el texto. Lo que tiene Tom es fiebre."],
+   ["A broken arm","No hay ningún brazo fracturado en el texto; es un dato inventado que no está escrito."]]),
+ pq("A1","Inglés clínico","En la sala, antes de dar la medicación.","The nurse checks your ___ pressure.","The nurse checks your blood pressure.",3,[
+   ["water","«Water pressure» sería presión del agua, no del cuerpo. En enfermería se mide la presión arterial."],
+   ["air","«Air pressure» es la presión del aire (del tiempo), no una constante vital del paciente."],
+   ["food","«Food pressure» no existe como expresión clínica. La constante es la presión de la sangre."],
+   ["blood","«Blood pressure» es presión arterial: blood = sangre. Es la expresión fija que usarás a diario."]]),
+ /* ---------- A2 ---------- */
+ pq("A2","Gramática","Cuentas lo que pasó ayer.","Yesterday she ___ to the hospital.","Yesterday she went to the hospital.",2,[
+   ["go","«Go» es presente. «Yesterday» (ayer) exige pasado, y el pasado de go es irregular: went."],
+   ["goes","«Goes» es presente con he/she (va normalmente). Ayer ya pasó: necesitas «went»."],
+   ["went","El pasado de «go» (ir) es «went», irregular: Yesterday she went to the hospital."],
+   ["gone","«Gone» es el participio y necesita auxiliar (has gone). Solo, tras «she», no forma la frase."]]),
+ pq("A2","Gramática","Describes lo que ocurre justo ahora.","Look! The nurse ___ the wound now.","Look! The nurse is checking the wound now.",1,[
+   ["checks","«Checks» en presente simple describe rutinas (cada día). «Now» (ahora) pide la acción en curso: is checking."],
+   ["is checking","Para algo que está ocurriendo ahora se usa be + verbo en -ing: is checking. «Now» es la pista."],
+   ["checking","«Checking» solo no forma frase: le falta el verbo be delante (is checking)."],
+   ["are check","«Are» no concuerda con «the nurse» (ella, singular) y además falta la forma -ing."]]),
+ pq("A2","Vocabulario","Pides hora con el médico.","I have an ___ with the doctor at ten.","I have an appointment with the doctor at ten.",0,[
+   ["appointment","«Appointment» es cita: I have an appointment with the doctor = tengo cita con el médico."],
+   ["ambulance","«Ambulance» es ambulancia: no se «tiene una ambulancia con el médico a las diez»."],
+   ["allergy","«Allergy» es alergia: se tiene alergia a algo, no «con el médico a las diez»."],
+   ["advice","«Advice» es consejo y además no lleva «an» (es incontable). Aquí necesitas «appointment» (cita)."]]),
+ pq("A2","Lectura","Lee el texto: «Maria takes one tablet in the morning and one at night. She must drink water with the tablets.»","How many tablets does Maria take every day?","Maria takes two tablets every day.",3,[
+   ["One","Una es solo la de la mañana; el texto añade otra por la noche. Hay que sumar las dos."],
+   ["Three","El texto menciona dos tomas (mañana y noche), no tres."],
+   ["Four","No hay cuatro tomas en el texto: una por la mañana y una por la noche son dos."],
+   ["Two","Una por la mañana + una por la noche = dos tabletas al día. Es sumar la información del texto."]]),
+ pq("A2","Inglés clínico","Buscas el instrumento correcto en el carro.","A ___ measures your temperature.","A thermometer measures your temperature.",1,[
+   ["stethoscope","El «stethoscope» (estetoscopio) sirve para escuchar el corazón y los pulmones, no para la temperatura."],
+   ["thermometer","El «thermometer» (termómetro) es el instrumento que mide la temperatura."],
+   ["bandage","«Bandage» es vendaje/apósito: cubre heridas, no mide nada."],
+   ["syringe","«Syringe» es jeringuilla: sirve para inyectar o extraer, no para medir la temperatura."]]),
+ /* ---------- B1 ---------- */
+ pq("B1","Gramática","Hablas de tu experiencia laboral hasta hoy.","I ___ in this hospital since 2020.","I have worked in this hospital since 2020.",0,[
+   ["have worked","Con «since 2020» (desde 2020, hasta hoy) se usa el present perfect: have + participio (have worked)."],
+   ["worked","«Worked» solo (pasado simple) cerraría la etapa en el pasado, pero «since» indica que sigues allí hoy."],
+   ["am work","«Am work» no existe: con be iría -ing (am working, ahora mismo), y no encaja con «since 2020»."],
+   ["have work","Tras «have» va el participio «worked», no el infinitivo «work»: have worked."]]),
+ pq("B1","Gramática","Un cartel de normas en la sala.","You ___ smoke in the ward. It is prohibited.","You must not smoke in the ward. It is prohibited.",2,[
+   ["don't have to","«Don't have to» significa que no es necesario, pero podrías hacerlo. Aquí está prohibido: es otra cosa."],
+   ["should","«Should» es un consejo suave (deberías). Una prohibición necesita «must not»."],
+   ["must not","«Must not» expresa prohibición: no debes fumar. Encaja con «It is prohibited»."],
+   ["must to not","Tras «must» el verbo va sin «to» y la negación va pegada a must: must not smoke."]]),
+ pq("B1","Vocabulario","Consejo médico muy frecuente.","The doctor told him to ___ smoking.","The doctor told him to give up smoking.",1,[
+   ["give in","«Give in» es rendirse o ceder ante la presión, no dejar un hábito."],
+   ["give up","«Give up» + -ing significa dejar un hábito: give up smoking = dejar de fumar."],
+   ["give away","«Give away» es regalar algo a otra persona; no se regala el fumar."],
+   ["give back","«Give back» es devolver algo prestado. Para dejar un hábito se dice «give up»."]]),
+ pq("B1","Lectura","Lee el texto: «Mr Lee was admitted on Monday with pneumonia. After three days of antibiotics, his fever disappeared and he could breathe normally. He went home on Friday.»","Why could Mr Lee go home on Friday?","Mr Lee could go home because he had recovered: his fever disappeared and he could breathe normally.",3,[
+   ["Because he was admitted on Monday","El ingreso del lunes explica cuándo llegó, no por qué pudo irse el viernes."],
+   ["Because the antibiotics were expensive","El texto no habla del precio de los antibióticos en ningún momento."],
+   ["Because he still had a high fever","Es lo contrario: el texto dice que la fiebre desapareció (his fever disappeared)."],
+   ["Because he had recovered","La fiebre desapareció y respiraba con normalidad: se había recuperado, por eso se fue a casa."]]),
+ pq("B1","Inglés clínico","Valoras una herida en el pase de visita.","A high temperature, redness and swelling around a wound are signs of ___.","A high temperature, redness and swelling around a wound are signs of infection.",0,[
+   ["infection","Fiebre, enrojecimiento e hinchazón alrededor de una herida son signos clásicos de infección."],
+   ["allergy","Una alergia suele dar picor, sarpullido o dificultad para respirar, no ese cuadro localizado en la herida."],
+   ["a fracture","Una fractura da dolor, deformidad e imposibilidad de mover, no fiebre con enrojecimiento de la herida."],
+   ["dehydration","La deshidratación da sed, boca seca y poca orina; no explica el enrojecimiento e hinchazón de la herida."]]),
+ /* ---------- B2 ---------- */
+ pq("B2","Gramática","Nota clínica sobre un traslado.","The patient ___ to ICU last night.","The patient was transferred to ICU last night.",1,[
+   ["transferred","«Transferred» en activa necesitaría que el paciente trasladara a alguien; aquí él recibió el traslado: voz pasiva."],
+   ["was transferred","Voz pasiva en pasado: was + participio (was transferred) = fue trasladado. Es el estilo de las notas clínicas."],
+   ["was transfer","Tras «was» va el participio «transferred», no el infinitivo «transfer»."],
+   ["has transfer","«Has» pide participio (has transferred) y además «last night» exige pasado simple, no present perfect."]]),
+ pq("B2","Gramática","Imagina una situación distinta de la real.","If I ___ more time, I would explain it slowly.","If I had more time, I would explain it slowly.",2,[
+   ["have","Con «would» en la segunda parte, la condición hipotética va en pasado: If I had… Es el segundo condicional."],
+   ["will have","«Will» no va en la parte del «if» de este condicional hipotético; ahí va pasado simple: had."],
+   ["had","Segundo condicional: If + pasado simple, would + verbo. If I had more time, I would explain…"],
+   ["would have","«Would» va en la consecuencia, no dentro del «if». En el «if» va «had»."]]),
+ pq("B2","Vocabulario","Valoras un tratamiento en el informe.","The treatment was ___: the pain disappeared completely.","The treatment was effective: the pain disappeared completely.",0,[
+   ["effective","«Effective» = que produce el efecto buscado. Si el dolor desapareció, el tratamiento fue eficaz."],
+   ["efficient","«Efficient» es eficiente en recursos o tiempo (poco gasto, rapidez), no que cure. Aquí importa el resultado."],
+   ["affective","«Affective» se refiere a las emociones (afectivo); no describe si un tratamiento funciona."],
+   ["defective","«Defective» significa defectuoso: diría lo contrario de lo que muestra la segunda parte de la frase."]]),
+ pq("B2","Lectura","Lee el texto: «Although the new clinic reduced waiting times, some patients complained that appointments felt rushed and that they had little chance to ask questions.»","What was the main drawback of the new clinic?","The main drawback was that patients had little chance to ask questions.",3,[
+   ["Waiting times became longer","El texto dice lo contrario: la clínica redujo los tiempos de espera (reduced waiting times)."],
+   ["Patients stopped coming to the clinic","El texto no dice que los pacientes dejaran de venir; dice que se quejaron de las prisas."],
+   ["The clinic had no doctors","No se menciona falta de médicos; la queja es sobre el ritmo de las citas."],
+   ["Patients had little chance to ask questions","Es la queja literal del texto: citas con prisa y poca oportunidad de preguntar. «Although» marca el contraste."]]),
+ pq("B2","Inglés clínico","Detectas un empeoramiento en tu turno.","The nurse noticed the patient was ___: pale, sweaty and breathing fast, so she called the doctor immediately.","The nurse noticed the patient was deteriorating: pale, sweaty and breathing fast, so she called the doctor immediately.",1,[
+   ["recovering","«Recovering» es recuperándose; un paciente pálido, sudoroso y respirando rápido no está mejorando."],
+   ["deteriorating","«Deteriorating» = empeorando. Los signos descritos y llamar al médico de inmediato encajan con un deterioro."],
+   ["stable","«Stable» significa estable, sin cambios preocupantes; los signos descritos son de alarma, no de estabilidad."],
+   ["discharged","«Discharged» es dado de alta; no encaja con llamar al médico de inmediato por esos signos."]]),
+ /* ---------- C1 ---------- */
+ pq("C1","Gramática","Reflexionas sobre lo que pudo haber pasado.","If the antibiotic had been given earlier, the infection ___.","If the antibiotic had been given earlier, the infection might not have spread.",2,[
+   ["might not spread","«Might not spread» habla de un futuro posible; aquí el pasado ya ocurrió y hablamos de un pasado alternativo: might not have spread."],
+   ["would not spreads","Tras «would» el verbo va sin -s y sin conjugar; además falta el «have» del pasado hipotético."],
+   ["might not have spread","Tercer condicional con matiz: If + had been given, might not have spread. «Might» aporta cautela: quizá no se habría extendido."],
+   ["had not spread","Repetir el «had» del «if» en la consecuencia es incorrecto; ahí va would/might + have + participio."]]),
+ pq("C1","Gramática","Registras la indicación del médico.","The doctor advised the patient ___ the medication with food.","The doctor advised the patient to take the medication with food.",0,[
+   ["to take","La estructura es advise + persona + to + verbo: advised the patient to take… Es el patrón de los verbos de consejo e instrucción."],
+   ["take","Sin «to» sería como una orden directa; tras «advised the patient» la estructura exige «to take»."],
+   ["taking","«Taking» iría tras verbos como avoid o suggest sin persona intermedia, no tras «advised the patient»."],
+   ["that takes","«That takes» no encaja tras advise + persona; la forma correcta es el infinitivo con to."]]),
+ pq("C1","Vocabulario","Elogias una explicación en una reunión clínica.","Her explanation was ___: clear, brief and exactly to the point.","Her explanation was succinct: clear, brief and exactly to the point.",3,[
+   ["verbose","«Verbose» significa que usa demasiadas palabras: lo contrario de breve y al grano."],
+   ["vague","«Vague» es impreciso o difuso; la explicación descrita es clara y exacta, no vaga."],
+   ["redundant","«Redundant» es redundante, que repite información innecesaria; tampoco encaja con breve y precisa."],
+   ["succinct","«Succinct» = sucinto: claro, breve y directo al punto. Es la palabra precisa de nivel C1 para esa descripción."]]),
+ pq("C1","Lectura","Lee el texto: «The study found an association between night shifts and errors, but the authors caution that tiredness alone may not explain the results, since busier wards also had more night staff.»","Why do the authors urge caution?","The authors urge caution because other factors, such as busier wards, may explain the association.",1,[
+   ["Because night shifts never cause errors","El texto no niega que el cansancio influya; dice que quizá no sea la única explicación."],
+   ["Because other factors may explain the association","Las salas con más trabajo también tenían más personal de noche: otro factor puede explicar la asociación. Correlación no es causalidad."],
+   ["Because the study had no night staff","Al contrario: el texto dice que las salas ocupadas tenían más personal de noche."],
+   ["Because errors were not measured","El estudio sí midió errores: encontró una asociación entre turnos de noche y errores."]]),
+ pq("C1","Inglés clínico","Elige la frase adecuada para una carta de derivación formal.","Which sentence is most appropriate in a formal referral letter?","I would be grateful if you could review this patient, who presents with intermittent chest pain.",2,[
+   ["He's got a dodgy ticker and needs checking out ASAP.","«Dodgy ticker» y «ASAP» son coloquiales; en una derivación formal se usa registro profesional y preciso."],
+   ["You must see this man immediately because I say so.","Suena a orden y a imposición personal; una derivación pide con cortesía y aporta datos clínicos, no exigencias."],
+   ["I would be grateful if you could review this patient, who presents with intermittent chest pain.","Es la fórmula formal clásica: petición cortés («I would be grateful if you could…») y presentación clínica precisa («presents with intermittent chest pain»)."],
+   ["The patient wants you to look at his heart thing.","«Heart thing» es vago e informal; en la carta se nombra el síntoma con precisión: intermittent chest pain."]])
+];
+PLACEMENT_QUESTIONS.forEach(function(q,i){
+  q.id="pl-"+q.level.toLowerCase()+"-"+(i%5+1);
+  REGISTRY[q.id]=q;
+});
+var PLACEMENT_CAT_ADVICE={
+ "Gramática":"Refuerza la gramática en la Academia: lee la explicación en español de cada lección y haz la práctica guiada antes de pasar a la siguiente.",
+ "Vocabulario":"Trabaja el vocabulario con audio de cada lección: escucha, repite en voz alta y usa «Ver significado» solo después de intentar recordarlo.",
+ "Lectura":"Practica la lectura buscando la idea principal antes que cada palabra: en OET/IELTS Reading entrenarás a localizar datos y sinónimos sin traducir todo.",
+ "Inglés clínico":"Refuerza el inglés clínico con los role-plays de Speaking y el Profesor Gratuito en modo Paciente: ahí usarás este vocabulario en situaciones reales de sala."
+};
+function placementAnsweredCount(){ return Object.keys(state.placement.answers||{}).length; }
+function computePlacementResult(){
+  var byLevel={}, byCat={}, correct=0;
+  LEVELS.forEach(function(l){ byLevel[l.code]={ok:0,n:0}; });
+  PLACEMENT_QUESTIONS.forEach(function(q){
+    var chosen=state.placement.answers[q.id];
+    var ok=chosen===q.answer;
+    if(ok) correct++;
+    byLevel[q.level].n++; if(ok) byLevel[q.level].ok++;
+    if(!byCat[q.cat]) byCat[q.cat]={ok:0,n:0};
+    byCat[q.cat].n++; if(ok) byCat[q.cat].ok++;
+  });
+  /* primer nivel no consolidado (menos de 4 de 5) marca por dónde empezar */
+  var startIdx=LEVELS.length;
+  for(var i=0;i<LEVELS.length;i++){
+    if(byLevel[LEVELS[i].code].ok<4){ startIdx=i; break; }
+  }
+  var level, levelNote, startLevel, startLesson;
+  if(startIdx===LEVELS.length){
+    level="C1"; startLevel="C1"; startLesson=LEVELS[4].lessons[1];
+    levelNote="Consolidaste los cinco niveles de la prueba. Tu siguiente paso es el registro formal de C1 y los simulacros completos OET/IELTS.";
+  }else{
+    var startScore=byLevel[LEVELS[startIdx].code].ok;
+    startLevel=LEVELS[startIdx].code;
+    startLesson=LEVELS[startIdx].lessons[0];
+    if(startIdx===0){
+      level="A1";
+      levelNote=startScore>=3
+        ? "Estás en A1 y ya tienes una base: consolídala desde la primera lección y avanzarás rápido."
+        : "Empiezas en A1, desde cero y sin prisa: la Academia está hecha para construir la base paso a paso.";
+    }else if(startScore>=3){
+      level=startLevel;
+      levelNote="Tu nivel estimado es "+level+" en desarrollo: ya resuelves buena parte de ese nivel, y empezando por su primera lección lo consolidarás.";
+    }else{
+      level=LEVELS[startIdx-1].code;
+      levelNote="Tienes consolidado el "+level+" y estás listo para construir el "+startLevel+" desde su primera lección.";
+    }
+  }
+  var cats=Object.keys(byCat).map(function(c){
+    return {name:c,ok:byCat[c].ok,n:byCat[c].n,pct:Math.round(byCat[c].ok/byCat[c].n*100)};
+  }).sort(function(a,b){ return b.pct-a.pct; });
+  var strengths=cats.filter(function(c){ return c.pct>=75; })
+    .map(function(c){ return c.name+": "+c.ok+"/"+c.n+" ("+c.pct+"%)."; });
+  if(!strengths.length&&cats.length)
+    strengths=["Tu área más fuerte hoy es "+cats[0].name.toLowerCase()+" ("+cats[0].ok+"/"+cats[0].n+"): desde ahí puedes apoyarte para crecer."];
+  var weaknesses=cats.filter(function(c){ return c.pct<60; })
+    .map(function(c){ return c.name+": "+c.ok+"/"+c.n+" ("+c.pct+"%). "+(PLACEMENT_CAT_ADVICE[c.name]||""); });
+  if(!weaknesses.length&&cats.length){
+    var last=cats[cats.length-1];
+    weaknesses=["Sin debilidades claras: tu área a vigilar es "+last.name.toLowerCase()+" ("+last.ok+"/"+last.n+"). "+(PLACEMENT_CAT_ADVICE[last.name]||"")];
+  }
+  return {t:Date.now(),level:level,levelNote:levelNote,startLevel:startLevel,
+    startLessonId:startLesson.id,startLessonTitle:startLesson.title,
+    correct:correct,total:PLACEMENT_QUESTIONS.length,
+    byLevel:byLevel,byCat:byCat,strengths:strengths,weaknesses:weaknesses};
+}
+function placementBarsHTML(r){
+  var h='';
+  LEVELS.forEach(function(l){
+    var g=(r.byLevel&&r.byLevel[l.code])||{ok:0,n:5};
+    var pct=g.n?Math.round(g.ok/g.n*100):0;
+    h+=barRowHTML("Nivel "+l.code,pct,g.ok+"/"+g.n+" correctas");
+  });
+  return h;
+}
+function placementResultHTML(r){
+  var h='<div class="placement-wrap"><section class="panel">';
+  h+='<p class="placement-progress">RESULTADO DE TU PRUEBA DE NIVEL · '+new Date(r.t).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})+'</p>';
+  h+='<div class="placement-level-big">'+esc(r.level)+'</div>';
+  h+='<h2 style="margin-top:8px">Tu nivel estimado es '+esc(r.level)+'</h2>';
+  h+='<p class="sub">'+esc(r.levelNote)+' Acertaste <b>'+r.correct+' de '+r.total+'</b> preguntas. El resultado quedó guardado en tus estadísticas y puedes repetir la prueba cuando quieras para medir tu avance.</p>';
+  h+='<h3>Tu rendimiento por nivel</h3>'+placementBarsHTML(r);
+  h+='<div class="placement-cols"><div><h4>Fortalezas</h4><ul>';
+  (r.strengths||[]).forEach(function(s){ h+='<li>'+esc(s)+'</li>'; });
+  h+='</ul></div><div><h4>A reforzar</h4><ul>';
+  (r.weaknesses||[]).forEach(function(s){ h+='<li>'+esc(s)+'</li>'; });
+  h+='</ul></div></div>';
+  h+='<div class="summary-box" style="margin-top:18px"><b>Por dónde empezar en la Academia:</b> nivel <b>'+esc(r.startLevel)+'</b>, lección «<b>'+esc(r.startLessonTitle)+'</b>». Es una recomendación, no una obligación: puedes empezar por otra lección si lo prefieres.</div>';
+  h+='<div class="ex-actions">';
+  if(r.startLessonId) h+='<button type="button" class="btn coral" data-action="placement-goto-lesson" data-level="'+esc(r.startLevel)+'" data-lesson="'+esc(r.startLessonId)+'">Empezar la lección recomendada</button>';
+  h+='<button type="button" class="btn" data-action="placement-start">Repetir la prueba</button>';
+  h+='<button type="button" class="btn" data-action="placement-close">Cerrar y volver a la Academia</button>';
+  h+='</div></section></div>';
+  return h;
+}
+function placementHTML(){
+  var p=state.placement;
+  if(p.phase==="result"&&state.placementResult) return placementResultHTML(state.placementResult);
+  if(p.phase==="test"){
+    var idx=Math.min(PLACEMENT_QUESTIONS.length-1,Math.max(0,p.idx|0));
+    var q=PLACEMENT_QUESTIONS[idx];
+    var chosen=p.answers[q.id];
+    var answered=typeof chosen==="number";
+    var pct=Math.round(placementAnsweredCount()/PLACEMENT_QUESTIONS.length*100);
+    var h='<div class="placement-wrap">';
+    h+='<div class="placement-top"><span class="placement-progress">Prueba de nivel (opcional) · Pregunta '+(idx+1)+' de '+PLACEMENT_QUESTIONS.length+'</span><span class="spacer"></span>'+
+       '<button type="button" class="btn" data-action="placement-close">Salir de la prueba</button></div>';
+    h+='<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Avance de la prueba de nivel"><i style="width:'+pct+'%"></i></div>';
+    h+='<p style="color:var(--muted);line-height:1.55">Puedes salir cuando quieras: tus respuestas se guardan y podrás continuar luego. Nada de esto bloquea el resto de la aplicación.</p>';
+    var letters=["A","B","C","D"];
+    h+='<div class="ex" id="placement-ex"><span class="tag">Nivel '+q.level+' · '+esc(q.cat)+'</span>';
+    if(q.ctx) h+='<p class="ctx">'+esc(q.ctx)+'</p>';
+    h+='<p class="q">'+esc(q.q).replace("___",'<span class="blank">&nbsp;</span>')+'</p><div class="opts">';
+    q.opts.forEach(function(o,oi){
+      var cls="opt";
+      if(answered){
+        if(oi===q.answer) cls+=" right";
+        else if(oi===chosen) cls+=" wrong";
+        else cls+=" dim";
+      }
+      h+='<button type="button" class="'+cls+'" data-action="placement-answer" data-idx="'+oi+'"'+(answered?" disabled":"")+'><span class="letter">'+letters[oi]+'</span><span>'+esc(o[0])+'</span></button>';
+    });
+    h+='</div>';
+    if(answered){
+      h+='<div id="placement-explain">'+explainMCQ(q,chosen)+'</div>';
+      h+='<div class="ex-actions"><button type="button" class="btn primary" data-action="placement-next">'+
+         (idx>=PLACEMENT_QUESTIONS.length-1?"Ver mi resultado":"Siguiente pregunta")+'</button></div>';
+    }
+    h+='</div></div>';
+    return h;
+  }
+  /* pantalla de entrada: claramente opcional y saltable */
+  var answeredN=placementAnsweredCount();
+  var h2='<div class="placement-wrap"><section class="panel">';
+  h2+='<h2>Prueba de nivel (opcional)</h2>';
+  h2+='<p class="sub">Esta prueba es <b>completamente opcional</b>: no la necesitas para usar la aplicación y puedes saltarla ahora o cerrarla en cualquier momento sin que nada se bloquee.</p>';
+  h2+='<ul class="offline-list">';
+  h2+='<li><b>25 preguntas progresivas</b>, de A1 a C1: gramática, vocabulario, lectura/comprensión e inglés clínico básico.</li>';
+  h2+='<li>Al responder verás la <b>explicación en español</b> de por qué la correcta funciona y por qué las demás no.</li>';
+  h2+='<li>Al final: tu <b>nivel estimado</b>, tus fortalezas y debilidades, y la lección de la Academia por la que te conviene empezar.</li>';
+  h2+='<li>El resultado se <b>guarda en tus estadísticas</b> y puedes repetir la prueba cuando quieras.</li></ul>';
+  if(state.placementResult){
+    var r=state.placementResult;
+    h2+='<div class="summary-box">Tu último resultado: nivel estimado <b>'+esc(r.level)+'</b> ('+r.correct+'/'+r.total+', '+new Date(r.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})+'). Recomendación: nivel '+esc(r.startLevel)+', lección «'+esc(r.startLessonTitle)+'».</div>';
+  }
+  h2+='<div class="ex-actions">';
+  if(answeredN>0&&answeredN<PLACEMENT_QUESTIONS.length){
+    h2+='<button type="button" class="btn coral" data-action="placement-continue">Continuar donde ibas ('+answeredN+' de '+PLACEMENT_QUESTIONS.length+' respondidas)</button>';
+    h2+='<button type="button" class="btn" data-action="placement-start">Empezar de nuevo</button>';
+  }else{
+    h2+='<button type="button" class="btn coral" data-action="placement-start">'+(state.placementResult?"Repetir la prueba":"Empezar la prueba")+'</button>';
+  }
+  h2+='<button type="button" class="btn" data-action="placement-close">Ahora no, saltarla</button>';
+  h2+='</div></section></div>';
+  return h2;
+}
+function placementStatsHTML(){
+  var r=state.placementResult;
+  var h='<div class="stat-card" style="margin-top:16px"><h3>Prueba de nivel (opcional)</h3>';
+  if(!r){
+    h+='<p>Aún no has hecho la prueba de nivel. Es opcional: 25 preguntas progresivas de A1 a C1 para saber tu nivel estimado y por qué lección de la Academia empezar.</p>'+
+       '<div class="ex-actions"><button type="button" class="btn coral" data-action="placement-open">Prueba de nivel (opcional)</button></div></div>';
+    return h;
+  }
+  h+='<p style="margin-top:0">Nivel estimado: <b style="font-size:1.5rem;color:var(--teal2)">'+esc(r.level)+'</b> · '+r.correct+'/'+r.total+' correctas · '+new Date(r.t).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})+'</p>';
+  h+='<p>'+esc(r.levelNote)+'</p>';
+  h+=placementBarsHTML(r);
+  var cats=Object.keys(r.byCat||{});
+  if(cats.length){
+    h+='<h4 style="margin:14px 0 4px">Por área</h4>';
+    cats.forEach(function(c){
+      var g=r.byCat[c], pct=g.n?Math.round(g.ok/g.n*100):0;
+      h+=barRowHTML(c,pct,g.ok+"/"+g.n);
+    });
+  }
+  if(r.strengths&&r.strengths.length) h+='<p><b>Fortalezas:</b> '+esc(r.strengths.join(" "))+'</p>';
+  if(r.weaknesses&&r.weaknesses.length) h+='<p><b>A reforzar:</b> '+esc(r.weaknesses.join(" "))+'</p>';
+  h+='<p><b>Recomendación:</b> nivel '+esc(r.startLevel)+', lección «'+esc(r.startLessonTitle)+'».</p>';
+  var hist=state.placementHistory||[];
+  if(hist.length>1){
+    h+='<p><b>Historial de la prueba:</b> '+hist.slice(-6).map(function(x){
+      return esc(x.level)+" ("+x.correct+"/"+x.total+", "+new Date(x.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})+")";
+    }).join(" → ")+'</p>';
+  }
+  h+='<div class="ex-actions">';
+  if(r.startLessonId) h+='<button type="button" class="btn primary" data-action="placement-goto-lesson" data-level="'+esc(r.startLevel)+'" data-lesson="'+esc(r.startLessonId)+'">Ir a la lección recomendada</button>';
+  h+='<button type="button" class="btn" data-action="placement-open">Repetir la prueba de nivel</button></div></div>';
+  return h;
+}
+
 /* ================= render: academia ================= */
 function heroHTML(){
   var done=Object.keys(state.completed).length, tot=totalLessons();
@@ -1246,9 +1630,15 @@ function heroHTML(){
    '<div class="hstat"><b>'+state.correctTotal+'</b><span>respuestas correctas</span></div>'+
    '<div class="hstat"><b>'+errorCount()+'</b><span>errores por repasar</span></div>'+
    '<div class="hstat"><b>'+state.mastered+'</b><span>errores ya dominados</span></div></div>'+
-   '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de la Academia"><i style="width:'+pct+'%"></i></div></section>';
+   '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de la Academia"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="hero-actions"><button type="button" class="btn coral" data-action="placement-open">Prueba de nivel (opcional)</button>'+
+   (state.placementResult
+     ? '<span class="hero-level-note">Tu nivel estimado: '+esc(state.placementResult.level)+' · empieza por '+esc(state.placementResult.startLevel)+' «'+esc(state.placementResult.startLessonTitle)+'»</span>'
+     : '<span class="hero-level-note">¿No sabes tu nivel? 25 preguntas de A1 a C1. Puedes saltarla.</span>')+
+   '</div></section>';
 }
 function academiaHTML(){
+  if(state.placement&&state.placement.active) return placementHTML();
   if(state.lessonId) return lessonHTML();
   var lv=LEVELS.filter(function(l){return l.code===state.level;})[0];
   var h=heroHTML()+'<div class="academia"><div class="levels" role="group" aria-label="Niveles">';
@@ -3643,6 +4033,7 @@ function statsHTML(){
     '<div class="hstat"><b>'+(st.total?acc+"%":"—")+'</b><span>precisión global</span></div>'+
     '<div class="hstat"><b>'+daysActive+'</b><span>días de estudio</span></div>'+
     '<div class="hstat"><b>'+state.mastered+'</b><span>errores dominados</span></div></div></section>';
+  h+=placementStatsHTML();
   h+='<div class="stat-grid"><div class="stat-card"><h3>Precisión por área</h3>';
   var cats=Object.keys(st.byCat).sort();
   if(!cats.length) h+='<p>Aún no hay datos. Completa una lección o una parte de OET/IELTS y vuelve aquí.</p>';
@@ -4345,7 +4736,7 @@ function registerServiceWorker(){
   /* La copia descargable es la garantía offline principal. Si el servidor
      permite registrar el service worker con alcance de la app, la página
      instalada también se cachea; si no, no pasa nada y no se promete. */
-  navigator.serviceWorker.register("data:application/javascript;base64,LyogTnVyc2VDYXltYW4gUHJlcCDCtyBzZXJ2aWNlIHdvcmtlciBkZSBjYWNow6kgb2ZmbGluZS4KICAgU29sbyBhY3TDumEgc2kgZWwgc2Vydmlkb3IgcGVybWl0ZSByZWdpc3RyYXJsbyBjb24gYWxjYW5jZSBkZSBsYSBhcHAuCiAgIExhIGdhcmFudMOtYSBvZmZsaW5lIHByaW5jaXBhbCBlcyBsYSBjb3BpYSBkZXNjYXJnYWJsZSBkZSB1biBhcmNoaXZvLiAqLwp2YXIgQ0FDSEUgPSAibnVyc2VjYXltYW4tcHJlcC12MiI7CnZhciBBU1NFVFMgPSBbIi4uL2luZGV4Lmh0bWwiLCAiaWNvbi0xOTIucG5nIiwgImljb24tNTEyLnBuZyIsICJtYW5pZmVzdC53ZWJtYW5pZmVzdCJdOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgcmV0dXJuIGNhY2hlLmFkZEFsbChBU1NFVFMpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrICE9PSBDQUNIRTsgfSkKICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LnJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rICYmIG5ldyBVUkwoZXZlbnQucmVxdWVzdC51cmwpLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzcG9uc2UuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==",{scope:"./"}).then(function(){
+  navigator.serviceWorker.register("data:application/javascript;base64,LyogTnVyc2VDYXltYW4gUHJlcCDCtyBzZXJ2aWNlIHdvcmtlciBkZSBjYWNow6kgb2ZmbGluZS4KICAgU29sbyBhY3TDumEgc2kgZWwgc2Vydmlkb3IgcGVybWl0ZSByZWdpc3RyYXJsbyBjb24gYWxjYW5jZSBkZSBsYSBhcHAuCiAgIExhIGdhcmFudMOtYSBvZmZsaW5lIHByaW5jaXBhbCBlcyBsYSBjb3BpYSBkZXNjYXJnYWJsZSBkZSB1biBhcmNoaXZvLiAqLwp2YXIgQ0FDSEUgPSAibnVyc2VjYXltYW4tcHJlcC12MyI7CnZhciBBU1NFVFMgPSBbIi4uL2luZGV4Lmh0bWwiLCAiaWNvbi0xOTIucG5nIiwgImljb24tNTEyLnBuZyIsICJtYW5pZmVzdC53ZWJtYW5pZmVzdCJdOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgcmV0dXJuIGNhY2hlLmFkZEFsbChBU1NFVFMpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrICE9PSBDQUNIRTsgfSkKICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LnJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rICYmIG5ldyBVUkwoZXZlbnQucmVxdWVzdC51cmwpLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzcG9uc2UuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==",{scope:"./"}).then(function(){
     swStatus="activa (caché de la app instalada)";
     if(state.tab==="progreso") render();
   }).catch(function(){
@@ -5256,6 +5647,57 @@ document.getElementById("view").addEventListener("click",function(ev){
   if(action==="close-lesson"){ state.lessonId=null; render(); window.scrollTo(0,0); return; }
   if(action==="goto-errors"){ state.lessonId=null; goTab("errores"); return; }
   if(action==="goto-academia"){ goTab("academia"); return; }
+  if(action==="placement-open"){
+    state.tab="academia"; state.lessonId=null;
+    state.placement.active=true; state.placement.phase="intro";
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="placement-start"){
+    state.placement={active:true,phase:"test",idx:0,answers:{}};
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="placement-continue"){
+    var firstOpen=PLACEMENT_QUESTIONS.findIndex(function(q){ return typeof state.placement.answers[q.id]!=="number"; });
+    state.placement.active=true; state.placement.phase="test";
+    state.placement.idx=firstOpen>=0?firstOpen:PLACEMENT_QUESTIONS.length-1;
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="placement-close"){
+    state.placement.active=false; state.placement.phase="intro";
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="placement-answer"){
+    var pqNow=PLACEMENT_QUESTIONS[Math.min(PLACEMENT_QUESTIONS.length-1,Math.max(0,state.placement.idx|0))];
+    if(typeof state.placement.answers[pqNow.id]==="number") return;
+    var pChosen=parseInt(el.getAttribute("data-idx"),10);
+    state.placement.answers[pqNow.id]=pChosen;
+    recordResult(pqNow.id,pChosen===pqNow.answer,false,pChosen);
+    saveProgress(); render();
+    var pExp=document.getElementById("placement-explain");
+    if(pExp&&pExp.scrollIntoView) pExp.scrollIntoView({block:"nearest"});
+    return;
+  }
+  if(action==="placement-next"){
+    if(state.placement.idx<PLACEMENT_QUESTIONS.length-1){
+      state.placement.idx++;
+    }else{
+      var pResult=computePlacementResult();
+      state.placementResult=pResult;
+      if(!state.placementHistory) state.placementHistory=[];
+      state.placementHistory.push(pResult);
+      if(state.placementHistory.length>20) state.placementHistory=state.placementHistory.slice(-20);
+      state.placement={active:true,phase:"result",idx:0,answers:{}};
+      toast("Prueba terminada: tu nivel estimado es "+pResult.level+". Resultado guardado en tus estadísticas.");
+    }
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
+  if(action==="placement-goto-lesson"){
+    state.placement.active=false; state.placement.phase="intro";
+    state.tab="academia";
+    state.level=el.getAttribute("data-level")||state.level;
+    state.lessonId=el.getAttribute("data-lesson");
+    saveProgress(); render(); window.scrollTo(0,0); return;
+  }
   if(action==="oet"){ state.oet=el.getAttribute("data-oet"); render(); return; }
   if(action==="oet-part"){ state.oetPart[el.getAttribute("data-skill")]=el.getAttribute("data-part"); render(); return; }
   if(action==="oet-reset"){
