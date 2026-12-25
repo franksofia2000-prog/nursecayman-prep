@@ -1,5 +1,5 @@
-const CACHE = 'nursecayman-prep-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png','./content-academia.js','./content-exams.js','./enhancement.js','./favicon.png'];
+const CACHE = 'nursecayman-prep-v8';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png','./content-academia.js','./content-exams.js','./enhancement.js','./content-oet-notes.js','./content-ielts-long.js','./content-teacher.js','./enhancement2.js','./favicon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
