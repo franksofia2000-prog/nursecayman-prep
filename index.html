@@ -409,6 +409,13 @@
   <script>document.getElementById("copyright-year").textContent=new Date().getFullYear();</script>
 </div>
 
+<script src="content-academia.js?v=20261226b"></script>
+<script src="content-exams.js?v=20261226b"></script>
+<script src="enhancement.js?v=20261226b"></script>
+<script src="content-oet-notes.js?v=20261226b"></script>
+<script src="content-ielts-long.js?v=20261226b"></script>
+<script src="content-teacher.js?v=20261226b"></script>
+<script src="enhancement2.js?v=20261226b"></script>
 <script>
 "use strict";
 /* ================= helpers ================= */
@@ -911,7 +918,7 @@ LEVELS.forEach(function(lv){ lv.lessons.forEach(function(ls){
   ls.order.forEach(function(q,i){ q.id=ls.id+"-o"+(i+1); q.type="order"; q.lessonId=ls.id; q.level=lv.code; q.lessonTitle=ls.title; REGISTRY[q.id]=q; });
 });});
 function lessonById(id){ for(var i=0;i<LEVELS.length;i++){ for(var j=0;j<LEVELS[i].lessons.length;j++){ if(LEVELS[i].lessons[j].id===id) return {level:LEVELS[i],lesson:LEVELS[i].lessons[j]}; } } return null; }
-function totalLessons(){ return LEVELS.reduce(function(n,l){return n+l.lessons.length;},0); }
+function totalLessons(){ var exp=(window.NCP_ACADEMIA||[]).reduce(function(n,l){return n+((l.lecciones||[]).length);},0); return LEVELS.reduce(function(n,l){return n+l.lessons.length;},0)+exp; }
 function errorCount(){ return Object.keys(state.errors).length; }
 
 /* ================= persistencia automática (localStorage) =================
@@ -1623,7 +1630,7 @@ function placementStatsHTML(){
 
 /* ================= render: academia ================= */
 function heroHTML(){
-  var done=Object.keys(state.completed).length, tot=totalLessons();
+  var plusDone={}; try{plusDone=(JSON.parse(localStorage.getItem("ncp_plus_v1"))||{}).done||{};}catch(e){} var done=Object.keys(state.completed).length+Object.keys(plusDone).length, tot=totalLessons();
   var pct=tot?Math.round(done/tot*100):0;
   return '<section class="hero"><h1>De cero a enfermería en inglés, paso a paso</h1>'+
    '<p>Aprende inglés general desde A1 hasta C1 con explicaciones en español, vocabulario con audio y práctica en cada lección. Sin vídeos: solo lectura, escucha y ejercicios, para estudiar con poco internet.</p>'+
@@ -6139,13 +6146,7 @@ document.getElementById("btn-download").addEventListener("click",function(){
 if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=function(){}; }
 loadProgress();
 render();
+window.addEventListener("load",function(){ if(state.tab==="academia"&&!state.lessonId) render(); });
 </script>
-<script src="content-academia.js"></script>
-<script src="content-exams.js"></script>
-<script src="enhancement.js"></script>
-<script src="content-oet-notes.js"></script>
-<script src="content-ielts-long.js"></script>
-<script src="content-teacher.js"></script>
-<script src="enhancement2.js"></script>
 </body>
 </html>
