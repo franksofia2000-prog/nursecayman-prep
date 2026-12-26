@@ -30,7 +30,7 @@ function panel(){
 function academia(){
  var data=window.NCP_ACADEMIA||[];
  if(!data.length){shell('<section class="card"><p>Contenido de Academia cargando…</p></section>');return}
- if(cur&&cur.lesson){return lesson(cur.level,cur.lesson)}
+ if(cur&&cur.lesson!=null){return lesson(cur.level,cur.lesson)}
  var h='<section class="card"><h3>Academia Ampliada A1–C1</h3><p>50 lecciones nuevas (10 por nivel) con teoría en español, ejemplos, vocabulario con IPA, errores frecuentes, ejercicios con regla de oro y producción escrita.</p>';
  data.forEach(function(lv,li){h+="<h4>"+esc(lv.nivel||lv.level)+" — "+esc(lv.titulo||"")+"</h4><div class='oet-subnav'>";(lv.lecciones||[]).forEach(function(le,i){h+=btn((S.done[le.id]?"✓ ":"")+(i+1)+". "+esc(le.titulo),"lesson",li+":"+i)});h+="</div>"});
  shell(h+"</section>");
@@ -124,6 +124,11 @@ document.addEventListener("click",function(ev){
  else if(act==="dict"){var i=+arg;var val=document.getElementById("dict-"+i).value.trim().toLowerCase().replace(/[^a-z ]/g,"");var target=phrases[i].toLowerCase().replace(/[^a-z ]/g,"");var ok=val===target;track("Listening",ok);track("Pronunciation",ok);document.getElementById("dfb-"+i).innerHTML="<p>"+(ok?"✅ Dictado exacto.":"❌ Compara: <strong>"+esc(phrases[i])+"</strong>")+"</p>"}
  else if(act==="teach"){var txt=document.getElementById("teach").value;var a=analyze(txt);track("Grammar",a.issues.length===0);document.getElementById("teach-out").innerHTML="<ul>"+(a.issues.length?a.issues.map(function(x){return "<li>"+esc(x)+"</li>"}).join(""):"<li>No detecté errores frecuentes. Prueba a reformularla con un conector o un tiempo verbal más avanzado.</li>")+"</ul><p>Nivel de exigencia adaptado a tu dominio medido: "+pct("Grammar")+"% en gramática.</p>"}
 });
+window.NCP_openExpanded=function(li,i){
+ view=document.getElementById("view");
+ document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.id==="tab-plus"?"true":"false")});
+ mode="academia"; lesson(li,i);
+};
 function init(){
  view=document.getElementById("view");if(!view)return;
  var nav=document.querySelector(".tabs");if(!nav||document.getElementById("tab-plus"))return;

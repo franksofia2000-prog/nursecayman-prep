@@ -93,6 +93,8 @@
   .roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
   .roadmap li{background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--muted)}
   .roadmap li.on{background:var(--good-bg);color:var(--good)}
+  .roadmap button{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .roadmap button.on{background:var(--good-bg);color:var(--good)}
   .lessons{display:grid;gap:14px}
   .lesson-card{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface)}
   .lesson-num{flex:none;width:48px;height:48px;border-radius:14px;background:var(--surface2);color:var(--teal2);
@@ -1651,10 +1653,17 @@ function academiaHTML(){
        '<span class="bar"><i style="width:'+pct+'%"></i></span></button>';
   });
   h+='</div><section class="panel"><h2>Nivel '+lv.code+' · '+esc(lv.name)+'</h2><p class="sub">'+esc(lv.desc)+' Empieza por la primera lección y avanza en orden: cada una se apoya en la anterior.</p>';
-  h+='<ul class="roadmap">';
-  lv.roadmap.forEach(function(r,i){
-    var on=i<lv.lessons.length && state.completed[lv.lessons[i].id];
-    h+='<li class="'+(on?"on":"")+'">'+(on?"✓ ":"")+esc(r)+'</li>';
+  var li=LEVELS.indexOf(lv);
+  var exp=(window.NCP_ACADEMIA&&window.NCP_ACADEMIA[li]&&window.NCP_ACADEMIA[li].lecciones)||[];
+  var plusDone={}; try{plusDone=(JSON.parse(localStorage.getItem("ncp_plus_v1"))||{}).done||{};}catch(e){}
+  h+='<p class="sub">Este nivel tiene '+(lv.lessons.length+exp.length)+' lecciones: toca cualquier título de abajo o baja hasta su tarjeta y pulsa «Empezar».</p><ul class="roadmap">';
+  lv.lessons.forEach(function(ls){
+    var on=!!state.completed[ls.id];
+    h+='<li><button type="button" class="'+(on?"on":"")+'" data-action="open-lesson" data-lesson="'+ls.id+'">'+(on?"✓ ":"")+esc(ls.title)+'</button></li>';
+  });
+  exp.forEach(function(le,i){
+    var on=!!plusDone[le.id];
+    h+='<li><button type="button" class="'+(on?"on":"")+'" data-action="open-expanded" data-li="'+li+'" data-i="'+i+'">'+(on?"✓ ":"")+esc(le.titulo)+'</button></li>';
   });
   h+='</ul><div class="lessons">';
   lv.lessons.forEach(function(ls,i){
@@ -1664,6 +1673,13 @@ function academiaHTML(){
        '<h3>'+esc(ls.title)+'</h3><p>'+esc(ls.goal)+'</p>'+
        '<div class="meta"><span>Gramática explicada en español</span><span>'+ls.vocab.length+' palabras con audio</span><span>'+qs+' ejercicios</span>'+(done?'<span>Completada</span>':'')+'</div></div>'+
        '<button type="button" class="btn '+(done?"":"primary")+' go" data-action="open-lesson" data-lesson="'+ls.id+'">'+(done?"Repetir lección":"Empezar")+'</button></article>';
+  });
+  exp.forEach(function(le,i){
+    var done=!!plusDone[le.id];
+    h+='<article class="lesson-card'+(done?" done":"")+'"><div class="lesson-num">'+(done?"✓":(lv.lessons.length+i+1))+'</div><div>'+
+       '<h3>'+esc(le.titulo)+'</h3><p>'+esc((le.teoria||"").slice(0,140))+'…</p>'+
+       '<div class="meta"><span>Teoría en español</span><span>'+((le.vocab||[]).length)+' palabras con IPA</span><span>'+((le.ejercicios||[]).length)+' ejercicios</span>'+(done?'<span>Completada</span>':'')+'</div></div>'+
+       '<button type="button" class="btn '+(done?"":"primary")+' go" data-action="open-expanded" data-li="'+li+'" data-i="'+i+'">'+(done?"Repetir lección":"Empezar")+'</button></article>';
   });
   h+='</div></section></div>';
   return h;
@@ -5644,6 +5660,7 @@ document.getElementById("view").addEventListener("click",function(ev){
   if(action==="speak"){ speak(el.getAttribute("data-text")); return; }
   if(action==="level"){ state.level=el.getAttribute("data-level"); render(); return; }
   if(action==="open-lesson"){ state.lessonId=el.getAttribute("data-lesson"); render(); window.scrollTo(0,0); return; }
+  if(action==="open-expanded"){ if(window.NCP_openExpanded) window.NCP_openExpanded(+el.getAttribute("data-li"),+el.getAttribute("data-i")); return; }
   if(action==="close-lesson"){ state.lessonId=null; render(); window.scrollTo(0,0); return; }
   if(action==="goto-errors"){ state.lessonId=null; goTab("errores"); return; }
   if(action==="goto-academia"){ goTab("academia"); return; }
